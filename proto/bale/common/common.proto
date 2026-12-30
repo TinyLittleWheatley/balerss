@@ -1,0 +1,3065 @@
+syntax = "proto3";
+
+package bale.common;
+
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/common;balecommon";
+
+// js 86923:ea
+message AccountDeleted {
+  int32 user_id = 1;
+}
+
+// js 64744:eF
+message Action {
+  RaiseHand raise_hand = 1;
+  LowerHand lower_hand = 2;
+}
+
+// js 77108:n$
+message AdvertisementMessage {
+}
+
+// js 25562:l
+message AiEnableChanged {
+  OutPeer out_peer = 1;
+  bool enabled = 2;
+  repeated string suggestions = 3;
+}
+
+// js 10649:tc
+message AllContactsRemoved {
+}
+
+// js 22663:c
+message AnimatedSticker {
+  int32 id = 1;
+  google.protobuf.StringValue emoji = 2;
+  Image256 file_location = 3;
+}
+
+// js 77108:ie
+message AnimatedStickerMessage {
+  google.protobuf.Int32Value sticker_id = 1;
+  google.protobuf.BytesValue fast_preview = 2;
+  Image256 file_location = 3;
+  google.protobuf.Int32Value sticker_collection_id = 5;
+  Date sticker_collection_access_hash = 6;
+}
+
+// js 37935:I
+message AskBotReview {
+  int32 bot_id = 1;
+  google.protobuf.Int32Value previous_rating = 2;
+  google.protobuf.StringValue previous_comment = 3;
+  google.protobuf.StringValue payload = 4;
+}
+
+// js 77108:ek
+message Attache {
+  google.protobuf.StringValue title = 1;
+  google.protobuf.StringValue title_url = 2;
+  Image256 title_icon = 3;
+  google.protobuf.StringValue text = 4;
+  Style style = 5;
+  repeated Field fields = 6;
+}
+
+// js 77108:ee
+message Attributes {
+  google.protobuf.BoolValue is_mentioned = 1;
+  google.protobuf.BoolValue is_highlighted = 2;
+  google.protobuf.BoolValue is_notified = 3;
+  google.protobuf.BoolValue is_only_for_you = 4;
+}
+
+// js 64744:eo
+message AudioTrackPublishDefaults {
+  TargetUserId audio_bitrate = 1;
+  IsStream dtx = 2;
+  IsStream red = 3;
+  IsStream preconnect = 4;
+}
+
+// js 77108:rv
+message Authentication {
+}
+
+// js 65748:A
+message Avatar {
+  FullImage small_image = 1;
+  FullImage large_image = 2;
+  FullImage full_image = 3;
+  Date id = 4;
+  Date date = 5;
+}
+
+// js 65748:C
+message Avatars {
+  repeated Avatar avatars = 1;
+}
+
+// js 64744:et
+message BackupCodec {
+  Offset codec = 1;
+  Encoding encoding = 2;
+  IsStream simulcast = 3;
+}
+
+// js 13370:c
+message Balance {
+  int32 currency = 1;
+  int64 amount = 2;
+}
+
+// js 77108:iy
+message BankAccount {
+  string account_number = 1;
+  int32 branch_code = 2;
+  int64 open_date = 3;
+  int32 rate = 4;
+  int64 available_balance = 5;
+  int64 last_money_transfer_date = 6;
+  string first_name = 7;
+  string last_name = 8;
+}
+
+// js 77108:iA
+message BankEx {
+  BankMoneyTransfer bank_money_transfer = 1;
+  BankRemain bank_remain = 2;
+  BankTransaction bank_transaction = 3;
+  ReceiptMessage receipt_message = 4;
+  DeprecatedReceipt deprecated_receipt = 5;
+  DeprecatedReceiptMessage deprecated_receipt_message = 6;
+}
+
+// js 77108:iS
+message BankMessage {
+  BankEx bank_ex = 1;
+}
+
+// js 77108:iC
+message BankMoneyTransfer {
+  BankAccount origin_account = 1;
+  BankAccount dest_account = 2;
+  int64 money_transfer_val = 3;
+  int64 reference_number = 4;
+  int64 payment_code = 5;
+  google.protobuf.StringValue description = 6;
+  int64 money_transfer_date = 7;
+  google.protobuf.Int32Value branch = 8;
+}
+
+// js 77108:iN
+message BankRemain {
+  BankAccount bank_account = 1;
+  int64 remain_date = 2;
+}
+
+// js 77108:iR
+message BankTransaction {
+  repeated Transaction transactions = 1;
+}
+
+// js 77108:ii
+message BannedMessage {
+  int32 ban_reason = 1;
+}
+
+// js 65748:R
+message BgColor {
+  RgbColor rgb_color = 1;
+  PredefinedColor predefined_color = 2;
+}
+
+// js 77108:im
+message BillOrderMessage {
+  string bill_id = 1;
+  string pay_id = 2;
+  int32 amount = 3;
+  string terminal_id = 4;
+  string card_acq_id = 5;
+  int32 bill_type = 6;
+}
+
+// js 77108:io
+message BinaryMessage {
+  string content_tag = 1;
+  bytes msg = 2;
+}
+
+// js 77108:n4
+message BotAdministratorRights {
+  bool is_anonymous = 1;
+  bool can_manage_chat = 2;
+  bool can_delete_messages = 3;
+  bool can_manage_video_chats = 4;
+  bool can_restrict_members = 5;
+  bool can_promote_members = 6;
+  bool can_change_info = 7;
+  bool can_invite_users = 8;
+  bool can_post_messages = 9;
+  bool can_edit_messages = 10;
+  bool can_pin_messages = 11;
+  bool can_manage_topics = 12;
+}
+
+// js 25637:er
+message BotCommand {
+  string slash_command = 1;
+  string description = 2;
+  google.protobuf.StringValue loc_key = 3;
+}
+
+// js 25637:S
+message BotExInfo {
+  google.protobuf.StringValue bot_active_users = 1;
+  google.protobuf.BoolValue has_main_mini_app = 2;
+  Intro intro = 3;
+  IntroMessage intro_message = 4;
+  google.protobuf.BoolValue has_timche_profile = 5;
+  bool has_multiple_topics = 6;
+  bool allow_topic_creation = 7;
+  repeated Service services = 8;
+}
+
+// js 77108:nG
+message BoughtPremiumMessage {
+  OriginalMessage original_message = 1;
+}
+
+// js 77108:iW
+message BtnList {
+  string text = 1;
+  string value = 2;
+  int32 action = 3;
+}
+
+// js 64744:H
+message Call {
+  int64 id = 1;
+  string token = 2;
+  string room = 3;
+  google.protobuf.StringValue url = 4;
+  bool video = 5;
+  int64 create_date = 6;
+  int64 start_date = 7;
+  int32 admin_uid = 8;
+  Peer peer = 9;
+  int32 duration = 10;
+  int32 discard_reason = 11;
+  bool is_livekit = 12;
+  Date discard_service_message_rid = 13;
+  Date discard_service_message_date = 14;
+  map<string, string> extra = 15;
+  map<string, MetadataValue> ext = 16;
+  LivekitClientConfig livekit_client_config = 17;
+  CaptureRtcStatsConf capture_rtc_stats_conf = 18;
+}
+
+// js 13926:@Dhd
+message CallAccepted {
+  Call call = 1;
+  repeated Participant participants = 2;
+}
+
+// js 13926:@c4e
+message CallAction {
+  int64 call_id = 1;
+  ExPeer action_taker = 2;
+  Action action = 3;
+}
+
+// js 13926:@PQi
+message CallDiscarded {
+  Call call = 1;
+  repeated Participant participants = 2;
+}
+
+// js 13926:@m85
+message CallEvent {
+  int64 call_id = 1;
+  string triggerer_identity = 2;
+  int32 type = 3;
+  map<string, string> extra_data = 4;
+}
+
+// js 13926:@Q8d
+message CallJoinRequestAnswered {
+  bool is_allowed = 1;
+  int64 call_id = 2;
+}
+
+// js 13926:@O5Y
+message CallJoinRequestReceived {
+  int64 call_id = 1;
+  string requester_identifier = 2;
+  string name = 3;
+}
+
+// js 13926:@L$n
+message CallLinkGenerated {
+  GroupCall group_call = 1;
+}
+
+// js 13926:@Dfq
+message CallReactionSent {
+  OutPeer sender = 1;
+  OutPeer peer = 2;
+  string reaction = 3;
+}
+
+// js 13926:@Vro
+message CallReceived {
+  int64 call_id = 1;
+  repeated Participant participants = 2;
+}
+
+// js 13926:@FIr
+message CallStarted {
+  Call call = 1;
+  repeated Participant participants = 2;
+}
+
+// js 13926:@kZQ
+message CallUpgraded {
+  int32 previous_mode = 1;
+  int32 current_mode = 2;
+  int64 call_id = 3;
+}
+
+// js 64744:Z
+message Capture {
+  TargetUserId width = 1;
+  TargetUserId height = 2;
+  TargetUserId max_fps = 3;
+  IsStream adapt_output_to_dimensions = 4;
+}
+
+// js 64744:eV
+message CaptureRtcStatsConf {
+  int64 capture_interval_ms = 1;
+  int32 max_chunk_bytes = 2;
+  int32 max_chunk_count = 3;
+  bool store_and_send = 4;
+}
+
+// js 18913:@oh$
+message CardinalityChanged {
+  Peer peer = 1;
+  int64 rid = 2;
+  int64 cardinality = 3;
+  int32 type = 4;
+}
+
+// js 77673:iV
+message Category {
+  int32 id = 1;
+  string title = 2;
+  string drawable_id = 3;
+  repeated Market markets = 4;
+  CategoryDialog dialog = 5;
+  int32 parent_id = 6;
+  google.protobuf.BoolValue pinned = 7;
+  int32 category_items_type = 8;
+}
+
+// js 77673:iG
+message CategoryDialog {
+  string title = 1;
+  string description = 2;
+}
+
+// js 11125:x
+message CategoryInfo {
+  int32 id = 1;
+  string title = 2;
+  repeated string hashtags = 4;
+}
+
+// js 61193:@REg
+message ChannelAdTagIdChanged {
+  int32 group_id = 1;
+  string channel_native_ad_tag_id = 3;
+  string channel_banner_ad_tag_id = 4;
+}
+
+// js 61193:@EJR
+message ChannelAdvertisementTypeChanged {
+  int32 group_id = 1;
+  int32 advertisement_type = 2;
+}
+
+// js 61193:@ATI
+message ChannelNickChanged {
+  int32 group_id = 1;
+  string nick = 2;
+}
+
+// js 61193:@WfG
+message ChannelSignMessagesChanged {
+  int32 channel_id = 1;
+  bool sign_messages = 2;
+  int32 changer_id = 3;
+}
+
+// js 77108:ip
+message ChargeOrderMessage {
+  string provider_id = 1;
+  string phone_no = 2;
+  int32 amount = 3;
+  string terminal_id = 4;
+  string card_acq_id = 5;
+}
+
+// js 18913:@_Uu
+message ChatArchive {
+  Peer peer = 1;
+  bool is = 2;
+}
+
+// js 18913:@tD3
+message ChatClear {
+  Peer peer = 1;
+}
+
+// js 18913:@tEF
+message ChatDelete {
+  Peer peer = 1;
+}
+
+// js 18913:@ZOh
+message ChatFavourite {
+  Peer peer = 1;
+  bool is = 2;
+}
+
+// js 18913:@kSH
+message ChatGroupsChanged {
+  repeated LoadGroupedDialogsResponseDialog dialogs = 1;
+}
+
+// js 18913:@V53
+message ChatShow {
+  Peer peer = 1;
+  bool is = 2;
+}
+
+// js 41835:r
+message Chunk {
+  int32 id = 1;
+  Data data = 2;
+}
+
+// js 22663:@Om
+message Collection {
+  int32 id = 1;
+  int64 access_hash = 2;
+  repeated Sticker stickers = 3;
+  google.protobuf.BoolValue animated = 4;
+  repeated AnimatedSticker animated_stickers = 5;
+  google.protobuf.StringValue name = 6;
+}
+
+// js 25637:k
+message ContactInfo {
+  int32 type = 1;
+  google.protobuf.StringValue string_value = 2;
+  Date long_value = 3;
+  google.protobuf.StringValue title = 4;
+  google.protobuf.StringValue subtitle = 5;
+  google.protobuf.StringValue type_spec = 6;
+}
+
+// js 10649:tn
+message ContactRegistered {
+  int32 uid = 1;
+  bool is_silent = 2;
+  int64 date = 3;
+  int64 rid = 4;
+}
+
+// js 10649:to
+message ContactsAdded {
+  repeated int32 uids = 1;
+  Metadata phones = 2;
+}
+
+// js 10649:ts
+message ContactsRemoved {
+}
+
+// js 77108:rm
+message CopyText {
+  string text = 1;
+}
+
+// js 77108:nW
+message CrowdFundingMessage {
+  int64 total_amount = 1;
+  string card_number = 2;
+  int64 slice_amount = 3;
+  string title = 4;
+  string description = 5;
+  int64 end_date = 6;
+  int32 status = 7;
+  DocumentMessage photo = 8;
+  bool open_web_view = 9;
+}
+
+// js 77108:n7
+message CustomAction {
+  string id = 1;
+  Type type = 2;
+}
+
+// js 73152:p
+message CustomDoNothingAction {
+}
+
+// js 73152:f
+message CustomOpenUrlAction {
+  string url = 1;
+  string button_title = 2;
+  bool should_search_internal = 3;
+}
+
+// js 41835:s
+message Data {
+  TerminationSignal termination_signal = 1;
+  TextChunk text_chunk = 2;
+}
+
+// js 24458:S
+message Date {
+  int64 value = 1;
+}
+
+// js 77108:ny
+message Dates {
+}
+
+// js 18913:w
+message DeleteMessageRequest {
+  Participant peer = 1;
+  repeated int64 rids = 2;
+  Dates dates = 3;
+  google.protobuf.BoolValue just_mine = 4;
+}
+
+// js 77108:nl
+message DeletedMessage {
+}
+
+// js 77108:iD
+message DeprecatedReceipt {
+  OriginalMessage original_message = 1;
+  int32 receipt_type = 2;
+  map<string, MetadataValue> transfer_info = 3;
+}
+
+// js 77108:ix
+message DeprecatedReceiptMessage {
+  OriginalMessage orginal_message = 1;
+  int32 receipt_type = 2;
+  map<string, MetadataValue> transfer_info = 3;
+  Date orginal_message_rid = 4;
+  google.protobuf.StringValue orginal_message_uid = 5;
+}
+
+// js 77108:nR
+message Dialog {
+  Peer peer = 1;
+  int32 unread_count = 2;
+  int64 sort_date = 3;
+  int32 sender_uid = 4;
+  int64 rid = 5;
+  int64 date = 6;
+  OriginalMessage message = 7;
+  int32 state = 8;
+  Date first_unread_date = 9;
+  Attributes attributes = 10;
+  ExInfo ex_info = 13;
+  bool is_message_forwarded = 14;
+  repeated MessageId unread_mentions = 15;
+  repeated MessageId unread_reactions = 16;
+  bool marked_as_unread = 17;
+  bool is_mute = 18;
+  ExPeer ex_peer = 19;
+  repeated Topic topics = 20;
+  int32 topics_view = 21;
+}
+
+// js 18913:@_mQ
+message DialogArchiveStatus {
+  repeated ExPeer ex_peers = 1;
+  bool is_archived = 2;
+}
+
+// js 18913:@rN1
+message DialogsMarkedAsRead {
+  repeated ExPeer peers = 1;
+}
+
+// js 18913:@aly
+message DialogsMarkedAsUnread {
+  repeated ExPeer peers = 1;
+}
+
+// js 18913:@_01
+message DialogsUnpinned {
+  int32 folder_id = 1;
+  repeated ExPeer unpinned_peers = 3;
+}
+
+// js 77108:rl
+message DoNothingAction {
+}
+
+// js 77108:t0
+message DocumentExAudio {
+  int32 duration = 1;
+  string album = 2;
+  string artist = 3;
+  string genre = 4;
+  string track = 5;
+  google.protobuf.BytesValue cover = 6;
+}
+
+// js 77108:t2
+message DocumentExGif {
+  int32 w = 1;
+  int32 h = 2;
+  int32 duration = 3;
+}
+
+// js 77108:tK
+message DocumentExPhoto {
+  int32 w = 1;
+  int32 h = 2;
+}
+
+// js 77108:tX
+message DocumentExVideo {
+  int32 w = 1;
+  int32 h = 2;
+  int32 duration = 3;
+  google.protobuf.BoolValue is_video_note = 4;
+}
+
+// js 77108:tJ
+message DocumentExVoice {
+  int32 duration = 1;
+  google.protobuf.StringValue transcript = 2;
+}
+
+// js 77108:tj
+message DocumentMessage {
+  int64 file_id = 1;
+  int64 access_hash = 2;
+  int32 file_size = 3;
+  string name = 4;
+  string mime_type = 5;
+  Thumb thumb = 6;
+  Ext ext = 7;
+  TextMessage caption = 8;
+  google.protobuf.StringValue check_sum = 9;
+  google.protobuf.StringValue algorithm = 10;
+  google.protobuf.Int32Value file_storage_version = 11;
+  Date grouped_id = 12;
+  MessageTag message_tag = 13;
+  optional int64 expires_at = 14;
+}
+
+// js 73152:a
+message DownloadSource {
+  DocumentMessage document_message = 1;
+}
+
+// js 83329:h
+message Empty {
+}
+
+// js 77108:is
+message EmptyMessage {
+}
+
+// js 25562:T
+message EmptyUpdate {
+}
+
+// js 64744:q
+message Encoding {
+  TargetUserId max_bitrate = 1;
+  TargetUserId max_fps = 2;
+}
+
+// js 25562:b
+message EndLive {
+  Info info = 1;
+}
+
+// js 14087:p
+message Endpoint {
+  int32 id = 1;
+  string host = 2;
+  int32 port = 3;
+  repeated string tls_public_key_hash = 4;
+  string known_ip = 5;
+  int32 type = 6;
+}
+
+// js 14087:L
+message EndpointChanged {
+  repeated Endpoint endpoints = 1;
+}
+
+// js 73152:u
+message Error {
+  int32 code = 1;
+  string message = 2;
+  Metadata details = 3;
+}
+
+// js 40173:v
+message EventNameItemsDate {
+  string event_name = 1;
+  Metadata items = 2;
+  int64 date = 3;
+}
+
+// js 5594:M
+message ExInfo {
+  int32 ex_peer_type = 1;
+  int32 peer_identity = 2;
+  google.protobuf.StringValue peer_category = 3;
+}
+
+// js 5594:w
+message ExPeer {
+  int32 type = 1;
+  int32 id = 2;
+  int64 access_hash = 3;
+}
+
+// js 77108:tW
+message Ext {
+  DocumentExPhoto document_ex_photo = 1;
+  DocumentExVideo document_ex_video = 2;
+  DocumentExVoice document_ex_voice = 3;
+  DocumentExGif document_ex_gif = 4;
+  DocumentExAudio document_ex_audio = 5;
+}
+
+// js 77108:eS
+message Field {
+  string title = 1;
+  string value = 2;
+  google.protobuf.BoolValue is_short = 3;
+}
+
+// js 65748:y
+message FileLocation {
+  int64 file_id = 1;
+  int64 access_hash = 2;
+  google.protobuf.Int32Value file_storage_version = 3;
+}
+
+// js 77108:ru
+message Folder {
+  int32 id = 1;
+  string name = 2;
+  repeated ExPeer peers = 3;
+  repeated ExPeer unread_peers = 4;
+  bool is_reserved = 5;
+}
+
+// js 18913:@imf
+message FolderCreated {
+  Folder folder = 1;
+  int32 index = 2;
+}
+
+// js 18913:@PTm
+message FolderDeleted {
+  int32 folder_id = 1;
+}
+
+// js 18913:@XfM
+message FolderEdited {
+  int32 folder_id = 1;
+  google.protobuf.StringValue new_name = 2;
+  repeated ExPeer added_peers = 3;
+  repeated ExPeer deleted_peers = 4;
+  repeated ExPeer unread_peers = 5;
+}
+
+// js 18913:@$Vf
+message FoldersReordered {
+}
+
+// js 25562:O
+message ForceClearCache {
+  repeated string backup_options = 1;
+}
+
+// js 65748:S
+message FullImage {
+  FileLocation file_location = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 file_size = 4;
+}
+
+// js 73152:y
+message GeneralNotificationMessage {
+  string title = 1;
+  string description = 2;
+  GeneralNotificationMessageAction action = 3;
+}
+
+// js 73152:l
+message GeneralNotificationMessageAction {
+  CustomOpenUrlAction custom_open_url_action = 1;
+  CustomDoNothingAction custom_do_nothing_action = 2;
+}
+
+// js 77108:nD
+message GiftPacketMessage {
+  int32 gift_count = 1;
+  int64 total_amount = 2;
+  int32 giving_type = 3;
+  google.protobuf.StringValue wallet_id = 4;
+  google.protobuf.StringValue regarding = 5;
+  int32 owner_user_id = 6;
+  google.protobuf.Int32Value cover_id = 7;
+  google.protobuf.BoolValue show_total_amount = 8;
+}
+
+// js 8747:@E0
+message GiftReceiver {
+  int32 user_id = 1;
+  int64 amount = 2;
+  int64 date = 3;
+}
+
+// js 77108:nL
+message GoldGiftPacketMessage {
+  int64 id = 1;
+  int64 amount = 2;
+  int64 count = 3;
+  string description = 4;
+  int32 giving_type = 5;
+}
+
+// js 11125:C
+message Group {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string title = 3;
+  Avatar avatar = 4;
+  google.protobuf.BoolValue is_member = 5;
+  google.protobuf.BoolValue is_hidden = 12;
+  Metadata ext = 13;
+  int32 group_type = 15;
+  google.protobuf.BoolValue can_send_message = 16;
+  google.protobuf.StringValue nick = 17;
+  google.protobuf.BoolValue became_orphaned = 18;
+  Date state_version = 19;
+  google.protobuf.Int32Value members_count = 20;
+  Permissions permissions = 30;
+  Permissions default_permissions = 31;
+  google.protobuf.Int32Value owner_uid = 32;
+  repeated string available_reactions = 33;
+  google.protobuf.BoolValue is_suspend = 36;
+  ExInfo ex_info = 37;
+  google.protobuf.Int32Value linked_group_peer_id = 38;
+  google.protobuf.BoolValue discussion_group_enabled = 39;
+  int32 restriction = 40;
+  google.protobuf.BoolValue sign_messages = 41;
+  google.protobuf.BoolValue slowmode_enabled = 42;
+  google.protobuf.BoolValue topics_enabled = 43;
+}
+
+// js 61193:@sDY
+message GroupAboutChanged {
+  int32 group_id = 1;
+  google.protobuf.StringValue about = 2;
+}
+
+// js 61193:@niz
+message GroupAboutChangedObsolete {
+  int32 group_id = 1;
+  google.protobuf.StringValue about = 2;
+}
+
+// js 61193:@Ycm
+message GroupAvatarChanged {
+  int32 group_id = 1;
+  Avatar avatar = 2;
+  Avatars avatars = 3;
+}
+
+// js 61193:@LDZ
+message GroupAvatarChangedObsolete {
+  int32 group_id = 1;
+  int32 uid = 2;
+  Avatar avatar = 3;
+  int64 date = 4;
+  int64 rid = 5;
+}
+
+// js 61193:@NT$
+message GroupBecameOrphaned {
+  int32 group_id = 1;
+}
+
+// js 64744:ed
+message GroupCall {
+  int64 id = 1;
+  string room = 2;
+  string token = 3;
+  Offset url = 4;
+  bool video = 5;
+  Date create_date = 6;
+  TargetUserId duration = 7;
+  int32 initiator_user_id = 8;
+  OutPeer peer = 9;
+  map<string, MetadataValue> ext = 10;
+  int32 mode = 11;
+  string link = 12;
+  bool is_public = 13;
+  map<string, string> extra = 15;
+  string title = 16;
+  repeated OutPeer in_call_participants = 17;
+  Date end_date = 18;
+  repeated PendingRequest pending_requests = 19;
+  repeated string raised_hands_user_identities = 20;
+  LivekitClientConfig livekit_client_config = 21;
+  CaptureRtcStatsConf capture_rtc_stats_conf = 22;
+}
+
+// js 13926:@J6I
+message GroupCallEnded {
+  GroupCall group_call = 1;
+}
+
+// js 13926:@cNg
+message GroupCallStarted {
+  GroupCall group_call = 1;
+  int32 seq = 2;
+}
+
+// js 61193:@xTW
+message GroupCanInviteMembersChanged {
+  int32 group_id = 1;
+  bool can_invite_members = 2;
+}
+
+// js 61193:@F$g
+message GroupCanSendMessagesChanged {
+  int32 group_id = 1;
+  bool can_send_messages = 2;
+}
+
+// js 61193:@XQw
+message GroupCanViewMembersChanged {
+  int32 group_id = 1;
+  bool can_view_members = 2;
+}
+
+// js 61193:@qem
+message GroupDefaultPermissionsChanged {
+  GroupPeer group = 1;
+  Permissions permissions = 2;
+}
+
+// js 61193:@A0
+message GroupExInfoChanged {
+  int32 group_id = 1;
+  ExInfo ex_info = 2;
+}
+
+// js 61193:@YmU
+message GroupExtChanged {
+  int32 group_id = 1;
+  Metadata ext = 2;
+}
+
+// js 61193:@F5j
+message GroupFullExtChanged {
+  int32 group_id = 1;
+  Metadata ext = 2;
+}
+
+// js 61193:@WKL
+message GroupHistoryShared {
+  int32 group_id = 1;
+}
+
+// js 61193:@XVk
+message GroupInviteObsolete {
+  int32 group_id = 1;
+  int32 invite_uid = 5;
+  int64 date = 8;
+  int64 rid = 9;
+  google.protobuf.Int32Value seq = 10;
+  bool is_joined = 11;
+  repeated Message welcome_messages = 12;
+}
+
+// js 61193:@G4$
+message GroupMemberAdminChanged {
+  int32 group_id = 1;
+  int32 user_id = 2;
+  bool is_admin = 3;
+}
+
+// js 61193:@VtI
+message GroupMemberChanged {
+  int32 group_id = 1;
+  bool is_member = 2;
+}
+
+// js 61193:@Mul
+message GroupMemberDiff {
+  repeated int32 removed_users = 1;
+  repeated Member added_members = 2;
+  int32 members_count = 3;
+}
+
+// js 61193:@nDK
+message GroupMemberPermissionsChanged {
+  int32 group_id = 1;
+  int32 uid = 2;
+  Permissions permissions = 3;
+}
+
+// js 61193:@NZ4
+message GroupMembersBecameAsync {
+  int32 group_id = 1;
+}
+
+// js 61193:@NDw
+message GroupMembersCountChanged {
+  int32 group_id = 1;
+  int32 members_count = 2;
+}
+
+// js 61193:@O6W
+message GroupMembersUpdateObsolete {
+  int32 group_id = 1;
+  repeated Member members = 2;
+}
+
+// js 61193:@Zop
+message GroupMembersUpdated {
+  int32 group_id = 1;
+  repeated Member members = 2;
+}
+
+// js 61193:@A5G
+message GroupMessagePinned {
+  int32 group_id = 1;
+  Pin message = 2;
+}
+
+// js 61193:@tIS
+message GroupNicknameChanged {
+  int32 group_id = 1;
+  int32 uid = 2;
+  google.protobuf.StringValue nick = 3;
+  int64 date = 4;
+  int64 rid = 5;
+}
+
+// js 96552:@UR
+message GroupOnline {
+  int32 group_id = 1;
+  int32 count = 2;
+}
+
+// js 61193:@kmN
+message GroupOwnerChanged {
+  int32 group_id = 1;
+  int32 user_id = 2;
+}
+
+// js 5594:O
+message GroupPeer {
+  int32 group_id = 1;
+  int64 access_hash = 2;
+}
+
+// js 61193:@AEM
+message GroupPinRemoved {
+  int32 group_id = 1;
+  MessageId message_id = 2;
+}
+
+// js 61193:@VUs
+message GroupRestrictionChanged {
+  int32 group_id = 1;
+  int32 restriction = 2;
+}
+
+// js 61193:@tgn
+message GroupTitleChanged {
+  int32 group_id = 1;
+  string title = 2;
+}
+
+// js 61193:@Iu3
+message GroupTitleChangedObsolete {
+  int32 group_id = 1;
+  int32 uid = 2;
+  string title = 3;
+  int64 date = 4;
+  int64 rid = 5;
+}
+
+// js 61193:@q31
+message GroupTopicChanged {
+  int32 group_id = 1;
+  google.protobuf.StringValue topic = 2;
+}
+
+// js 61193:@jHw
+message GroupTopicChangedObsolete {
+  int32 group_id = 1;
+  int64 rid = 2;
+  int32 uid = 3;
+  google.protobuf.StringValue topic = 4;
+  int64 date = 5;
+}
+
+// js 61193:@gvF
+message GroupUserInvitedObsolete {
+  int32 group_id = 1;
+  int32 uid = 2;
+  int32 inviter_uid = 3;
+  int64 date = 4;
+  int64 rid = 5;
+  bool is_joined = 6;
+}
+
+// js 61193:@Ptc
+message GroupUserKickObsolete {
+  int32 group_id = 1;
+  int32 uid = 2;
+  int32 kicker_uid = 3;
+  int64 date = 4;
+  int64 rid = 5;
+}
+
+// js 61193:@Ej8
+message GroupUserLeaveObsolete {
+  int32 group_id = 1;
+  int32 uid = 2;
+  int64 date = 3;
+  int64 rid = 4;
+}
+
+// js 63291:w
+message HidePrivacyBar {
+  ExPeer ex_peer = 1;
+}
+
+// js 77108:A
+message Image {
+  string url = 1;
+  string secure_url = 2;
+  string type = 3;
+  int32 height = 4;
+  int32 width = 5;
+}
+
+// js 65748:k
+message Image256 {
+  FileLocation file_location = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 file_size = 4;
+}
+
+// js 25562:h
+message Info {
+  int64 key = 1;
+  int32 group_id = 2;
+  int32 user_count = 3;
+  bool is_live = 4;
+  string link = 5;
+  string hls_link = 6;
+  string rtmp_link = 7;
+  int64 main_message_id = 8;
+  int64 main_message_date = 9;
+}
+
+// js 77108:iJ
+message InlineKeyboardMarkup {
+  repeated ListOfInlineList list_of_inline_list = 1;
+}
+
+// js 77108:iK
+message InlineList {
+  string text = 1;
+  google.protobuf.StringValue url = 2;
+  google.protobuf.StringValue callback_data = 3;
+  WebApp web_app = 4;
+  LoginUrl login_url = 5;
+  google.protobuf.StringValue switch_inline_query = 6;
+  google.protobuf.StringValue switch_inline_query_current_chat = 7;
+  SwitchInlineQueryChosenChat switch_inline_query_chosen_chat = 8;
+  CopyText copy_text = 9;
+  Authentication authentication = 10;
+  CustomAction custom_action = 11;
+  google.protobuf.BoolValue send_data = 12;
+  google.protobuf.BoolValue disabled = 13;
+  int32 style = 14;
+}
+
+// js 25637:D
+message Intro {
+  google.protobuf.StringValue text = 1;
+  FileLocation file_location = 2;
+  int32 width = 3;
+  int32 height = 4;
+  int32 file_size = 5;
+  string mime_type = 6;
+  string file_name = 7;
+  Thumb thumb = 8;
+}
+
+// js 25637:G
+message IntroGif {
+  Thumb thumb = 1;
+  int32 width = 2;
+  int32 height = 3;
+}
+
+// js 25637:L
+message IntroMessage {
+  google.protobuf.StringValue text = 1;
+  Media media = 2;
+}
+
+// js 25637:$
+message IntroPhoto {
+  Thumb thumb = 1;
+  int32 width = 2;
+  int32 height = 3;
+}
+
+// js 24458:A
+message IsStream {
+  bool value = 1;
+}
+
+// js 77108:t4
+message JsonMessage {
+  string raw_json = 1;
+}
+
+// js 77108:i4
+message KeyboardList {
+  string text = 1;
+  google.protobuf.BoolValue request_contact = 2;
+  google.protobuf.BoolValue request_location = 3;
+  RequestUser request_user = 4;
+  RequestChat request_chat = 5;
+  RequestPoll request_poll = 6;
+  WebApp web_app = 7;
+  CustomAction custom_action = 8;
+  google.protobuf.BoolValue send_message = 9;
+  int32 style = 10;
+}
+
+// js 77108:N
+message LinkPreview {
+  int32 link_preview_type = 1;
+  OpenGraphObject open_graph_object = 2;
+}
+
+// js 24458:p
+message List {
+  repeated MetadataValue array = 1;
+}
+
+// js 77108:iX
+message ListOfInlineList {
+  repeated InlineList inline_list = 1;
+}
+
+// js 77108:i2
+message ListOfKeyboardList {
+  repeated KeyboardList keyboard_list = 1;
+}
+
+// js 77108:tG
+message LiveMessage {
+  string link = 1;
+  int32 user_count = 2;
+  bool is_live = 3;
+  DocumentMessage media = 4;
+  int64 key = 5;
+}
+
+// js 64744:ec
+message LivekitClientConfig {
+  RoomOptions room_options = 1;
+  TargetUserId audio_jitter_buffer_max_packets = 2;
+  IsStream audio_jitter_buffer_fast_accelerate = 3;
+}
+
+// js 77108:nf
+message LoadGroupedDialogsResponseDialog {
+  string title = 1;
+  string key = 2;
+  repeated LoadGroupedDialogsResponseDialogDialog dialogs = 3;
+}
+
+// js 77108:nu
+message LoadGroupedDialogsResponseDialogDialog {
+  Peer peer = 1;
+  int32 counter = 2;
+  int64 date = 3;
+  ExInfo ex_info = 4;
+  Date first_unread_date = 5;
+  google.protobuf.BoolValue marked_as_unread = 6;
+  ExPeer ex_peer = 7;
+}
+
+// js 77108:nX
+message LoginUrl {
+  string url = 1;
+  string forward_text = 2;
+  string bot_username = 3;
+  bool request_write_access = 4;
+}
+
+// js 77108:eC
+message LongTextMessage {
+  string text = 1;
+  repeated int32 mentions = 2;
+  FileLocation extended_text = 3;
+  int32 extended_text_file_size = 4;
+  google.protobuf.StringValue url = 5;
+}
+
+// js 64744:eU
+message LowerHand {
+  string user_identity = 1;
+}
+
+// js 77673:ij
+message Market {
+  int64 id = 1;
+  string title = 2;
+  string url = 3;
+  repeated Post posts = 4;
+  int32 discount = 5;
+  repeated Product products = 6;
+  google.protobuf.BoolValue is_active = 7;
+  google.protobuf.Int32Value category_id = 8;
+  google.protobuf.BoolValue is_banned = 9;
+}
+
+// js 25637:x
+message Media {
+  FileLocation file_location = 1;
+  int32 file_size = 2;
+  string mime_type = 3;
+  string file_name = 4;
+  MediaExtra media_extra = 5;
+}
+
+// js 25637:j
+message MediaExtra {
+  IntroGif intro_gif = 1;
+  IntroPhoto intro_photo = 2;
+}
+
+// js 11125:A
+message Member {
+  int32 uid = 1;
+  int32 inviter_uid = 2;
+  int64 date = 3;
+  google.protobuf.BoolValue is_admin = 4;
+  google.protobuf.Int32Value promoter_user_id = 5;
+  Date promoted_at = 6;
+  Permissions permissions = 7;
+  google.protobuf.StringValue title = 8;
+  Presence user_presence = 9;
+}
+
+// js 18913:@dui
+message MentionReadByMe {
+  ExPeer peer = 1;
+  MessageId message_id = 2;
+}
+
+// js 11125:D
+message Message {
+  int64 rid = 1;
+  int64 created_at = 2;
+  OriginalMessage message = 3;
+}
+
+// js 61193:@VSK
+message MessageCategoriesChanged {
+  int32 channel_id = 1;
+  bool is_enabled = 2;
+  repeated MessageCategory message_categories = 3;
+}
+
+// js 11125:L
+message MessageCategory {
+  CategoryInfo category_info = 1;
+  bytes search_params = 2;
+}
+
+// js 18913:@$3D
+message MessageDateChanged {
+  Peer peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+}
+
+// js 18913:@S_s
+message MessageDelete {
+  Peer peer = 1;
+  repeated int64 rids = 2;
+  MessageDeleteDates dates = 3;
+  repeated MessageId thread_ids = 4;
+  repeated TargetUserId quoted_comment_reply_sender_ids = 5;
+}
+
+// js 77108:J
+message MessageDeleteDates {
+}
+
+// js 77108:X
+message MessageId {
+  int64 date = 1;
+  int64 rid = 2;
+  int64 seq = 3;
+}
+
+// js 79002:@Ut
+message MessageNewReaction {
+  ExPeer ex_peer = 1;
+  MessageId message_id = 2;
+}
+
+// js 18913:@FSr
+message MessagePinned {
+  ExPeer peer = 1;
+  Pin pinned_message = 2;
+}
+
+// js 18913:@xUK
+message MessageQuotedChanged {
+  Peer peer = 1;
+  int64 rid = 2;
+  QuotedMessage quoted_message = 3;
+}
+
+// js 79002:@zl
+message MessageReaction {
+  Peer peer = 1;
+  int64 rid = 2;
+  repeated Reaction reactions = 3;
+  int64 date = 4;
+}
+
+// js 79002:@qF
+message MessageReactionsReadByMe {
+  ExPeer ex_peer = 1;
+  MessageId message_id = 2;
+}
+
+// js 18913:@T8s
+message MessageRead {
+  Peer peer = 1;
+  int64 start_date = 2;
+  int64 read_date = 3;
+}
+
+// js 18913:@MBu
+message MessageReadByMe {
+  Peer peer = 1;
+  int64 start_date = 2;
+  google.protobuf.Int32Value unread_counter = 3;
+  Date end_date = 4;
+}
+
+// js 18913:@QVQ
+message MessageReceived {
+  Peer peer = 1;
+  int64 start_date = 2;
+  int64 received_date = 3;
+}
+
+// js 18913:@d6X
+message MessageSent {
+  Peer peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  MessageId previous_message_id = 4;
+}
+
+// js 41835:g
+message MessageStreamChunks {
+  ExPeer ex_peer = 1;
+  MessageId message_id = 2;
+  repeated Chunk chunks = 3;
+  repeated Chunk last_chunks = 4;
+}
+
+// js 77108:rS
+message MessageTag {
+  string text = 1;
+}
+
+// js 18913:@OSl
+message Messages {
+  ExPeer peer = 1;
+  repeated Pin message_containers = 2;
+}
+
+// js 18913:@xyJ
+message MessagesUnPinned {
+  repeated MessageId message_ids = 1;
+  ExPeer peer = 2;
+  bool all = 3;
+}
+
+// js 24458:v
+message Metadata {
+  repeated MetadataItem items = 1;
+}
+
+// js 24458:m
+message MetadataItem {
+  string key = 1;
+  MetadataValue value = 2;
+}
+
+// js 24458:f
+message MetadataValue {
+  optional string string_value = 1;
+  optional bool boolean_value = 2;
+  optional int32 int32_value = 3;
+  optional int64 int64_value = 4;
+  optional double double_value = 5;
+  List array_value = 6;
+}
+
+// js 77108:er
+message Msg {
+  Participant peer = 1;
+  int64 random_id = 2;
+  int64 date = 3;
+}
+
+// js 77108:t$
+message MultiMedia {
+  int64 random_id = 1;
+  DocumentMessage media = 2;
+}
+
+// js 13926:@aL0
+message MultiPeerCallStarted {
+  int64 id = 1;
+  string room = 2;
+  string url = 3;
+  int32 initiator = 4;
+  OutPeer peer = 5;
+  int32 mode = 6;
+  map<string, MetadataValue> extra = 7;
+  int64 call_create_date = 8;
+  int64 update_create_date = 9;
+  repeated OutPeer participants = 10;
+}
+
+// js 77108:nr
+message MultiplexingData {
+  int32 multiplexing_type = 1;
+  repeated MultiplexingRow multiplexing_rows = 2;
+}
+
+// js 77108:ni
+message MultiplexingRow {
+  int32 iban_number = 1;
+  int32 value = 2;
+}
+
+// js 77108:i$
+message NasimEncryptedMessage {
+  bytes key = 1;
+  bytes message = 2;
+  int32 message_length = 3;
+  bytes signature = 4;
+}
+
+// js 77108:nj
+message NewPremiumMessage {
+  int64 amount = 1;
+  string target_wallet_id = 2;
+  OriginalMessage original_message = 3;
+  OriginalMessage preview = 4;
+  int32 minimum_required_drm_level = 5;
+}
+
+// js 24458:y
+message Offset {
+  string text = 1;
+}
+
+// js 77108:ri
+message OpenDialogAction {
+  string title = 1;
+  string description = 2;
+  string agree_button = 3;
+  string disagree_button = 4;
+}
+
+// js 77108:C
+message OpenGraphObject {
+  string type = 1;
+  string url = 2;
+  string title = 3;
+  string description = 4;
+  repeated Image images = 5;
+}
+
+// js 25637:C
+message OpenMiniapp {
+  google.protobuf.StringValue short_name = 1;
+  google.protobuf.StringValue startapp_param = 2;
+}
+
+// js 77108:rr
+message OpenUrlAction {
+  string url = 1;
+  int32 browser_type = 2;
+}
+
+// js 51794:v
+message Option {
+  int32 id = 1;
+  string text = 2;
+}
+
+// js 51794:m
+message OptionResult {
+  int32 option_id = 1;
+  int32 votes_count = 2;
+}
+
+// js 77108:ic
+message OrderExt {
+  BillOrderMessage bill_order_message = 1;
+  ChargeOrderMessage charge_order_message = 2;
+  PsProxyOrderMessage ps_proxy_order_message = 3;
+}
+
+// js 77108:id
+message OrderMessage {
+  OrderExt order_ext = 1;
+}
+
+// js 77108:ea
+message OriginalMessage {
+  BankMessage bank_message = 1;
+  BinaryMessage binary_message = 2;
+  DeletedMessage deleted_message = 3;
+  DocumentMessage document_message = 4;
+  EmptyMessage empty_message = 5;
+  JsonMessage json_message = 7;
+  NasimEncryptedMessage nasim_encrypted_message = 8;
+  OrderMessage order_message = 9;
+  PurchaseMessage purchase_message = 10;
+  ServiceMessage service_message = 11;
+  StickerMessage sticker_message = 12;
+  TemplateMessage template_message = 13;
+  TemplateMessageResponse template_message_response = 14;
+  TextMessage text_message = 15;
+  UnsupportedMessage unsupported_message = 16;
+  GiftPacketMessage gift_packet_message = 17;
+  PremiumMessage premium_message = 18;
+  NewPremiumMessage new_premium_message = 19;
+  BoughtPremiumMessage bought_premium_message = 20;
+  AdvertisementMessage advertisement_message = 21;
+  CrowdFundingMessage crowd_funding_message = 23;
+  AnimatedStickerMessage animated_sticker_message = 24;
+  BannedMessage banned_message = 25;
+  LiveMessage live_message = 26;
+  ProtectedMessage protected_message = 27;
+  GoldGiftPacketMessage gold_gift_packet_message = 28;
+  PollMessage poll_message = 29;
+  LongTextMessage long_text_message = 30;
+  StreamedMessage streamed_message = 31;
+  Story story = 100;
+}
+
+// js 5594:I
+message OutPeer {
+  int32 type = 1;
+  int32 id = 2;
+  int64 access_hash = 3;
+}
+
+// js 98503:@Sy
+message OwnStickersChanged {
+  repeated Collection collections = 1;
+}
+
+// js 7486:@vD3
+message PagingData {
+  int32 page_number = 1;
+  int32 page_size = 2;
+}
+
+// js 14087:D
+message ParameterChanged {
+  string key = 1;
+  google.protobuf.StringValue value = 2;
+}
+
+// js 5594:T
+message Participant {
+  int32 type = 1;
+  int32 id = 2;
+  int64 access_hash = 3;
+}
+
+// js 5594:E
+message Peer {
+  int32 type = 1;
+  int32 id = 2;
+}
+
+// js 25562:V
+message PeerHaveScheduleTask {
+  ExPeer ex_peer = 1;
+}
+
+// js 64744:eP
+message PeerState {
+  int32 id = 1;
+  int64 date = 2;
+  int32 peer_state_enum = 3;
+  map<string, MetadataValue> extra = 4;
+}
+
+// js 13926:@sz2
+message PeersInvited {
+  int64 call_id = 1;
+  repeated OutPeer invitees = 2;
+  int64 update_create_date = 9;
+}
+
+// js 13926:@Mkq
+message PeersStateChanged {
+  int64 call_id = 1;
+  repeated PeerState peer_states = 2;
+}
+
+// js 64744:V
+message PendingRequest {
+  string requester_identifier = 1;
+  string name = 2;
+}
+
+// js 65748:W
+message Permanent {
+  int64 expires_at = 1;
+  int64 max_file_bytes = 2;
+  int64 remaining_bytes = 3;
+  int64 danger_zone_entrance_bytes = 4;
+  bool unlimited = 5;
+}
+
+// js 11125:j
+message Permissions {
+  bool see_message = 1;
+  bool delete_message = 2;
+  bool kick_user = 3;
+  bool pin_message = 4;
+  bool invite_user = 5;
+  bool add_admin = 6;
+  bool change_info = 7;
+  bool send_message = 8;
+  bool see_members = 9;
+  bool edit_message = 10;
+  google.protobuf.BoolValue send_media = 11;
+  google.protobuf.BoolValue send_gif_stickers = 12;
+  google.protobuf.BoolValue reply_to_story = 13;
+  google.protobuf.BoolValue forward_message_from = 14;
+  google.protobuf.BoolValue send_gift_packet = 15;
+  google.protobuf.BoolValue start_call = 16;
+  google.protobuf.BoolValue send_link_message = 17;
+  google.protobuf.BoolValue send_forwarded_message = 18;
+  google.protobuf.BoolValue add_story = 19;
+  google.protobuf.BoolValue manage_call = 20;
+  google.protobuf.BoolValue create_topic = 21;
+}
+
+// js 10649:T
+message PhoneNumberChanged {
+  int32 user_id = 1;
+  int64 phone_number = 2;
+}
+
+// js 77108:nk
+message Pin {
+  int32 sender_uid = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  OriginalMessage message = 4;
+  int32 state = 5;
+  repeated Reaction reactions = 6;
+  Attributes attribute = 7;
+  QuotedMessage quoted_message = 8;
+  Date seq = 9;
+  MessageId previous_message_id = 10;
+  MessageId next_message_id = 11;
+  Date edited_at = 12;
+  google.protobuf.Int32Value editor_user_id = 13;
+  Date grouped_id = 14;
+  google.protobuf.BoolValue has_comment = 15;
+  RepliesInfo replies = 16;
+  MessageId reply_to_top_id = 17;
+  google.protobuf.StringValue author_sign = 19;
+}
+
+// js 18913:@HzF
+message PinnedDialogsChanged {
+  int32 folder_id = 1;
+  repeated Dialog pinned_dialogs = 2;
+  repeated ExPeer pinned_peers = 3;
+}
+
+// js 18913:@yvh
+message PinnedTopicsChanged {
+  ExPeer ex_peer = 1;
+  repeated MessageId topic_ids = 2;
+}
+
+// js 77108:rk
+message PollMessage {
+  string question = 1;
+  repeated Option options = 2;
+  bool is_anonymous = 3;
+  int32 type = 4;
+  PollResult result = 5;
+  int64 poll_id = 6;
+}
+
+// js 51794:p
+message PollResult {
+  repeated OptionResult option_results = 1;
+  repeated int64 recent_voters = 2;
+  repeated int64 chosen_option_ids = 3;
+  bool is_closed = 4;
+  int64 poll_id = 5;
+  int32 voters_count = 6;
+}
+
+// js 77673:iF
+message Post {
+  int64 file_id = 1;
+  int64 access_hash = 2;
+  string file_name = 3;
+  int32 file_size = 4;
+  google.protobuf.Int32Value file_storage_version = 5;
+  int64 random_id = 6;
+  int64 date = 7;
+  int32 market_id = 8;
+}
+
+// js 65748:L
+message PredefinedColor {
+  int32 color = 1;
+}
+
+// js 77108:nx
+message PremiumMessage {
+  int64 amount = 1;
+  string target_wallet_id = 2;
+  OriginalMessage original_message = 3;
+  OriginalMessage preview = 4;
+  google.protobuf.StringValue file_mime_type = 5;
+}
+
+// js 25562:j
+message PremiumPurchaseStatus {
+  google.protobuf.BoolValue successful = 1;
+  google.protobuf.BoolValue failed = 2;
+  google.protobuf.BoolValue unknown = 3;
+}
+
+// js 35678:T
+message Presence {
+  UserOnline user_online = 1;
+  UserOffline user_offline = 2;
+}
+
+// js 77673:iH
+message Product {
+  Image256 product_image_location = 1;
+  string product_image_name = 2;
+  Msg product_message = 3;
+  google.protobuf.StringValue market_id = 4;
+  google.protobuf.StringValue title = 5;
+  google.protobuf.Int32Value price = 6;
+  google.protobuf.Int32Value final_price = 7;
+  google.protobuf.Int32Value discount_percent = 8;
+  google.protobuf.StringValue score = 9;
+  google.protobuf.Int32Value number_of_participants = 10;
+  google.protobuf.StringValue image_url = 11;
+  google.protobuf.StringValue url = 12;
+}
+
+// js 77108:ry
+message ProtectedMessage {
+  OriginalMessage message = 1;
+}
+
+// js 77108:iv
+message PsProxyOrderMessage {
+  string psp = 1;
+  string product_type = 2;
+  int32 product_version = 3;
+  Metadata parameters = 4;
+}
+
+// js 77108:na
+message PurchaseMessage {
+  OriginalMessage msg = 1;
+  string account_number = 2;
+  int64 amount = 3;
+  google.protobuf.StringValue regex_amount = 4;
+  int32 request_type = 5;
+  MultiplexingData multiplexing_data = 6;
+  Metadata additional_info = 7;
+  google.protobuf.StringValue target_wallet_id = 8;
+}
+
+// js 77108:ei
+message QuotedMessage {
+  Date message_id = 1;
+  google.protobuf.Int32Value public_group_id = 2;
+  int32 sender_user_id = 3;
+  int64 message_date = 4;
+  OriginalMessage quoted_message_content = 5;
+  Participant quoted_peer = 6;
+  Story story = 8;
+  google.protobuf.StringValue author_sign = 10;
+}
+
+// js 64744:eM
+message RaiseHand {
+  string user_identity = 1;
+}
+
+// js 25562:P
+message RawUpdate {
+  google.protobuf.StringValue type = 1;
+  bytes bytes = 2;
+}
+
+// js 77108:np
+message Reaction {
+  repeated int32 users = 1;
+  string code = 2;
+  Date cardinality = 3;
+  map<string, MetadataValue> ext = 4;
+}
+
+// js 79002:@T7
+message ReactionsUpdate {
+  Peer peer = 1;
+  int64 rid = 2;
+  repeated Reaction reactions = 3;
+  bool reaction_by_me = 4;
+}
+
+// js 77108:iG
+message ReceiptMessage {
+  Metadata message = 1;
+  Metadata transfer_info = 2;
+}
+
+// js 77108:nv
+message RepliedMessage {
+  Participant peer = 1;
+  int64 rid = 2;
+  Date date = 3;
+  Date seq = 4;
+  Story story = 5;
+}
+
+// js 77108:nS
+message RepliesInfo {
+  int32 replies_count = 1;
+  repeated UserPeer recent_repliers = 2;
+  MessageId last_message = 3;
+}
+
+// js 77108:i0
+message ReplyKeyboardMarkup {
+  repeated ListOfKeyboardList list_of_keyboard_list = 1;
+  bool resize_keyboard = 2;
+}
+
+// js 77108:i8
+message ReplyKeyboardRemove {
+  bool remove_keyboard = 1;
+  google.protobuf.BoolValue selective = 2;
+}
+
+// js 23439:@Jv
+message RequestBankiAccessFor {
+  Peer bot = 1;
+  RequestBankiAccessForService service = 2;
+}
+
+// js 34959:@qC
+message RequestBankiAccessForService {
+  string service_key = 1;
+  string service_fa_name = 2;
+  string service_en_name = 3;
+}
+
+// js 77108:n2
+message RequestChat {
+  int32 request_id = 1;
+  bool chat_is_channel = 2;
+  bool chat_is_forum = 3;
+  bool chat_has_username = 4;
+  bool chat_is_created = 5;
+  BotAdministratorRights user_administrator_rights = 6;
+  BotAdministratorRights bot_administrator_rights = 7;
+  bool bot_is_member = 8;
+}
+
+// js 23439:@ux
+message RequestLogin {
+  Peer bot = 1;
+  RequestBankiAccessForService service = 3;
+}
+
+// js 77108:n8
+message RequestPoll {
+  string type = 1;
+}
+
+// js 77108:n0
+message RequestUser {
+  int32 request_id = 1;
+  bool user_is_bot = 2;
+  bool user_is_premium = 3;
+}
+
+// js 65748:D
+message RgbColor {
+  int32 rgb = 1;
+}
+
+// js 64744:es
+message RoomOptions {
+  VideoTrackPublishDefaults video_track_publish_defaults = 1;
+  VideoTrackPublishDefaults screen_share_track_publish_defaults = 2;
+  AudioTrackPublishDefaults audio_track_publish_defaults = 3;
+  IsStream adaptive_stream = 4;
+  IsStream dynacast = 5;
+}
+
+// js 98503:@sf
+message SavedGifsChanged {
+}
+
+// js 18913:h
+message SendMessageRequest {
+  Participant peer = 1;
+  int64 rid = 2;
+  OriginalMessage message = 3;
+  google.protobuf.Int32Value is_only_for_user = 4;
+  RepliedMessage quoted_message_reference = 5;
+  OutPeer ex_peer = 6;
+  bool is_silent = 7;
+  MessageId thread_id = 8;
+}
+
+// js 18913:k
+message SendMultiMediaMessageRequest {
+  OutPeer peer = 1;
+  repeated MultiMedia multi_media = 2;
+  RepliedMessage replied_message = 3;
+  int64 grouped_id = 4;
+  MessageId thread_id = 5;
+}
+
+// js 83329:b
+message SeqDateState {
+  int32 seq = 1;
+  int64 date = 2;
+  bytes state = 3;
+  map<string, MetadataValue> ext = 4;
+  int64 seq_big = 5;
+}
+
+// js 83329:g
+message SeqStateSeqBig {
+  int32 seq = 1;
+  bytes state = 2;
+  int64 seq_big = 3;
+}
+
+// js 25637:R
+message Service {
+  int64 id = 1;
+  string name = 2;
+  FileLocation icon = 4;
+  bool is_shortcut = 5;
+  ServiceAction action = 6;
+}
+
+// js 25637:N
+message ServiceAction {
+  StartBot start_bot = 1;
+  OpenMiniapp open_miniapp = 2;
+}
+
+// js 77108:te
+message ServiceExAnonymousContact {
+  google.protobuf.StringValue desc = 1;
+}
+
+// js 77108:tS
+message ServiceExBecameOrphaned {
+}
+
+// js 77108:tA
+message ServiceExCallRecordStateChanged {
+  int32 starter_user_id = 1;
+  bool is_started = 2;
+}
+
+// js 77108:e2
+message ServiceExChangedAbout {
+  google.protobuf.StringValue about = 1;
+}
+
+// js 77108:e4
+message ServiceExChangedAvatar {
+  Avatar avatar = 1;
+}
+
+// js 77108:eJ
+message ServiceExChangedNick {
+  google.protobuf.StringValue nick = 1;
+}
+
+// js 77108:eX
+message ServiceExChangedTitle {
+  string title = 1;
+}
+
+// js 77108:e0
+message ServiceExChangedTopic {
+  google.protobuf.StringValue topic = 1;
+}
+
+// js 77108:ty
+message ServiceExChatArchived {
+}
+
+// js 77108:tk
+message ServiceExChatRestored {
+}
+
+// js 77108:e8
+message ServiceExContactRegistered {
+  int32 uid = 1;
+}
+
+// js 77108:eR
+message ServiceExGiftPacketOpened {
+  int32 user_id = 1;
+  int64 msg_rid = 2;
+  int64 msg_date = 3;
+}
+
+// js 77108:eD
+message ServiceExGiftPacketOpenedCompact {
+  int32 last_user_id = 1;
+  int32 others_count = 2;
+  int64 msg_rid = 3;
+  int64 msg_date = 4;
+}
+
+// js 77108:tp
+message ServiceExGroupCallEnded {
+  GroupCall group_call = 1;
+  bool missed = 2;
+  map<string, string> extra = 3;
+  map<string, MetadataValue> ext = 4;
+}
+
+// js 77108:tl
+message ServiceExGroupCallStarted {
+  GroupCall group_call = 1;
+  map<string, string> extra = 2;
+  map<string, MetadataValue> ext = 3;
+}
+
+// js 77108:eK
+message ServiceExGroupCreated {
+}
+
+// js 77108:tC
+message ServiceExMiniAppDataSent {
+}
+
+// js 77108:ej
+message ServiceExNewUserWelcome {
+}
+
+// js 77108:tN
+message ServiceExPassportDataSent {
+}
+
+// js 77108:ti
+message ServiceExPhoneCall {
+  int32 duration = 1;
+  Date start_date = 2;
+  int32 discard_reason = 3;
+  google.protobuf.BoolValue is_video = 5;
+  map<string, string> extra = 6;
+  map<string, MetadataValue> ext = 7;
+  Call call = 8;
+}
+
+// js 77108:e7
+message ServiceExPhoneMissed {
+}
+
+// js 77108:tL
+message ServiceExTopicClosed {
+  MessageId topic_id = 1;
+  int32 closer_id = 2;
+}
+
+// js 77108:tR
+message ServiceExTopicCreated {
+  google.protobuf.StringValue title = 1;
+  google.protobuf.StringValue emoji = 2;
+}
+
+// js 77108:tD
+message ServiceExTopicOpened {
+  MessageId topic_id = 1;
+  int32 opener_id = 2;
+}
+
+// js 77108:tx
+message ServiceExTopicRenamed {
+  MessageId topic_id = 1;
+  string title = 2;
+  string emoji = 3;
+  int32 renamer_id = 4;
+  string previous_title = 5;
+  string previous_emoji = 6;
+}
+
+// js 77108:ex
+message ServiceExUserInvited {
+  int32 invited_uid = 1;
+}
+
+// js 77108:eG
+message ServiceExUserJoined {
+}
+
+// js 77108:e$
+message ServiceExUserKicked {
+  int32 kicked_uid = 1;
+}
+
+// js 77108:eW
+message ServiceExUserLeft {
+  int32 left_uid = 1;
+}
+
+// js 77108:eN
+message ServiceMessage {
+  string text = 1;
+  ServiceMessageExt ext = 2;
+}
+
+// js 77108:eL
+message ServiceMessageExt {
+  ServiceExBecameOrphaned service_ex_became_orphaned = 1;
+  ServiceExChangedAbout service_ex_changed_about = 2;
+  ServiceExChangedAvatar service_ex_changed_avatar = 3;
+  ServiceExChangedNick service_ex_changed_nick = 4;
+  ServiceExChangedTitle service_ex_changed_title = 5;
+  ServiceExChangedTopic service_ex_changed_topic = 6;
+  ServiceExChatArchived service_ex_chat_archived = 7;
+  ServiceExChatRestored service_ex_chat_restored = 8;
+  ServiceExContactRegistered service_ex_contact_registered = 9;
+  ServiceExGroupCreated service_ex_group_created = 10;
+  ServiceExPhoneCall service_ex_phone_call = 11;
+  ServiceExPhoneMissed service_ex_phone_missed = 12;
+  ServiceExUserInvited service_ex_user_invited = 13;
+  ServiceExUserJoined service_ex_user_joined = 14;
+  ServiceExUserKicked service_ex_user_kicked = 15;
+  ServiceExUserLeft service_ex_user_left = 16;
+  ServiceExGiftPacketOpened service_ex_gift_packet_opened = 17;
+  ServiceExGiftPacketOpenedCompact service_ex_gift_packet_opened_compact = 18;
+  ServiceExNewUserWelcome service_ex_new_user_welcome = 19;
+  ServiceExGroupCallStarted service_ex_group_call_started = 20;
+  ServiceExGroupCallEnded service_ex_group_call_ended = 21;
+  ServiceExCallRecordStateChanged service_ex_call_record_state_changed = 22;
+  ServiceExMiniAppDataSent service_ex_mini_app_data_sent = 23;
+  ServiceExAnonymousContact service_ex_anonymous_contact = 24;
+  ServiceExPassportDataSent service_ex_passport_data_sent = 25;
+  ServiceExTopicCreated service_ex_topic_created = 26;
+  ServiceExTopicOpened service_ex_topic_opened = 27;
+  ServiceExTopicClosed service_ex_topic_closed = 28;
+  ServiceExTopicRenamed service_ex_topic_renamed = 29;
+}
+
+// js 77108:ra
+message ShowSnackBarAction {
+  string text = 1;
+}
+
+// js 64744:Q
+message SimulcastLayer {
+  Capture capture = 1;
+  Encoding encoding = 2;
+}
+
+// js 61193:@C7W
+message SlowModeChanged {
+  int32 group_id = 1;
+  bool slowmode_enabled = 2;
+}
+
+// js 25637:A
+message StartBot {
+  google.protobuf.StringValue start_param = 1;
+}
+
+// js 25562:g
+message StartLive {
+  Info info = 1;
+}
+
+// js 22663:a
+message Sticker {
+  int32 id = 1;
+  google.protobuf.StringValue emoji = 2;
+  Image256 image128 = 3;
+  Image256 image512 = 4;
+  Image256 image256 = 5;
+  int32 format = 6;
+  Image256 animation = 7;
+}
+
+// js 98503:@mC
+message StickerCollectionsChanged {
+  repeated Collection collections = 1;
+}
+
+// js 77108:t7
+message StickerMessage {
+  google.protobuf.Int32Value sticker_id = 1;
+  google.protobuf.BytesValue fast_preview = 2;
+  Image256 image512 = 3;
+  Image256 image256 = 4;
+  google.protobuf.Int32Value sticker_collection_id = 5;
+  Date sticker_collection_access_hash = 6;
+  int32 format = 7;
+  Image256 animation = 8;
+}
+
+// js 98503:@BU
+message StickerPacksChanged {
+}
+
+// js 77108:el
+message Story {
+  string story_id = 1;
+  OutPeer owner = 2;
+}
+
+// js 77108:rC
+message StreamedMessage {
+  OriginalMessage message = 1;
+  int32 message_stream_status = 2;
+}
+
+// js 77108:ey
+message Style {
+  google.protobuf.BoolValue show_paragraph = 1;
+  BgColor paragraph_color = 2;
+  BgColor bg_color = 3;
+}
+
+// js 25562:u
+message SubscriptionPurchaseStatus {
+  string order_id = 1;
+  int32 status = 2;
+  int64 amount_paid = 3;
+  int64 expires_at = 4;
+  string reference = 5;
+}
+
+// js 77108:nJ
+message SwitchInlineQueryChosenChat {
+  string query = 1;
+  bool allow_user_chats = 2;
+  bool allow_bot_chats = 3;
+  bool allow_group_chats = 4;
+  bool allow_channel_chats = 5;
+}
+
+// js 24458:k
+message TargetUserId {
+  int32 value = 1;
+}
+
+// js 77108:i7
+message TemplateMessage {
+  OriginalMessage general_message = 1;
+  int64 template_message_id = 2;
+  repeated BtnList btn_list = 3;
+  google.protobuf.StringValue response_type = 4;
+  InlineKeyboardMarkup inline_keyboard_markup = 5;
+  ReplyKeyboardMarkup reply_keyboard_markup = 6;
+  ReplyKeyboardRemove reply_keyboard_remove = 7;
+}
+
+// js 77108:ne
+message TemplateMessageResponse {
+  string tmr_message = 1;
+  int64 template_message_response_id = 2;
+  OriginalMessage message = 3;
+}
+
+// js 64362:Z
+message TemporaryLifetimeChanged {
+  int32 temporary_lifetime_days = 1;
+}
+
+// js 41835:d
+message TerminationSignal {
+}
+
+// js 41835:a
+message TextChunk {
+  string text = 1;
+}
+
+// js 77108:eA
+message TextCommand {
+  string command = 1;
+  string args = 2;
+}
+
+// js 77108:em
+message TextExMarkdown {
+  string markdown = 2;
+}
+
+// js 77108:ef
+message TextLinkPreview {
+  LinkPreview link_preview = 1;
+}
+
+// js 77108:eu
+message TextMessage {
+  string text = 1;
+  repeated int32 mentions = 2;
+  TextMessageExt ext = 3;
+  MessageTag message_tag = 4;
+}
+
+// js 77108:ep
+message TextMessageExt {
+  TextCommand text_command = 1;
+  TextExMarkdown text_ex_markdown = 2;
+  TextModernMessage text_modern_message = 3;
+  TextLinkPreview text_link_preview = 4;
+}
+
+// js 77108:ev
+message TextModernMessage {
+  google.protobuf.StringValue text = 1;
+  google.protobuf.StringValue sender_name_override = 2;
+  Avatar sender_photo_override = 3;
+  Style style = 4;
+  repeated Attache attaches = 5;
+}
+
+// js 18913:@wN5
+message ThreadEditMessage {
+  Peer peer = 1;
+  int64 rid = 2;
+  OriginalMessage message = 3;
+  Date date = 4;
+  google.protobuf.Int32Value updater_user_id = 5;
+  MessageId thread_id = 6;
+  TargetUserId quoted_comment_reply_sender_id = 7;
+  OriginalMessage updated_content_type_message = 8;
+  ExPeer ex_peer = 9;
+  repeated int32 added_mention_user_ids = 10;
+}
+
+// js 18913:@TIF
+message ThreadMessage {
+  Peer peer = 1;
+  int32 sender_uid = 2;
+  int64 date = 3;
+  int64 rid = 4;
+  OriginalMessage message = 5;
+  Attributes attributes = 6;
+  QuotedMessage quoted_message = 7;
+  MessageId previous_message_id = 9;
+  Date grouped_id = 10;
+  bool is_silent = 11;
+  bool has_comment = 12;
+  MessageId thread_id = 13;
+  ExPeer ex_peer = 14;
+  MessageId thread_previous_message_id = 15;
+  google.protobuf.StringValue author_sign = 17;
+}
+
+// js 65748:N
+message Thumb {
+  int32 w = 1;
+  int32 h = 2;
+  bytes thumb = 3;
+  FileLocation opt_file_location = 4;
+}
+
+// js 77108:rA
+message Topic {
+  MessageId topic_id = 1;
+  string title = 2;
+  int64 last_msg_date = 3;
+  int64 last_msg_rid = 4;
+  OriginalMessage message = 5;
+  int32 state = 6;
+  bool is_message_forwarded = 7;
+  int32 sender_uid = 8;
+  Date first_unread_date = 9;
+  string emoji = 10;
+  int32 unread_count = 11;
+  int32 creator_uid = 12;
+  int64 closed_at = 13;
+  repeated MessageId unread_mentions = 15;
+  repeated MessageId unread_reactions = 16;
+  bool is_pinned = 17;
+}
+
+// js 18913:@tcl
+message TopicCleared {
+  ExPeer ex_peer = 1;
+  MessageId topic_id = 2;
+  int64 cleared_at = 3;
+}
+
+// js 18913:@tww
+message TopicCreated {
+  ExPeer ex_peer = 1;
+  MessageId topic_id = 2;
+  string title = 3;
+  int32 creator_uid = 4;
+  string emoji = 5;
+}
+
+// js 18913:@oL9
+message TopicDeleted {
+  ExPeer ex_peer = 1;
+  MessageId topic_id = 2;
+}
+
+// js 18913:@ASw
+message TopicEdited {
+  ExPeer ex_peer = 1;
+  MessageId topic_id = 2;
+  string title = 3;
+  int32 editor_uid = 4;
+  string emoji = 5;
+  int32 state = 6;
+}
+
+// js 61193:@AF$
+message TopicsChanged {
+  int32 group_id = 1;
+  bool topics_enabled = 2;
+  repeated Topic topics = 3;
+  int32 topics_view = 4;
+}
+
+// js 18913:@hLf
+message TopicsViewChanged {
+  ExPeer ex_peer = 1;
+  int32 topics_view = 2;
+}
+
+// js 77108:ik
+message Transaction {
+  int64 id = 1;
+  string transaction_name = 2;
+  string transaction_channel = 3;
+  int64 transaction_date = 4;
+  string transaction_amount_with_sign = 5;
+  string transaction_type = 6;
+  int32 category_id = 7;
+  string comment = 8;
+  int32 brno = 9;
+  string transaction_trace = 10;
+  google.protobuf.Int32Value hyper_link = 11;
+}
+
+// js 73152:m
+message TranscriptReady {
+  DownloadSource download_source = 1;
+  OutPeer out_peer = 2;
+  MessageId message_id = 3;
+  Error error = 4;
+}
+
+// js 77108:re
+message Type {
+  OpenDialogAction open_dialog_action = 1;
+  OpenUrlAction open_url_action = 2;
+  ShowSnackBarAction show_snack_bar_action = 3;
+  DoNothingAction do_nothing_action = 4;
+}
+
+// js 96552:@ld
+message Typing {
+  Peer peer = 1;
+  int32 uid = 2;
+  int32 typing_type = 3;
+}
+
+// js 96552:@XU
+message TypingStop {
+  Peer peer = 1;
+  int32 uid = 2;
+  int32 typing_type = 3;
+}
+
+// js 77108:t8
+message UnsupportedMessage {
+}
+
+// js 25562:D
+message Update {
+  ChatGroupsChanged chat_groups_changed = 1;
+  MessageSent message_sent = 4;
+  ContactRegistered contact_registered = 5;
+  Typing typing = 6;
+  UpdateUserOnline user_online = 7;
+  UpdateUserOffline user_offline = 8;
+  UserLastSeen user_last_seen = 9;
+  UserAvatarChanged user_avatar_changed = 16;
+  MessageRead message_read = 19;
+  GroupUserInvitedObsolete group_user_invited_obsolete = 21;
+  GroupUserLeaveObsolete group_user_leave_obsolete = 23;
+  GroupUserKickObsolete group_user_kick_obsolete = 24;
+  UserNameChanged user_name_changed = 32;
+  GroupOnline group_online = 33;
+  UserLastSeenUnknown user_last_seen_unknown = 34;
+  GroupInviteObsolete group_invite_obsolete = 36;
+  GroupTitleChangedObsolete group_title_changed_obsolete = 38;
+  GroupAvatarChangedObsolete group_avatar_changed_obsolete = 39;
+  ContactsAdded contacts_added = 40;
+  ContactsRemoved contacts_removed = 41;
+  GroupMembersUpdateObsolete group_members_update_obsolete = 44;
+  MessageDelete message_delete = 46;
+  ChatClear chat_clear = 47;
+  ChatDelete chat_delete = 48;
+  MessageReadByMe message_read_by_me = 50;
+  UserLocalNameChanged user_local_name_changed = 51;
+  MessageReceived message_received = 54;
+  ThreadMessage message = 55;
+  GroupNicknameChanged group_nickname_changed = 57;
+  RawUpdate raw_update = 80;
+  TypingStop typing_stop = 81;
+  EmptyUpdate empty_update = 85;
+  ForceClearCache force_clear_cache = 86;
+  ChatShow chat_show = 93;
+  ChatArchive chat_archive = 94;
+  ChatFavourite chat_favourite = 95;
+  ParameterChanged parameter_changed = 131;
+  UserContactsChanged user_contacts_changed = 134;
+  OwnStickersChanged own_stickers_changed = 161;
+  ThreadEditMessage message_content_changed = 162;
+  MessageDateChanged message_date_changed = 163;
+  StickerCollectionsChanged sticker_collections_changed = 164;
+  MessageQuotedChanged message_quoted_changed = 169;
+  UserNickChanged user_nick_changed = 209;
+  UserAboutChanged user_about_changed = 210;
+  UserPreferredLanguagesChanged user_preferred_languages_changed = 212;
+  GroupTopicChangedObsolete group_topic_changed_obsolete = 213;
+  GroupAboutChangedObsolete group_about_changed_obsolete = 214;
+  UserTimeZoneChanged user_time_zone_changed = 216;
+  UserBotCommandsChanged user_bot_commands_changed = 217;
+  UserExtChanged user_ext_changed = 218;
+  UserFullExtChanged user_full_ext_changed = 219;
+  ReactionsUpdate reactions_update = 222;
+  UserExInfoChanged user_ex_info_changed = 225;
+  UserDefaultBankAccountChanged user_default_bank_account_changed = 226;
+  UserDefaultCardNumberChanged user_default_card_number_changed = 227;
+  UserDefaultCardNumberRemoved user_default_card_number_removed = 228;
+  CardinalityChanged cardinality_changed = 254;
+  GroupMessagePinned group_message_pinned = 721;
+  GroupPinRemoved group_pin_removed = 722;
+  GroupRestrictionChanged group_restriction_changed = 723;
+  GroupTitleChanged group_title_changed = 2609;
+  GroupAvatarChanged group_avatar_changed = 2610;
+  GroupMemberChanged group_member_changed = 2612;
+  GroupExtChanged group_ext_changed = 2613;
+  GroupMembersUpdated group_members_updated = 2614;
+  GroupMembersBecameAsync group_members_became_async = 2615;
+  GroupTopicChanged group_topic_changed = 2616;
+  GroupAboutChanged group_about_changed = 2617;
+  GroupFullExtChanged group_full_ext_changed = 2618;
+  GroupOwnerChanged group_owner_changed = 2619;
+  GroupHistoryShared group_history_shared = 2620;
+  GroupMembersCountChanged group_members_count_changed = 2622;
+  GroupMemberDiff group_member_diff = 2623;
+  GroupCanSendMessagesChanged group_can_send_messages_changed = 2624;
+  GroupCanViewMembersChanged group_can_view_members_changed = 2625;
+  GroupCanInviteMembersChanged group_can_invite_members_changed = 2626;
+  GroupMemberAdminChanged group_member_admin_changed = 2627;
+  GroupBecameOrphaned group_became_orphaned = 2628;
+  UserBlocked user_blocked = 2629;
+  UserUnblocked user_unblocked = 2630;
+  GroupExInfoChanged group_ex_info_changed = 2865;
+  ChannelNickChanged channel_nick_changed = 2880;
+  RequestLogin request_login = 3897;
+  AccountDeleted account_deleted = 43607;
+  ChannelAdvertisementTypeChanged channel_advertisement_type_changed = 52801;
+  ChannelAdTagIdChanged channel_ad_tag_id_changed = 52802;
+  PhoneNumberChanged phone_number_changed = 52803;
+  GroupMemberPermissionsChanged group_member_permissions_changed = 52804;
+  GroupDefaultPermissionsChanged group_default_permissions_changed = 52805;
+  VitrineChanged vitrine_changed = 52806;
+  CallStarted call_started = 52807;
+  CallAccepted call_accepted = 52808;
+  CallDiscarded call_discarded = 52809;
+  CallReceived call_received = 52810;
+  GroupCallStarted group_call_started = 52811;
+  GroupCallEnded group_call_ended = 52812;
+  CallReactionSent call_reaction_sent = 52813;
+  StickerPacksChanged sticker_packs_changed = 52814;
+  Messages messages = 52815;
+  CallUpgraded call_upgraded = 52816;
+  PeersInvited peers_invited = 52817;
+  MultiPeerCallStarted multi_peer_call_started = 52818;
+  PeersStateChanged peers_state_changed = 52819;
+  SavedGifsChanged saved_gifs_changed = 52820;
+  HidePrivacyBar hide_privacy_bar = 52824;
+  MessageReaction message_reactions = 52825;
+  CallLinkGenerated call_link_generated = 52826;
+  CallJoinRequestReceived call_join_request_received = 52827;
+  CallJoinRequestAnswered call_join_request_answered = 52828;
+  MentionReadByMe mention_read_by_me = 52829;
+  PinnedDialogsChanged pinned_dialogs_changed = 52830;
+  MessageReactionsReadByMe message_reactions_read_by_me = 52832;
+  MessageNewReaction message_new_reaction = 54323;
+  CallEvent call_event = 54324;
+  StartLive start_live = 54328;
+  EndLive end_live = 54329;
+  FolderCreated folder_created = 54332;
+  FolderDeleted folder_deleted = 54333;
+  FoldersReordered folders_reordered = 54334;
+  DialogsMarkedAsRead dialogs_marked_as_read = 54335;
+  DialogsMarkedAsUnread dialogs_marked_as_unread = 54336;
+  FolderEdited folder_edited = 54337;
+  CallAction call_action = 54338;
+  DialogsUnpinned dialogs_unpinned = 54339;
+  MessagePinned message_pinned = 54340;
+  MessagesUnPinned messages_un_pinned = 54341;
+  TranscriptReady transcript_ready = 54342;
+  GeneralNotificationMessage general_notification_message = 54343;
+  AskBotReview ask_bot_review = 54344;
+  DialogArchiveStatus dialog_archive_status = 54345;
+  PremiumPurchaseStatus premium_purchase_status = 54346;
+  EndpointChanged endpoint_changed = 54347;
+  TopicCreated topic_created = 54348;
+  TopicEdited topic_edited = 54349;
+  TopicDeleted topic_deleted = 54350;
+  MessageStreamChunks message_stream_chunks = 54351;
+  PeerHaveScheduleTask peer_have_schedule_task = 54352;
+  AllContactsRemoved all_contacts_removed = 54353;
+  ChannelSignMessagesChanged channel_sign_messages_changed = 54354;
+  SlowModeChanged slow_mode_changed = 54355;
+  AiEnableChanged ai_enable_changed = 54356;
+  MessageCategoriesChanged message_categories_changed = 54357;
+  UserBotServicesChanged user_bot_services_changed = 54358;
+  SubscriptionPurchaseStatus subscription_purchase_status = 54359;
+  TopicsChanged topics_changed = 54360;
+  TopicsViewChanged topics_view_changed = 54361;
+  TopicCleared topic_cleared = 54362;
+  UploadPermanentQuotaChanged upload_permanent_quota_changed = 54363;
+  TemporaryLifetimeChanged temporary_lifetime_changed = 54364;
+  UploadTemporaryQuotaChanged upload_temporary_quota_changed = 54365;
+  UploadPermanentDangerZoneChanged upload_permanent_danger_zone_changed = 54366;
+  UploadTemporaryDangerZoneChanged upload_temporary_danger_zone_changed = 54367;
+  PinnedTopicsChanged pinned_topics_changed = 54368;
+  RequestBankiAccessFor request_banki_access_for = 62398;
+  WalletUpdated wallet_updated = 62732;
+  WalletBalanceUpdated wallet_balance_updated = 62753;
+}
+
+// js 96552:@_9
+message UpdateUserOffline {
+  int32 uid = 1;
+  int32 device_type = 2;
+  google.protobuf.StringValue device_category = 3;
+}
+
+// js 96552:@sn
+message UpdateUserOnline {
+  int32 uid = 1;
+  int32 device_type = 2;
+  google.protobuf.StringValue device_category = 3;
+  Date expires_at = 4;
+}
+
+// js 64362:en
+message UploadPermanentDangerZoneChanged {
+  int64 entrance_bytes = 1;
+}
+
+// js 64362:Q
+message UploadPermanentQuotaChanged {
+  Permanent permanent = 1;
+}
+
+// js 64362:eo
+message UploadTemporaryDangerZoneChanged {
+  int64 entrance_bytes = 1;
+}
+
+// js 64362:et
+message UploadTemporaryQuotaChanged {
+  Permanent temporary = 1;
+}
+
+// js 25637:W
+message User {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string name = 3;
+  google.protobuf.StringValue local_name = 4;
+  int32 sex = 5;
+  Avatar avatar = 6;
+  google.protobuf.BoolValue is_bot = 7;
+  google.protobuf.StringValue nick = 9;
+  map<string, MetadataValue> ext = 14;
+  Date state_version = 15;
+  google.protobuf.BoolValue is_deleted = 16;
+  repeated ContactInfo contact_info = 17;
+  int32 puppeteer = 18;
+  Date created_at = 19;
+  ExInfo ex_info = 20;
+  BotExInfo bot_ex_info = 21;
+}
+
+// js 10649:F
+message UserAboutChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue about = 2;
+}
+
+// js 10649:I
+message UserAvatarChanged {
+  int32 uid = 1;
+  Avatar avatar = 2;
+  Avatars avatars = 3;
+}
+
+// js 10649:ew
+message UserBlocked {
+  int32 uid = 1;
+}
+
+// js 10649:Z
+message UserBotCommandsChanged {
+  int32 uid = 1;
+  repeated BotCommand commands = 2;
+}
+
+// js 10649:Q
+message UserBotServicesChanged {
+  int32 bot_id = 1;
+  repeated Service services = 2;
+}
+
+// js 10649:M
+message UserContactsChanged {
+  int32 uid = 1;
+  repeated ContactInfo contact_records = 4;
+}
+
+// js 10649:B
+message UserDefaultBankAccountChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue default_bank_account = 2;
+}
+
+// js 10649:H
+message UserDefaultCardNumberChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue default_card_number = 2;
+}
+
+// js 10649:Y
+message UserDefaultCardNumberRemoved {
+  int32 uid = 1;
+}
+
+// js 10649:V
+message UserExInfoChanged {
+  int32 uid = 1;
+  ExInfo ex_info = 2;
+}
+
+// js 10649:et
+message UserExtChanged {
+  int32 uid = 1;
+  Metadata ext = 2;
+}
+
+// js 10649:en
+message UserFullExtChanged {
+  int32 uid = 1;
+  Metadata ext = 3;
+}
+
+// js 96552:@It
+message UserLastSeen {
+  int32 uid = 1;
+  int64 date = 2;
+  int32 device_type = 3;
+  google.protobuf.StringValue device_category = 4;
+}
+
+// js 96552:@QW
+message UserLastSeenUnknown {
+  int32 uid = 1;
+  int32 device_type = 2;
+  google.protobuf.StringValue device_category = 3;
+  Date date = 4;
+  int32 value = 5;
+}
+
+// js 10649:O
+message UserLocalNameChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue local_name = 2;
+}
+
+// js 10649:P
+message UserNameChanged {
+  int32 uid = 1;
+  string name = 2;
+}
+
+// js 10649:U
+message UserNickChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue nickname = 2;
+}
+
+// js 35678:w
+message UserOffline {
+  UserPeer peer = 1;
+  google.protobuf.BoolValue user_last_seen_unknown = 2;
+  Date date = 3;
+  int32 unknown_last_seen_value = 4;
+}
+
+// js 35678:E
+message UserOnline {
+  UserPeer peer = 1;
+  Date expires_at = 2;
+}
+
+// js 5594:P
+message UserPeer {
+  int32 uid = 1;
+  int64 access_hash = 2;
+}
+
+// js 10649:z
+message UserPreferredLanguagesChanged {
+  int32 uid = 1;
+  repeated string preferred_languages = 2;
+}
+
+// js 10649:q
+message UserTimeZoneChanged {
+  int32 uid = 1;
+  google.protobuf.StringValue time_zone = 2;
+}
+
+// js 10649:eT
+message UserUnblocked {
+  int32 uid = 1;
+}
+
+// js 64744:en
+message VideoTrackPublishDefaults {
+  Encoding video_encoding = 1;
+  IsStream simulcast = 2;
+  Offset video_codec = 3;
+  Offset scalability_mode = 4;
+  BackupCodec backup_codec = 5;
+  int32 degradation_preference = 6;
+  repeated SimulcastLayer simulcast_layers = 7;
+}
+
+// js 25562:U
+message VitrineChanged {
+  string version = 1;
+}
+
+// js 13370:u
+message Wallet {
+  string id = 1;
+  repeated Balance balances = 2;
+  google.protobuf.StringValue wallet_link = 3;
+  google.protobuf.BoolValue is_active = 4;
+}
+
+// js 13370:E
+message WalletBalanceUpdated {
+  string wallet_id = 1;
+  Balance new_balance = 2;
+}
+
+// js 13370:N
+message WalletUpdated {
+  Wallet new_wallet = 1;
+}
+
+// js 77108:nK
+message WebApp {
+  string url = 1;
+}

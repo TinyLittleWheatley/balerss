@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package bale.maviz.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/maviz/v1;mavizv1";
+
+// js 77673:eX
+message GetDifferenceRequest {
+  repeated RouteSequence route_sequences = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 77673:eQ
+message GetDifferenceResponse {
+  map<int32, GroupEvents> group_events = 1;
+  repeated .bale.common.UserPeer users_refs = 2;
+  repeated .bale.common.GroupPeer groups_refs = 3;
+}
+
+// js 77673:eK
+message GroupEvents {
+  int32 last_sequence = 2;
+  bool need_more = 3;
+  repeated .bale.common.Update updates = 4;
+  google.protobuf.BoolValue too_long = 5;
+}
+
+// js 14087:m
+message HashEndpoint {
+  string host = 1;
+  string known_ip = 2;
+  repeated string tls_public_key_hash = 3;
+  bool is_trusted = 4;
+}
+
+// js 14087:x
+message HashEndpointChanged {
+  repeated HashEndpoint hash_endpoints = 1;
+}
+
+// js 77673:eW
+message Mtupdate {
+  int32 header = 1;
+  bytes body = 2;
+  repeated int32 user_ids = 3;
+  repeated int32 group_ids = 4;
+}
+
+// js 77673:eJ
+message RouteSequence {
+  int32 route_id = 1;
+  int32 last_sequence = 2;
+}
+
+// js 77673:e2
+message SubscribeToThreadUpdatesRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId thread_id = 2;
+}
+
+// js 77673:eZ
+message SubscribeToUpdatesRequest {
+  bool is_mt_proto = 1;
+  bool ignore_group_updates = 2;
+}
+
+// js 77673:eY
+message SubscribeToUpdatesResponse {
+  .bale.common.Update update = 1;
+  int32 route_id = 2;
+  int32 sequence = 3;
+  int64 timestamp = 4;
+  WeakEvent weak_event = 5;
+  Mtupdate mtupdate = 6;
+  Updates updates = 7;
+}
+
+// js 73152:w
+message TranscriptionStreamChunk {
+  int32 chunk_id = 1;
+  string content = 2;
+  .bale.common.OutPeer out_peer = 3;
+  .bale.common.MessageId message_id = 4;
+}
+
+// js 77673:e3
+message UnsubscribeFromThreadUpdatesRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId thread_id = 2;
+}
+
+// js 77673:e1
+message Updates {
+  repeated .bale.common.Update updates = 1;
+}
+
+// js 77673:ez
+message WeakEvent {
+  .bale.common.Typing typing = 1;
+  .bale.common.TypingStop typing_stop = 2;
+  .bale.common.UpdateUserOnline user_online = 3;
+  .bale.common.UpdateUserOffline user_offline = 4;
+  .bale.common.UserLastSeenUnknown user_last_seen_unknown = 5;
+  .bale.common.UserLastSeen user_last_seen = 6;
+  .bale.common.GroupOnline group_online = 7;
+  .bale.common.CallReactionSent call_reaction_sent = 8;
+  .bale.common.MessageReaction message_reaction = 9;
+  .bale.common.ThreadMessage thread_message = 10;
+  .bale.common.ThreadEditMessage thread_edit_message = 11;
+  .bale.common.MessageDelete thread_delete_message = 12;
+  .bale.common.CallAction call_action = 13;
+  .bale.common.AskBotReview ask_bot_review = 14;
+  .bale.common.EndpointChanged endpoint_changed = 15;
+  HashEndpointChanged hash_endpoint_changed = 16;
+  TranscriptionStreamChunk transcription_stream_chunk = 17;
+  .bale.common.MessageStreamChunks message_stream_chunks = 18;
+}
+
+service MavizStream {
+  rpc GetDifference(GetDifferenceRequest) returns (GetDifferenceResponse);
+  rpc SubscribeToThreadUpdates(SubscribeToThreadUpdatesRequest) returns (.bale.common.Empty);
+  rpc SubscribeToUpdates(SubscribeToUpdatesRequest) returns (stream SubscribeToUpdatesResponse);
+  rpc UnsubscribeFromThreadUpdates(UnsubscribeFromThreadUpdatesRequest) returns (.bale.common.Empty);
+}

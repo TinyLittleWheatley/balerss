@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package bale.message_stream.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/message_stream/v1;messagestreamv1";
+
+// js 41835:h
+message CancelMessageStreamRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 41835:k
+message CancelMessageStreamResponse {
+}
+
+// js 41835:p
+message ReceiveMessageStreamRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId message_id = 2;
+  google.protobuf.Int32Value from_chunk_id = 3;
+}
+
+// js 41835:v
+message ReceiveMessageStreamResponse {
+  google.protobuf.Int32Value chunk_timeout_millis = 1;
+  repeated .bale.common.Chunk chunks = 2;
+}
+
+service MessageStream {
+  rpc CancelMessageStream(CancelMessageStreamRequest) returns (CancelMessageStreamResponse);
+  rpc ReceiveMessageStream(ReceiveMessageStreamRequest) returns (ReceiveMessageStreamResponse);
+}

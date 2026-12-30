@@ -1,0 +1,298 @@
+syntax = "proto3";
+
+package bale.auth.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/auth/v1;authv1";
+
+// js 86923:eW
+message ChangeLanguageRequest {
+  int32 language = 1;
+}
+
+// js 86923:X
+message ChangePhoneRequest {
+  int64 phone_number = 1;
+  string code = 2;
+  string transaction_hash = 3;
+}
+
+// js 23437:m
+message Config {
+  int32 max_group_size = 1;
+}
+
+// js 86923:K
+message DeleteAccountRequest {
+  string code = 1;
+  string transaction_hash = 2;
+}
+
+// js 86923:e$
+message DisableTwoFactorAuthenticationRequest {
+}
+
+// js 86923:eA
+message EnableTwoFactorAuthenticationRequest {
+  string email = 1;
+  string password = 2;
+}
+
+// js 79347:S
+message ExInfoAddress {
+  int32 key = 1;
+  string value = 2;
+}
+
+// js 86923:D
+message GetAuthSessionsRequest {
+}
+
+// js 86923:L
+message GetAuthSessionsResponse {
+  repeated UserAuth user_auths = 1;
+}
+
+// js 86923:em
+message GetBajeBamTicketRequest {
+  int64 exp_date_time = 1;
+  string mobile_no = 2;
+}
+
+// js 86923:ev
+message GetBajeBamTicketResponse {
+  string ticket = 1;
+}
+
+// js 86923:ey
+message GetBaleTicketRequest {
+  int64 exp_date_time = 1;
+  string mobile_no = 2;
+  string client_id = 3;
+}
+
+// js 86923:ek
+message GetJWTTokenRequest {
+}
+
+// js 86923:eS
+message GetJWTTokenResponse {
+  google.protobuf.StringValue jwt = 1;
+}
+
+// js 86923:ef
+message GetTicketRequest {
+  string json_request = 1;
+  string json_sign = 2;
+}
+
+// js 86923:el
+message GetUserIdTokenRequest {
+  string ticket = 1;
+}
+
+// js 86923:eu
+message GetUserIdTokenResponse {
+  string token = 1;
+  int32 user_id = 2;
+  int32 source = 3;
+  string service = 4;
+}
+
+// js 86923:ex
+message IsTwoFactorAuthenticationEnabledRequest {
+}
+
+// js 86923:ej
+message IsTwoFactorAuthenticationEnabledResponse {
+  bool is_enabled = 1;
+}
+
+// js 86923:$
+message LogOutRequest {
+}
+
+// js 86923:W
+message LogOutResponse {
+  google.protobuf.StringValue future_auth_token = 1;
+}
+
+// js 86923:eN
+message RecoverPasswordRequest {
+  string transaction_hash = 2;
+}
+
+// js 86923:eR
+message RecoverPasswordResponse {
+  string email_pattern = 1;
+}
+
+// js 86923:ep
+message RedirectUrl {
+  string redirect_url = 1;
+}
+
+// js 86923:ei
+message SendChangePhoneVerificationCodeRequest {
+}
+
+// js 86923:er
+message SendChangePhoneVerificationCodeResponse {
+  string transaction_hash = 1;
+  int32 activation_type = 3;
+}
+
+// js 86923:J
+message SendDeleteAccountVerificationCodeRequest {
+}
+
+// js 86923:ee
+message SendDeleteAccountVerificationCodeResponse {
+  string transaction_hash = 1;
+  int32 activation_type = 3;
+}
+
+// js 86923:eL
+message SetNewPasswordRequest {
+  string new_password = 1;
+  string transaction_hash = 2;
+}
+
+// js 86923:G
+message SignOutRequest {
+}
+
+// js 86923:N
+message SignUpRequest {
+  string transaction_hash = 1;
+  string name = 2;
+  int32 sex = 3;
+  google.protobuf.StringValue password = 4;
+  int32 language = 5;
+}
+
+// js 86923:k
+message StartPhoneAuthRequest {
+  int64 phone_number = 1;
+  int32 app_id = 2;
+  string api_key = 3;
+  bytes device_hash = 4;
+  string device_title = 5;
+  google.protobuf.StringValue time_zone = 6;
+  repeated string preferred_languages = 7;
+  .bale.common.MetadataValue imei_list = 8;
+  int32 send_code_type = 9;
+  repeated int32 options = 10;
+}
+
+// js 86923:S
+message StartPhoneAuthResponse {
+  string transaction_hash = 1;
+  bool is_registered = 2;
+  int32 activation_type = 3;
+  bool is_imei_ok = 4;
+  int32 sent_code_type = 5;
+  .bale.common.Date code_expiration_date = 6;
+  int32 next_send_code_type = 7;
+  .bale.common.Date next_send_code_wait_time = 8;
+  .bale.common.TargetUserId code_timeout = 9;
+  repeated ExInfoAddress ex_info_address = 10;
+  repeated int32 available_send_code_types = 11;
+}
+
+// js 86923:j
+message TerminateAllSessionsRequest {
+}
+
+// js 86923:x
+message TerminateSessionRequest {
+  int32 id = 1;
+}
+
+// js 79347:k
+message UserAuth {
+  int32 id = 1;
+  int32 auth_holder = 2;
+  int32 app_id = 3;
+  string app_title = 4;
+  string device_title = 5;
+  int32 auth_time = 6;
+  string auth_location = 7;
+  google.protobuf.DoubleValue latitude = 8;
+  google.protobuf.DoubleValue longitude = 9;
+  .bale.common.Date last_activity_at = 10;
+  .bale.common.Offset last_ip_address = 11;
+}
+
+// js 86923:R
+message UserConfigJwt {
+  .bale.common.User user = 2;
+  Config config = 3;
+  google.protobuf.StringValue jwt = 4;
+}
+
+// js 86923:A
+message ValidateCodeRequest {
+  string transaction_hash = 1;
+  string code = 2;
+  google.protobuf.BoolValue is_jwt = 3;
+  repeated string future_auth_tokens = 4;
+  int32 language = 5;
+}
+
+// js 86923:C
+message ValidatePasswordRequest {
+  string transaction_hash = 1;
+  string password = 2;
+  google.protobuf.BoolValue is_jwt = 3;
+  int32 language = 4;
+}
+
+// js 86923:eC
+message VerifyEmailRequest {
+  string email = 1;
+  string code = 2;
+}
+
+// js 86923:eD
+message VerifyPasswordRecoveryRequest {
+  string code = 1;
+  string transaction_hash = 2;
+}
+
+// js 86923:eG
+message VerifyPasswordRequest {
+  string password = 1;
+}
+
+service Auth {
+  rpc ChangeLanguage(ChangeLanguageRequest) returns (.bale.common.Empty);
+  rpc ChangePhone(ChangePhoneRequest) returns (.bale.common.Empty);
+  rpc DeleteAccount(DeleteAccountRequest) returns (.bale.common.Empty);
+  rpc DisableTwoFactorAuthentication(DisableTwoFactorAuthenticationRequest) returns (.bale.common.Empty);
+  rpc EnableTwoFactorAuthentication(EnableTwoFactorAuthenticationRequest) returns (.bale.common.Empty);
+  rpc GetAuthSessions(GetAuthSessionsRequest) returns (GetAuthSessionsResponse);
+  rpc GetBajeBamTicket(GetBajeBamTicketRequest) returns (GetBajeBamTicketResponse);
+  rpc GetBaleTicket(GetBaleTicketRequest) returns (RedirectUrl);
+  rpc GetJWTToken(GetJWTTokenRequest) returns (GetJWTTokenResponse);
+  rpc GetTicket(GetTicketRequest) returns (RedirectUrl);
+  rpc GetUserIdToken(GetUserIdTokenRequest) returns (GetUserIdTokenResponse);
+  rpc IsTwoFactorAuthenticationEnabled(IsTwoFactorAuthenticationEnabledRequest) returns (IsTwoFactorAuthenticationEnabledResponse);
+  rpc LogOut(LogOutRequest) returns (LogOutResponse);
+  rpc RecoverPassword(RecoverPasswordRequest) returns (RecoverPasswordResponse);
+  rpc SendChangePhoneVerificationCode(SendChangePhoneVerificationCodeRequest) returns (SendChangePhoneVerificationCodeResponse);
+  rpc SendDeleteAccountVerificationCode(SendDeleteAccountVerificationCodeRequest) returns (SendDeleteAccountVerificationCodeResponse);
+  rpc SetNewPassword(SetNewPasswordRequest) returns (.bale.common.Empty);
+  rpc SignOut(SignOutRequest) returns (.bale.common.Empty);
+  rpc SignUp(SignUpRequest) returns (UserConfigJwt);
+  rpc StartPhoneAuth(StartPhoneAuthRequest) returns (StartPhoneAuthResponse);
+  rpc TerminateAllSessions(TerminateAllSessionsRequest) returns (.bale.common.Empty);
+  rpc TerminateSession(TerminateSessionRequest) returns (.bale.common.Empty);
+  rpc ValidateCode(ValidateCodeRequest) returns (UserConfigJwt);
+  rpc ValidatePassword(ValidatePasswordRequest) returns (UserConfigJwt);
+  rpc VerifyEmail(VerifyEmailRequest) returns (.bale.common.Empty);
+  rpc VerifyPassword(VerifyPasswordRequest) returns (.bale.common.Empty);
+  rpc VerifyPasswordRecovery(VerifyPasswordRecoveryRequest) returns (.bale.common.Empty);
+}

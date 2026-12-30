@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package bale.top_peer.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/top_peer/v1;toppeerv1";
+
+// js 77673:an
+message GetTopPeerRequest {
+}
+
+// js 77673:aa
+message GetTopPeerResponse {
+  repeated GetTopPeerResponseTopPeer top_peers = 1;
+}
+
+// js 77673:ao
+message GetTopPeerResponseTopPeer {
+  int64 score = 1;
+  .bale.common.Participant peer = 2;
+}
+
+// js 77673:as
+message RemovePeerRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 77673:ar
+message RemovePeerResponse {
+  bool is_removed = 1;
+}
+
+service TopPeer {
+  rpc GetTopPeer(GetTopPeerRequest) returns (GetTopPeerResponse);
+  rpc RemovePeer(RemovePeerRequest) returns (RemovePeerResponse);
+}

@@ -1,0 +1,187 @@
+syntax = "proto3";
+
+package bale.wallet.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/wallet/v1;walletv1";
+
+// js 13370:O
+message ActivateWalletRequest {
+  string national_id = 1;
+  google.protobuf.BoolValue is_auto_activated = 2;
+}
+
+// js 13370:T
+message CashOutFromWalletRequest {
+  string token = 1;
+  int64 amount = 2;
+}
+
+// js 13370:M
+message GetMoneyRequestPaymentTokenByCardRequest {
+  .bale.common.Msg msg = 1;
+  .bale.common.Date amount = 2;
+  google.protobuf.StringValue regarding = 3;
+}
+
+// js 13370:R
+message GetMoneyRequestPaymentTokenByCardResponse {
+  string token = 1;
+  string endpoint = 2;
+  string terminal_id = 3;
+  string merchant_id = 4;
+}
+
+// js 13370:h
+message GetMyWalletsRequest {
+}
+
+// js 13370:k
+message GetMyWalletsResponse {
+  repeated .bale.common.Wallet wallets = 1;
+}
+
+// js 13370:q
+message GetPaymentTokenByCardRequest {
+  string target_wallet = 1;
+  int64 amount = 2;
+  google.protobuf.StringValue regarding = 3;
+}
+
+// js 13370:U
+message GetPaymentTokenByCardResponse {
+  string token = 1;
+  string endpoint = 2;
+  string terminal_id = 3;
+  string merchant_id = 4;
+}
+
+// js 13370:g
+message GetWalletChargeTokenRequest {
+  string wallet_id = 1;
+  int64 amount = 2;
+}
+
+// js 13370:b
+message GetWalletChargeTokenResponse {
+  string token = 1;
+  string endpoint = 2;
+  string terminal_id = 3;
+  string merchant_id = 4;
+}
+
+// js 13370:B
+message GetWalletContractsRequest {
+}
+
+// js 13370:z
+message GetWalletContractsResponse {
+  int64 start_date = 1;
+  int64 end_date = 2;
+  string merchant_customer_unique_value = 3;
+  repeated Limitation limitations = 4;
+  string agreement_id = 5;
+  int32 status = 6;
+}
+
+// js 13370:C
+message GetWalletInvoiceRequest {
+  string wallet_id = 1;
+  google.protobuf.Int32Value page_number = 2;
+}
+
+// js 13370:S
+message GetWalletInvoiceResponse {
+  repeated Invoice invoices = 1;
+}
+
+// js 13370:l
+message Invoice {
+  int64 amount = 1;
+  int32 currency = 2;
+  google.protobuf.StringValue description = 3;
+  int64 date_time = 4;
+  google.protobuf.StringValue source_wallet_id = 5;
+  google.protobuf.StringValue target_wallet_id = 6;
+}
+
+// js 13370:f
+message Limitation {
+  .bale.common.Date high_ceiling_price = 1;
+  google.protobuf.StringValue limitation_type = 2;
+  google.protobuf.StringValue limitation_period = 3;
+  google.protobuf.StringValue limitation_priority = 4;
+  google.protobuf.StringValue status = 5;
+  .bale.common.Date value = 6;
+}
+
+// js 13370:D
+message PayByWalletRequest {
+  string source_wallet = 1;
+  string target_wallet = 2;
+  int64 amount = 3;
+  int32 currency = 4;
+  google.protobuf.StringValue regarding = 5;
+}
+
+// js 13370:j
+message PayMoneyRequestByWalletRequest {
+  string source_wallet_id = 1;
+  .bale.common.Msg msg = 2;
+  .bale.common.Date amount = 3;
+  google.protobuf.StringValue regarding = 4;
+}
+
+// js 13370:V
+message VerifyCashOutRequest {
+  string wallet_id = 1;
+  string account_no = 2;
+  string national_id = 3;
+}
+
+// js 13370:P
+message VerifyCashOutResponse {
+  string token = 1;
+  string name = 2;
+}
+
+// js 13370:w
+message VerifyPeerRequest {
+  .bale.common.Peer target_peer = 1;
+}
+
+// js 13370:I
+message VerifyPeerResponse {
+  string target_wallet_name = 1;
+  google.protobuf.Int32Value target_user_id = 2;
+  string wallet_id = 3;
+}
+
+// js 13370:m
+message VerifyQRCodeRequest {
+  string target_wallet_id = 1;
+}
+
+// js 13370:y
+message VerifyQRCodeResponse {
+  string target_wallet_name = 1;
+  google.protobuf.Int32Value target_user_id = 2;
+}
+
+service Wallet {
+  rpc ActivateWallet(ActivateWalletRequest) returns (.bale.common.Empty);
+  rpc CashOutFromWallet(CashOutFromWalletRequest) returns (.bale.common.Empty);
+  rpc GetMoneyRequestPaymentTokenByCard(GetMoneyRequestPaymentTokenByCardRequest) returns (GetMoneyRequestPaymentTokenByCardResponse);
+  rpc GetMyWallets(GetMyWalletsRequest) returns (GetMyWalletsResponse);
+  rpc GetPaymentTokenByCard(GetPaymentTokenByCardRequest) returns (GetPaymentTokenByCardResponse);
+  rpc GetWalletChargeToken(GetWalletChargeTokenRequest) returns (GetWalletChargeTokenResponse);
+  rpc GetWalletContracts(GetWalletContractsRequest) returns (GetWalletContractsResponse);
+  rpc GetWalletInvoice(GetWalletInvoiceRequest) returns (GetWalletInvoiceResponse);
+  rpc PayByWallet(PayByWalletRequest) returns (.bale.common.Empty);
+  rpc PayMoneyRequestByWallet(PayMoneyRequestByWalletRequest) returns (.bale.common.Empty);
+  rpc VerifyCashOut(VerifyCashOutRequest) returns (VerifyCashOutResponse);
+  rpc VerifyPeer(VerifyPeerRequest) returns (VerifyPeerResponse);
+  rpc VerifyQRCode(VerifyQRCodeRequest) returns (VerifyQRCodeResponse);
+}

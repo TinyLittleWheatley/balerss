@@ -1,0 +1,373 @@
+syntax = "proto3";
+
+package bale.users.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/users/v1;usersv1";
+
+// js 10649:eh
+message AddCardRequest {
+  string bank_code = 1;
+}
+
+// js 10649:tt
+message AddContactRequest {
+  int32 uid = 1;
+  int64 access_hash = 2;
+}
+
+// js 10649:eg
+message BlockUserRequest {
+  .bale.common.UserPeer peer = 1;
+}
+
+// js 10649:eZ
+message ChangeDefaultCardNumberRequest {
+  google.protobuf.StringValue default_card_number = 1;
+}
+
+// js 10649:tB
+message ChangePhoneNumberRequest {
+  int64 phone_number = 1;
+}
+
+// js 10649:eO
+message CheckNickNameRequest {
+  string nickname = 1;
+}
+
+// js 10649:tH
+message ConfirmPhoneNumberRequest {
+  string code = 1;
+}
+
+// js 25637:eu
+message DefaultCardNo {
+  int32 user_id = 1;
+  string default_card_no = 2;
+}
+
+// js 10649:eM
+message EditAboutRequest {
+  google.protobuf.StringValue about = 1;
+}
+
+// js 10649:eV
+message EditAvatarRequest {
+  .bale.common.FileLocation file_location = 1;
+}
+
+// js 10649:eB
+message EditAvatarResponse {
+  .bale.common.Avatar avatar = 1;
+  int32 seq = 2;
+  bytes state = 3;
+}
+
+// js 10649:eF
+message EditBirthDateRequest {
+  int64 date = 1;
+}
+
+// js 10649:ez
+message EditMyPreferredLanguagesRequest {
+  repeated string preferred_languages = 1;
+}
+
+// js 10649:eY
+message EditMyTimeZoneRequest {
+  string tz = 1;
+}
+
+// js 10649:eI
+message EditNameRequest {
+  string name = 1;
+}
+
+// js 10649:eP
+message EditNickNameRequest {
+  google.protobuf.StringValue nickname = 1;
+}
+
+// js 10649:eU
+message EditSexRequest {
+  int32 sex = 1;
+}
+
+// js 10649:w
+message EditUserLocalNameRequest {
+  int32 uid = 1;
+  int64 access_hash = 2;
+  string name = 3;
+}
+
+// js 25637:X
+message FullUser {
+  int32 id = 1;
+  repeated .bale.common.ContactInfo contact_info = 2;
+  google.protobuf.StringValue about = 3;
+  repeated string preferred_languages = 4;
+  google.protobuf.StringValue time_zone = 5;
+  repeated .bale.common.BotCommand bot_commands = 6;
+  map<string, .bale.common.MetadataValue> ext = 7;
+  google.protobuf.BoolValue is_blocked = 8;
+  .bale.common.ExInfo ex_info = 9;
+  google.protobuf.StringValue default_bank_account = 10;
+  google.protobuf.StringValue default_card_number = 11;
+  google.protobuf.BoolValue is_deleted = 12;
+  google.protobuf.BoolValue is_contact = 13;
+  int32 puppeteer = 14;
+  .bale.common.Date created_at = 15;
+  int32 privacy_bar_mode = 16;
+  google.protobuf.BoolValue privacy_allowed_to_invite = 17;
+}
+
+// js 10649:es
+message FullUsers {
+  repeated FullUser full_users = 1;
+}
+
+// js 10649:e5
+message GetContactsRequest {
+  string contacts_hash = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 10649:e6
+message GetContactsResponse {
+  repeated .bale.common.User users = 1;
+  bool is_not_changed = 2;
+  repeated .bale.common.UserPeer user_peers = 3;
+}
+
+// js 10649:tM
+message GetFullUserRequest {
+  .bale.common.UserPeer peer = 1;
+}
+
+// js 10649:tU
+message GetFullUserResponse {
+  GetFullUserResponseFullUser full_user = 1;
+}
+
+// js 25637:ee
+message GetFullUserResponseFullUser {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string name = 3;
+  google.protobuf.StringValue local_name = 4;
+  google.protobuf.StringValue nick = 5;
+  .bale.common.Avatar avatar = 6;
+  google.protobuf.StringValue about = 7;
+  repeated .bale.common.ContactInfo contact_info = 8;
+  google.protobuf.BoolValue is_bot = 9;
+  int32 sex = 10;
+  .bale.common.ExInfo ex_info = 11;
+  repeated .bale.common.BotCommand bot_commands = 12;
+  google.protobuf.BoolValue is_blocked = 13;
+  google.protobuf.BoolValue is_deleted = 14;
+  google.protobuf.BoolValue is_contact = 15;
+  map<string, .bale.common.MetadataValue> ext = 16;
+  repeated string preferred_languages = 17;
+  google.protobuf.StringValue time_zone = 18;
+  google.protobuf.StringValue default_bank_account = 19;
+  google.protobuf.StringValue default_card_number = 20;
+  int32 puppeteer = 21;
+  .bale.common.Date created_at = 22;
+  int32 privacy_bar_mode = 23;
+  google.protobuf.BoolValue privacy_allowed_to_invite = 24;
+  .bale.common.BotExInfo bot_ex_info = 25;
+}
+
+// js 10649:tT
+message GetUserFullPrivacyRequest {
+  int32 user_id = 1;
+}
+
+// js 10649:tI
+message GetUserFullPrivacyResponse {
+  Privacy privacy = 1;
+}
+
+// js 10649:t_
+message GetUserPrivacyStatusRequest {
+  int32 user_id = 1;
+  int32 type = 2;
+}
+
+// js 10649:tE
+message GetUserPrivacyStatusResponse {
+  int32 status = 1;
+}
+
+// js 10649:tP
+message GetUsersDefaultCardNumberRequest {
+}
+
+// js 10649:tO
+message GetUsersDefaultCardNumberResponse {
+  repeated DefaultCardNo default_card_no = 1;
+}
+
+// js 10649:e1
+message ImportContactsRequest {
+  repeated Phone phones = 1;
+  repeated int32 optimizations = 3;
+}
+
+// js 10649:e3
+message ImportContactsResponse {
+  repeated .bale.common.User users = 1;
+  int32 seq = 2;
+  bytes state = 3;
+  repeated .bale.common.UserPeer user_peers = 4;
+}
+
+// js 10649:tV
+message IsNameAllowedRequest {
+  string name = 1;
+}
+
+// js 10649:ec
+message LoadAvatarsRequest {
+  .bale.common.UserPeer peer = 1;
+}
+
+// js 10649:ed
+message LoadAvatarsResponse {
+  .bale.common.Avatars avatars = 1;
+}
+
+// js 10649:e_
+message LoadBlockedUsersRequest {
+}
+
+// js 10649:eE
+message LoadBlockedUsersResponse {
+  repeated .bale.common.UserPeer user_peers = 1;
+}
+
+// js 10649:td
+message LoadUsersRequest {
+  repeated .bale.common.UserPeer peers = 1;
+}
+
+// js 10649:th
+message LoadUsersResponse {
+  repeated .bale.common.User users = 1;
+}
+
+// js 10649:eq
+message NotifyAboutDeviceInfoRequest {
+  repeated string preferred_languages = 1;
+  google.protobuf.StringValue time_zone = 2;
+}
+
+// js 25637:ea
+message Phone {
+  int64 phone_number = 1;
+  google.protobuf.StringValue name = 2;
+}
+
+// js 25637:el
+message Privacy {
+  int32 invite_privacy = 1;
+  int32 presence_privacy = 2;
+  int32 money_transfer_privacy = 3;
+}
+
+// js 10649:eH
+message RemoveAvatarRequest {
+  .bale.common.Date avater_id = 1;
+}
+
+// js 10649:e9
+message RemoveContactRequest {
+  int32 uid = 1;
+  int64 access_hash = 2;
+}
+
+// js 10649:eQ
+message RemoveDefaultCardNumberRequest {
+}
+
+// js 10649:tF
+message ResetContactsRequest {
+}
+
+// js 10649:tg
+message SearchContactsRequest {
+  string request = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 10649:tb
+message SearchContactsResponse {
+  repeated .bale.common.User users = 1;
+  repeated .bale.common.UserPeer user_peers = 2;
+  repeated .bale.common.Group groups = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+}
+
+// js 10649:tw
+message SetUserPrivacyStatusRequest {
+  int32 user_id = 1;
+  int32 type = 2;
+  int32 status = 3;
+}
+
+// js 10649:eb
+message UnblockUserRequest {
+  .bale.common.UserPeer peer = 1;
+}
+
+// js 10649:eo
+message UserPeers {
+  repeated .bale.common.UserPeer user_peers = 1;
+}
+
+// js 83329:E
+message Value {
+  bool value = 1;
+}
+
+service Users {
+  rpc AddCard(AddCardRequest) returns (.bale.common.Empty);
+  rpc AddContact(AddContactRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc BlockUser(BlockUserRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc ChangeDefaultCardNumber(ChangeDefaultCardNumberRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc ChangePhoneNumber(ChangePhoneNumberRequest) returns (.bale.common.Empty);
+  rpc CheckNickName(CheckNickNameRequest) returns (Value);
+  rpc ConfirmPhoneNumber(ConfirmPhoneNumberRequest) returns (.bale.common.Empty);
+  rpc EditAbout(EditAboutRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc EditAvatar(EditAvatarRequest) returns (EditAvatarResponse);
+  rpc EditBirthDate(EditBirthDateRequest) returns (.bale.common.Empty);
+  rpc EditMyPreferredLanguages(EditMyPreferredLanguagesRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc EditMyTimeZone(EditMyTimeZoneRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc EditName(EditNameRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc EditNickName(EditNickNameRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc EditSex(EditSexRequest) returns (.bale.common.Empty);
+  rpc EditUserLocalName(EditUserLocalNameRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc GetContacts(GetContactsRequest) returns (GetContactsResponse);
+  rpc GetFullUser(GetFullUserRequest) returns (GetFullUserResponse);
+  rpc GetUserFullPrivacy(GetUserFullPrivacyRequest) returns (GetUserFullPrivacyResponse);
+  rpc GetUserPrivacyStatus(GetUserPrivacyStatusRequest) returns (GetUserPrivacyStatusResponse);
+  rpc GetUsersDefaultCardNumber(GetUsersDefaultCardNumberRequest) returns (GetUsersDefaultCardNumberResponse);
+  rpc ImportContacts(ImportContactsRequest) returns (ImportContactsResponse);
+  rpc IsNameAllowed(IsNameAllowedRequest) returns (Value);
+  rpc LoadAvatars(LoadAvatarsRequest) returns (LoadAvatarsResponse);
+  rpc LoadBlockedUsers(LoadBlockedUsersRequest) returns (LoadBlockedUsersResponse);
+  rpc LoadFullUsers(UserPeers) returns (FullUsers);
+  rpc LoadFullUsersSequentially(UserPeers) returns (FullUsers);
+  rpc LoadUsers(LoadUsersRequest) returns (LoadUsersResponse);
+  rpc NotifyAboutDeviceInfo(NotifyAboutDeviceInfoRequest) returns (.bale.common.Empty);
+  rpc RemoveAvatar(RemoveAvatarRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc RemoveContact(RemoveContactRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc RemoveDefaultCardNumber(RemoveDefaultCardNumberRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc ResetContacts(ResetContactsRequest) returns (.bale.common.Empty);
+  rpc SearchContacts(SearchContactsRequest) returns (SearchContactsResponse);
+  rpc SetUserPrivacyStatus(SetUserPrivacyStatusRequest) returns (.bale.common.Empty);
+  rpc UnblockUser(UnblockUserRequest) returns (.bale.common.SeqStateSeqBig);
+}

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package bale.fanoos.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/fanoos/v1;fanoosv1";
+
+// js 40173:y
+message Event {
+  string event_name = 1;
+  .bale.common.Metadata items = 2;
+  int64 date = 3;
+}
+
+// js 40173:k
+message SendBatchRequest {
+  repeated Event events = 1;
+}
+
+service fanoos {
+  rpc Send(.bale.common.EventNameItemsDate) returns (.bale.common.Empty);
+  rpc SendBatch(SendBatchRequest) returns (.bale.common.Empty);
+}

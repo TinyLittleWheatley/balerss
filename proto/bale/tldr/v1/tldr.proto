@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package bale.tldr.v1;
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/tldr/v1;tldrv1";
+
+// js 77673:ow
+message GetLinkPreviewRequest {
+  string url = 1;
+}
+
+// js 77673:oP
+message GetLinkPreviewResponse {
+  string title = 1;
+  string description = 2;
+  repeated Image images = 3;
+}
+
+// js 77673:ok
+message GetLinkSummaryRequest {
+  string url = 1;
+}
+
+// js 77673:oM
+message GetLinkSummaryResponse {
+  string summary = 1;
+}
+
+// js 77673:om
+message Image {
+  string url = 1;
+  int32 width = 2;
+  int32 height = 3;
+  string alt = 4;
+}
+
+service TLDR {
+  rpc GetLinkPreview(GetLinkPreviewRequest) returns (GetLinkPreviewResponse);
+  rpc GetLinkSummary(GetLinkSummaryRequest) returns (GetLinkSummaryResponse);
+}

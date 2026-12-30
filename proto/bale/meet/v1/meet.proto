@@ -1,0 +1,424 @@
+syntax = "proto3";
+
+package bale.meet.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/meet/v1;meetv1";
+
+// js 13926:b
+message AcceptCallRequest {
+  int64 call_id = 1;
+  .bale.common.IsStream invite_enable = 2;
+}
+
+// js 13926:ee
+message AnswerCallJoinRequestRequest {
+  int64 call_id = 1;
+  string requester_identifier = 2;
+  bool is_allowed = 3;
+}
+
+// js 13926:$
+message AskToJoinCallRequest {
+  int64 call_id = 1;
+  string name = 2;
+}
+
+// js 64744:eb
+message CallLog {
+  .bale.common.OutPeer initiator = 1;
+  .bale.common.OutPeer peer = 2;
+  .bale.common.OutPeer finisher = 3;
+  int64 duration = 4;
+  int64 start_date = 5;
+  map<string, string> extra = 6;
+  PrivateCallLog private_call_log = 7;
+  GroupCallLog group_call_log = 8;
+  map<string, .bale.common.MetadataValue> ext = 9;
+  .bale.common.Date call_id = 10;
+  MultiPeerCallLog multi_peer_call_log = 11;
+  string title = 12;
+  string link = 13;
+  bool is_public = 14;
+  int64 end_date = 15;
+  int64 creation_date = 16;
+}
+
+// js 13926:g
+message CallParticipantsSeq {
+  .bale.common.Call call = 1;
+  repeated .bale.common.Participant participants = 2;
+  int32 seq = 3;
+  CallParticipantsSeqSipCall sip_call = 4;
+  .bale.common.IsStream is_stream = 5;
+}
+
+// js 64744:B
+message CallParticipantsSeqSipCall {
+  int64 id = 1;
+  int64 create_date = 2;
+  int64 start_date = 3;
+  int32 duration = 4;
+  int32 caller_uid = 5;
+  string caller_phone = 6;
+  string switch_ip = 7;
+  string switch_port = 8;
+  string temp_voip_token = 9;
+  string callee_phone = 10;
+  int32 discard_reason = 11;
+}
+
+// js 13926:V
+message DeleteCallLogsRequest {
+  repeated .bale.common.Date call_ids = 1;
+  bool all = 2;
+  bool invert = 3;
+}
+
+// js 13926:ed
+message DeleteStreamRequest {
+  .bale.common.ExPeer stream_user = 1;
+}
+
+// js 13926:m
+message DiscardCallRequest {
+  int64 call_id = 1;
+  int32 duration = 2;
+  int32 reason = 3;
+  int32 type = 4;
+}
+
+// js 13926:ev
+message FinishRtcStatsUploadRequest {
+  string upload_key = 1;
+}
+
+// js 13926:J
+message GenerateCallLinkRequest {
+  bool is_public = 1;
+  .bale.common.Date call_id = 2;
+  .bale.common.Offset title = 3;
+}
+
+// js 13926:Y
+message GenerateCallLinkResponse {
+  .bale.common.GroupCall group_call = 1;
+  int64 link_expiration_period = 2;
+}
+
+// js 13926:Z
+message GetCallLinkDetailsRequest {
+  string session = 1;
+}
+
+// js 13926:X
+message GetCallLinkDetailsResponse {
+  .bale.common.GroupCall group_call = 1;
+}
+
+// js 13926:j
+message GetCallLogsRequest {
+  .bale.common.Date page_number = 1;
+  .bale.common.Date page_size = 2;
+  .bale.common.Date after_date = 3;
+  .bale.common.Date before_date = 4;
+}
+
+// js 13926:P
+message GetCallLogsResponse {
+  repeated CallLog call_logs = 1;
+  int32 total = 2;
+}
+
+// js 13926:eu
+message GetCallStateRequest {
+  int64 call_id = 1;
+}
+
+// js 13926:el
+message GetCallStateResponse {
+  .bale.common.GroupCall group_call = 1;
+}
+
+// js 13926:G
+message GetGroupCallRequest {
+  .bale.common.OutPeer peer = 1;
+}
+
+// js 13926:L
+message GetGroupCallResponse {
+  .bale.common.GroupCall group_call = 1;
+}
+
+// js 13926:C
+message GetOngoingCallsRequest {
+  .bale.common.Date page_number = 1;
+  .bale.common.Date page_size = 2;
+}
+
+// js 13926:T
+message GetOngoingCallsResponse {
+  repeated CallLog call_logs = 1;
+}
+
+// js 13926:ei
+message GetWssURLRequest {
+  int64 call_id = 1;
+}
+
+// js 13926:et
+message GetWssURLResponse {
+  string url = 1;
+}
+
+// js 64744:eT
+message GroupCallLog {
+  int32 status = 1;
+  .bale.common.IsStream missed = 2;
+  repeated .bale.common.OutPeer peers = 3;
+}
+
+// js 13926:v
+message InternalCall {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  bool video = 3;
+}
+
+// js 13926:N
+message InviteToCallRequest {
+  int64 call_id = 1;
+  repeated .bale.common.OutPeer invitees = 2;
+}
+
+// js 13926:E
+message InviteToCallResponse {
+  repeated .bale.common.PeerState peer_states = 1;
+}
+
+// js 13926:q
+message JoinGroupCallRequest {
+  int64 call_id = 1;
+  .bale.common.Offset name = 2;
+}
+
+// js 13926:U
+message JoinGroupCallResponse {
+  .bale.common.GroupCall group_call = 1;
+  repeated .bale.common.PeerState states = 2;
+}
+
+// js 13926:B
+message LeaveGroupCallRequest {
+  int64 call_id = 1;
+  bool end = 2;
+}
+
+// js 13926:z
+message LeaveGroupCallResponse {
+  .bale.common.GroupCall group_call = 1;
+  int32 seq = 2;
+}
+
+// js 13926:h
+message LiveKitCall {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  bool video = 3;
+  .bale.common.IsStream invite_enable = 4;
+}
+
+// js 64744:eI
+message MultiPeerCallLog {
+  int32 status = 1;
+  bool missed = 2;
+  repeated .bale.common.OutPeer peers = 3;
+}
+
+// js 13926:K
+message MuteParticipantRequest {
+  int64 call_id = 1;
+  string identity = 2;
+  string track_id = 3;
+  bool revoke_publish_permission = 4;
+}
+
+// js 64744:ew
+message PrivateCallLog {
+  int32 status = 1;
+}
+
+// js 13926:w
+message ReceiveCallRequest {
+  int64 call_id = 1;
+}
+
+// js 13926:W
+message RemoveParticipantRequest {
+  int64 call_id = 1;
+  string identity = 2;
+  bool block_from_call = 3;
+}
+
+// js 13926:F
+message SendCallReactionRequest {
+  int64 call_id = 1;
+  string reaction = 2;
+}
+
+// js 64744:eB
+message Session {
+  int64 call_id = 1;
+  string participant_id = 2;
+  int64 started_at_wall_clock_ms = 3;
+  int64 started_at_elapsed_ms = 4;
+  int32 app_version_code = 5;
+  string device_model = 6;
+  string os_version = 7;
+  int64 capture_interval_ms = 8;
+  .bale.common.VideoTrackPublishDefaults video_track_publish_defaults = 10;
+  .bale.common.VideoTrackPublishDefaults screen_share_track_publish_defaults = 11;
+  .bale.common.AudioTrackPublishDefaults audio_track_publish_defaults = 12;
+  .bale.common.TargetUserId audio_jitter_buffer_max_packets = 31;
+}
+
+// js 13926:en
+message SetLinkTitleRequest {
+  string title = 1;
+  .bale.common.Date call_id = 2;
+  .bale.common.Offset link_url = 3;
+}
+
+// js 13926:k
+message SipCall {
+  int64 rid = 1;
+  string caller_phone = 2;
+  string callee_phone = 3;
+  google.protobuf.StringValue imei = 4;
+  double lat = 5;
+  double lon = 6;
+}
+
+// js 13926:p
+message StartCallRequest {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  bool video = 3;
+  InternalCall internal_call = 4;
+  SipCall sip_call = 5;
+  LiveKitCall live_kit_call = 6;
+}
+
+// js 13926:M
+message StartGroupCallRequest {
+  .bale.common.OutPeer peer = 1;
+  int64 random_id = 2;
+  bool video = 3;
+  int32 mode = 4;
+  repeated .bale.common.OutPeer invitees = 5;
+}
+
+// js 13926:R
+message StartGroupCallResponse {
+  .bale.common.GroupCall group_call = 1;
+  int32 seq = 2;
+}
+
+// js 13926:_
+message StartRecordingRequest {
+  int64 call_id = 1;
+  string layout = 2;
+  int32 quality = 3;
+}
+
+// js 13926:ef
+message StartRtcStatsUploadRequest {
+  Session session = 1;
+}
+
+// js 13926:ep
+message StartRtcStatsUploadResponse {
+  string upload_key = 1;
+}
+
+// js 13926:eo
+message StartStreamRequest {
+  .bale.common.ExPeer stream_user = 1;
+  string url = 2;
+  string rtmp_server = 3;
+}
+
+// js 13926:er
+message StartStreamResponse {
+  string stream_key = 1;
+}
+
+// js 13926:Q
+message StopRecordingRequest {
+  int64 call_id = 1;
+}
+
+// js 13926:A
+message SubmitCallFeedbackRequest {
+  int64 call_id = 1;
+  int32 rate = 2;
+  .bale.common.Offset user_opinion = 3;
+  int32 client = 4;
+  .bale.common.Offset client_version = 5;
+  map<string, string> extra_fields = 6;
+  .bale.common.IsStream is_stream = 7;
+}
+
+// js 13926:ea
+message TakeCallActionRequest {
+  int64 call_id = 1;
+  .bale.common.LowerHand lower_hand = 2;
+  .bale.common.RaiseHand raise_hand = 3;
+}
+
+// js 13926:ec
+message TakeCallActionResponse {
+}
+
+// js 13926:H
+message UpdateLayoutRequest {
+  int64 call_id = 1;
+  string requested_layout = 2;
+}
+
+service Meet {
+  rpc AcceptCall(AcceptCallRequest) returns (CallParticipantsSeq);
+  rpc AnswerCallJoinRequest(AnswerCallJoinRequestRequest) returns (.bale.common.Empty);
+  rpc AskToJoinCall(AskToJoinCallRequest) returns (.bale.common.Empty);
+  rpc DeleteCallLogs(DeleteCallLogsRequest) returns (.bale.common.Empty);
+  rpc DeleteStream(DeleteStreamRequest) returns (.bale.common.Empty);
+  rpc DiscardCall(DiscardCallRequest) returns (CallParticipantsSeq);
+  rpc FinishRtcStatsUpload(FinishRtcStatsUploadRequest) returns (.bale.common.Empty);
+  rpc GenerateCallLink(GenerateCallLinkRequest) returns (GenerateCallLinkResponse);
+  rpc GetCallLinkDetails(GetCallLinkDetailsRequest) returns (GetCallLinkDetailsResponse);
+  rpc GetCallLogs(GetCallLogsRequest) returns (GetCallLogsResponse);
+  rpc GetCallState(GetCallStateRequest) returns (GetCallStateResponse);
+  rpc GetGroupCall(GetGroupCallRequest) returns (GetGroupCallResponse);
+  rpc GetOngoingCalls(GetOngoingCallsRequest) returns (GetOngoingCallsResponse);
+  rpc GetWssURL(GetWssURLRequest) returns (GetWssURLResponse);
+  rpc InviteToCall(InviteToCallRequest) returns (InviteToCallResponse);
+  rpc JoinGroupCall(JoinGroupCallRequest) returns (JoinGroupCallResponse);
+  rpc LeaveGroupCall(LeaveGroupCallRequest) returns (LeaveGroupCallResponse);
+  rpc MuteParticipant(MuteParticipantRequest) returns (.bale.common.Empty);
+  rpc ReceiveCall(ReceiveCallRequest) returns (.bale.common.Empty);
+  rpc RemoveParticipant(RemoveParticipantRequest) returns (.bale.common.Empty);
+  rpc SendCallReaction(SendCallReactionRequest) returns (.bale.common.Empty);
+  rpc SendFanoosEvent(.bale.common.EventNameItemsDate) returns (.bale.common.Empty);
+  rpc SetLinkTitle(SetLinkTitleRequest) returns (.bale.common.Empty);
+  rpc StartCall(StartCallRequest) returns (CallParticipantsSeq);
+  rpc StartGroupCall(StartGroupCallRequest) returns (StartGroupCallResponse);
+  rpc StartRecording(StartRecordingRequest) returns (.bale.common.Empty);
+  rpc StartRtcStatsUpload(StartRtcStatsUploadRequest) returns (StartRtcStatsUploadResponse);
+  rpc StartStream(StartStreamRequest) returns (StartStreamResponse);
+  rpc StopRecording(StopRecordingRequest) returns (.bale.common.Empty);
+  rpc SubmitCallFeedback(SubmitCallFeedbackRequest) returns (.bale.common.Empty);
+  rpc TakeCallAction(TakeCallActionRequest) returns (TakeCallActionResponse);
+  rpc UpdateLayout(UpdateLayoutRequest) returns (.bale.common.Empty);
+}

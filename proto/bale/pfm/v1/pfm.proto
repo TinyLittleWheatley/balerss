@@ -1,0 +1,221 @@
+syntax = "proto3";
+
+package bale.pfm.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/pfm/v1;pfmv1";
+
+// js 66430:@Ky
+message Account {
+  int64 account_number = 1;
+  string account_card_number = 2;
+  string amount = 3;
+}
+
+// js 16678:X
+message AddDetailToTransactionRequest {
+  TransactionId id = 1;
+  string detail = 2;
+}
+
+// js 16678:z
+message AddTransactionTagsRequest {
+  TransactionId id = 1;
+  repeated Tag tags = 2;
+}
+
+// js 16678:U
+message AddUserTagsRequest {
+  repeated Tag tags = 1;
+}
+
+// js 66430:m
+message Amount {
+  int32 type = 1;
+  Tag tag = 2;
+  string amount = 3;
+}
+
+// js 66430:@KW
+message Config {
+  .bale.common.Date start_date = 1;
+}
+
+// js 16678:Z
+message FilterTaggedTransactionsRequest {
+  repeated TransactionId ids = 1;
+}
+
+// js 16678:K
+message FilterTaggedTransactionsResponse {
+  repeated TransactionId ids_with_tag = 1;
+}
+
+// js 16678:ea
+message GetSubTransactionsRequest {
+  TransactionId transaction_id = 1;
+}
+
+// js 16678:en
+message GetSubTransactionsResponse {
+  repeated TransactionId transaction_ids = 1;
+}
+
+// js 16678:F
+message GetTransactionTagsRequest {
+  TransactionId id = 1;
+}
+
+// js 16678:Y
+message GetTransactionTagsResponse {
+  repeated Tag tags = 1;
+}
+
+// js 16678:M
+message GetUserAccountsRequest {
+}
+
+// js 16678:D
+message GetUserAccountsResponse {
+  repeated Account accounts = 1;
+  Config config = 2;
+}
+
+// js 16678:G
+message GetUserTagsRequest {
+  int32 get_user_tag_type = 1;
+}
+
+// js 16678:q
+message GetUserTagsResponse {
+  repeated Tag tags = 1;
+}
+
+// js 16678:ee
+message LoadTransactionsByIDsRequest {
+  repeated TransactionId transaction_ids = 1;
+}
+
+// js 16678:et
+message LoadTransactionsByIDsResponse {
+  repeated Transaction transactions = 1;
+}
+
+// js 16678:H
+message LoadTransactionsRequest {
+  int64 account_number = 1;
+  .bale.common.Date start_date = 2;
+  .bale.common.Date end_date = 3;
+  int32 transaction_type = 4;
+  repeated Tag label = 5;
+  int32 limit = 6;
+  .bale.common.Offset load_more_state = 7;
+  int32 load_mode = 8;
+  int32 user_tag_type = 9;
+}
+
+// js 16678:L
+message LoadTransactionsResponse {
+  repeated Transaction transactions = 1;
+  repeated Amount total_amounts = 2;
+  .bale.common.Offset load_more_state = 3;
+  repeated TotalAmountsPerDay total_amounts_per_day = 4;
+}
+
+// js 16678:J
+message RemoveTransactionRequest {
+  repeated TransactionId transaction_ids = 1;
+}
+
+// js 16678:W
+message RemoveTransactionTagsRequest {
+  TransactionId id = 1;
+  repeated Tag tags = 2;
+}
+
+// js 16678:V
+message RemoveUserTagsRequest {
+  repeated Tag tags = 1;
+}
+
+// js 16678:er
+message ReviveTransactionRequest {
+  TransactionId transaction_id = 1;
+}
+
+// js 16678:Q
+message SplitTransactionRequest {
+  TransactionId transaction_id = 1;
+  repeated Unit units = 2;
+}
+
+// js 16678:$
+message SplitTransactionResponse {
+  repeated TransactionId split_transaction_ids = 1;
+}
+
+// js 66430:c
+message Tag {
+  int32 user_id = 1;
+  int64 id = 2;
+  string label = 3;
+  int32 transaction_type = 4;
+  Tag parent_tag = 5;
+  google.protobuf.StringValue color = 6;
+}
+
+// js 66430:@aP
+message TotalAmountsPerDay {
+  Amount amount = 1;
+  .bale.common.Date date = 2;
+}
+
+// js 66430:@Ek
+message Transaction {
+  int64 id = 1;
+  int64 date = 2;
+  string amount = 3;
+  int32 transaction_type = 4;
+  int64 account_number = 5;
+  google.protobuf.StringValue description = 6;
+  repeated Tag tags = 7;
+  string detail = 8;
+  google.protobuf.StringValue user_transaction_date = 9;
+  .bale.common.Date user_transaction_timestamp = 10;
+  int32 shredding_type = 11;
+}
+
+// js 66430:@xZ
+message TransactionId {
+  int64 account_number = 1;
+  int64 id = 2;
+  int64 date = 3;
+  int32 type = 4;
+}
+
+// js 66430:@YN
+message Unit {
+  string amount = 1;
+  Tag tag = 2;
+  string detail = 3;
+}
+
+service Pfm {
+  rpc AddDetailToTransaction(AddDetailToTransactionRequest) returns (.bale.common.Empty);
+  rpc AddTransactionTags(AddTransactionTagsRequest) returns (.bale.common.Empty);
+  rpc AddUserTags(AddUserTagsRequest) returns (.bale.common.Empty);
+  rpc FilterTaggedTransactions(FilterTaggedTransactionsRequest) returns (FilterTaggedTransactionsResponse);
+  rpc GetSubTransactions(GetSubTransactionsRequest) returns (GetSubTransactionsResponse);
+  rpc GetTransactionTags(GetTransactionTagsRequest) returns (GetTransactionTagsResponse);
+  rpc GetUserAccounts(GetUserAccountsRequest) returns (GetUserAccountsResponse);
+  rpc GetUserTags(GetUserTagsRequest) returns (GetUserTagsResponse);
+  rpc LoadTransactions(LoadTransactionsRequest) returns (LoadTransactionsResponse);
+  rpc LoadTransactionsByIDs(LoadTransactionsByIDsRequest) returns (LoadTransactionsByIDsResponse);
+  rpc RemoveTransaction(RemoveTransactionRequest) returns (.bale.common.Empty);
+  rpc RemoveTransactionTags(RemoveTransactionTagsRequest) returns (.bale.common.Empty);
+  rpc RemoveUserTags(RemoveUserTagsRequest) returns (.bale.common.Empty);
+  rpc ReviveTransaction(ReviveTransactionRequest) returns (.bale.common.Empty);
+  rpc SplitTransaction(SplitTransactionRequest) returns (SplitTransactionResponse);
+}

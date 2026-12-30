@@ -1,0 +1,2471 @@
+syntax = "proto3";
+
+package bale.advertisement.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/advertisement/v1;advertisementv1";
+
+// js 7486:@akY
+message Account {
+  string id = 1;
+  int32 owner_id = 2;
+  string name = 3;
+  int32 type = 4;
+  int64 created_at = 5;
+  int32 state = 6;
+  string owner_name = 7;
+  string full_name = 8;
+  string shenase_melli = 9;
+  string economic_number = 10;
+  string phone = 11;
+  string address = 12;
+  string zip_code = 13;
+  int64 establishment_file_id = 14;
+  int64 changes_file_id = 15;
+  int64 permission_file_id = 16;
+  bool shahkar_validated = 17;
+  string national_code = 18;
+  string reason = 19;
+  string landline_phone = 20;
+  int64 credit = 21;
+  int64 credit_expire_time = 22;
+  repeated int32 feature_scopes = 23;
+  int32 campaign_view_coef = 24;
+  int32 campaign_click_coef = 25;
+  int64 campaign_daily_capacity = 26;
+  int32 allowed_concurrent_campaign = 27;
+  int64 credit_start_date = 28;
+  int32 campaign_package_type = 29;
+  int32 customer_type = 30;
+}
+
+// js 31130:eU
+message Ad {
+  string id = 1;
+  int32 user_id = 2;
+  string title = 3;
+  string description = 4;
+  string link = 5;
+  string image = 6;
+  int64 asked_view_cnt = 7;
+  int32 status = 8;
+  int64 start_time = 9;
+  int64 asked_click_cnt = 10;
+  int64 view_cnt = 11;
+  int64 click_cnt = 12;
+}
+
+// js 7486:O
+message AdData {
+  string id = 1;
+  string title = 2;
+  string pic_url = 3;
+  string description = 4;
+  string link = 5;
+  string link_title = 6;
+  int32 owner_id = 7;
+  int32 view_count = 8;
+  int32 click_count = 9;
+  int64 created_at = 10;
+  int64 desired_start_time = 11;
+  int64 start_time = 12;
+  int64 finish_time = 13;
+  int32 state = 14;
+  int32 spot = 15;
+  int32 platform = 16;
+  int32 topic = 17;
+  string rejection_reason = 18;
+  bool auto_finish = 19;
+  int32 set_view = 20;
+  int32 set_click = 21;
+  string discount_code = 22;
+  int64 total_price = 23;
+  int64 payed_price = 24;
+  string phone_no = 25;
+  SponsoredMessageOption sponsored_message_option = 26;
+  int32 tag1 = 27;
+  int32 tag2 = 28;
+  int32 owner_type = 29;
+  bool is_instant = 30;
+  int32 target_type = 31;
+  repeated int32 target_ids = 32;
+  bool is_only_targeted = 33;
+  Targeting targeting = 34;
+  int32 placement_index = 35;
+  int64 channel_created_at = 36;
+}
+
+// js 31130:nu
+message AddComment {
+  int32 user_id = 1;
+  string comment = 2;
+}
+
+// js 31130:nV
+message AddCustomIncomeRequest {
+  int32 type = 1;
+  int64 amount = 2;
+  string description = 3;
+  int32 customer_user_id = 4;
+  string customer_name = 5;
+  int32 payment_method = 6;
+  int64 payment_date = 7;
+  google.protobuf.StringValue deposit_tracking_id = 8;
+  google.protobuf.StringValue ad_id = 9;
+}
+
+// js 31130:nS
+message AddCustomIncomeResponse {
+  string id = 1;
+}
+
+// js 31130:nc
+message AddIssue {
+  GetCRMIssuesResponseData data = 1;
+}
+
+// js 31130:ns
+message AllIssue {
+  int32 type = 1;
+  google.protobuf.BoolValue is_resolved = 2;
+  .bale.common.PagingData paging_data = 3;
+}
+
+// js 7486:U
+message Audience {
+  repeated int32 audience_ids = 1;
+  int64 file_id = 2;
+}
+
+// js 7486:V
+message BaleAd {
+  int64 peer_unique_id = 1;
+}
+
+// js 7486:R
+message BaleChannelAd {
+  string ad_title = 1;
+  string description = 2;
+  string link_title = 3;
+  string link = 4;
+  string id = 5;
+  int32 tag1 = 7;
+  int32 tag2 = 8;
+  .bale.common.OutPeer peer = 9;
+}
+
+// js 7486:S
+message BaleCustomAd {
+  string pic = 1;
+  string title = 2;
+  string description = 3;
+  string link = 4;
+  string id = 5;
+  int64 access_hash = 6;
+  int32 tag1 = 7;
+  int32 tag2 = 8;
+  string link_title = 9;
+  .bale.common.OutPeer peer = 10;
+  int32 owner_type = 11;
+  .bale.common.Image256 image_location = 12;
+  google.protobuf.Int32Value placement_index = 13;
+  google.protobuf.BoolValue is_pin_banner = 14;
+}
+
+// js 7486:y
+message BaleSponsoredMessageAd {
+  string id = 1;
+  string caption = 2;
+  .bale.common.Image256 image_location = 3;
+  int32 tag1 = 4;
+  int32 tag2 = 5;
+  string link = 6;
+  string link_title = 7;
+  .bale.common.OutPeer peer = 8;
+}
+
+// js 7486:P
+message BaleUnderPeerAd {
+  string id = 1;
+  .bale.common.FileLocation file_location = 2;
+  string link = 3;
+  int64 expire_time = 4;
+  int32 banner_width = 5;
+  int32 banner_height = 6;
+}
+
+// js 31130:ie
+message BuildAudienceQueryRequest {
+  Definition definition = 1;
+}
+
+// js 31130:it
+message BuildAudienceQueryResponse {
+  string query = 1;
+  int64 estimated_size = 2;
+}
+
+// js 31130:n8
+message CalculatePriceRequest {
+  int32 spot = 1;
+  int64 view_count = 2;
+  int64 click_count = 3;
+  string link = 4;
+  bool is_instant = 5;
+  int32 tag1 = 6;
+  int32 tag2 = 7;
+  Targeting targeting = 8;
+}
+
+// js 31130:n9
+message CalculatePriceResponse {
+  int64 final_price = 1;
+  int64 click_unit_price = 2;
+}
+
+// js 7486:@asx
+message Campaign {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string pic_url = 4;
+  string link = 5;
+  int32 spot = 6;
+  int32 type = 7;
+  int32 tag1 = 8;
+  int32 tag2 = 9;
+  int32 owner_id = 10;
+  Targeting targeting = 11;
+  bool is_only_targeted = 12;
+  int32 state = 13;
+  string rejection_reason = 14;
+  int64 start_time = 15;
+  int64 accept_date = 16;
+  bool is_copied = 17;
+  int64 created_at = 18;
+  string link_title = 19;
+  int32 placement_index = 20;
+}
+
+// js 7486:$
+message CampaignPaymentRecord {
+  string id = 1;
+  string token = 2;
+  int32 user_id = 3;
+  int32 package_type = 4;
+  int64 rial_amount = 5;
+  int64 created_at = 6;
+}
+
+// js 7486:Y
+message Categories {
+  repeated CategoriesCategory categories = 1;
+}
+
+// js 7486:F
+message CategoriesCategory {
+  int32 tag1 = 1;
+  int32 tag2 = 2;
+}
+
+// js 7486:@MWu
+message Category {
+  int32 id = 1;
+  string title = 2;
+  bool is_active = 3;
+  repeated Subcategory subcategories = 4;
+}
+
+// js 31130:tY
+message CategoryFilter {
+  repeated Category categories = 1;
+}
+
+// js 7486:@qPZ
+message CategoryReport {
+  int32 tag1 = 1;
+  int64 income = 2;
+}
+
+// js 31130:tl
+message ChangeAccountStateRequest {
+  int32 state = 1;
+  int32 owner_id = 2;
+  string reason = 3;
+}
+
+// js 31130:tf
+message ChangeAccountStateResponse {
+}
+
+// js 31130:eX
+message ChangeAdStateRequest {
+  string ad_id = 1;
+  int32 state = 2;
+  string reason = 3;
+}
+
+// js 31130:te
+message ChangeBonusCodeStateRequest {
+  string code = 1;
+  int32 state = 2;
+}
+
+// js 31130:io
+message ChangeBusinessLicenseStateRequest {
+  int32 owner_id = 1;
+  string peer_key = 2;
+  int32 license_type = 3;
+  int32 status = 4;
+  string rejection_reason = 5;
+  int64 expires_at = 6;
+}
+
+// js 31130:n3
+message ChangeCampaignContentStateRequest {
+  string campaign_id = 1;
+  int32 state = 2;
+  string reason = 3;
+}
+
+// js 31130:tP
+message ChangeCampaignStateRequest {
+  string campaign_id = 1;
+  int32 state = 2;
+  string rejection_reason = 3;
+}
+
+// js 31130:J
+message ChangeChannelIncomeOwnerRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:ee
+message ChangeChannelIncomeOwnerResponse {
+}
+
+// js 31130:tX
+message ChangeChannelShowAdPermissionsRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  ShowAds show_ads = 2;
+  TimeRestrict time_restrict = 3;
+  CategoryFilter category_filter = 4;
+}
+
+// js 31130:R
+message ChangeStatusDialogAdOrderRequest {
+  string id = 1;
+  int32 target_status = 2;
+  int64 date = 3;
+  google.protobuf.StringValue rejection_reason = 4;
+}
+
+// js 31130:nt
+message ChangeUserDataStateRequest {
+  int32 owner_id = 1;
+  int32 state = 2;
+  int32 reason = 3;
+}
+
+// js 31130:nA
+message Channel {
+  int32 channel_id = 1;
+  int32 receiver_user_id = 2;
+  string nickname = 3;
+  int64 pending_amount = 4;
+  int32 year = 5;
+  int32 month = 6;
+}
+
+// js 31130:et
+message ChannelIncomeGetCreditRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:Q
+message ChannelIncomePaymentResponse {
+  string factor_html = 1;
+}
+
+// js 7486:M
+message ChannelMembers {
+}
+
+// js 7486:x
+message Channels {
+}
+
+// js 7486:@CIz
+message ChannelsView {
+  .bale.common.GroupPeer channel_id = 1;
+  int64 view_count = 2;
+  int32 member_count = 3;
+}
+
+// js 7486:q
+message Comment {
+  string comment = 1;
+  int64 created_at = 2;
+  int32 writer_peer_id = 3;
+}
+
+// js 7486:@sTt
+message ContactChannels {
+  repeated ContactChannelsChannel channels = 1;
+  string banner_url = 2;
+}
+
+// js 7486:K
+message ContactChannelsChannel {
+  .bale.common.ExPeer peer = 1;
+  int32 peer_identity = 2;
+  int32 contact_member_count = 3;
+}
+
+// js 31130:n_
+message ContactInformation {
+  string postal_code = 1;
+  string address = 2;
+  string landline_number = 3;
+}
+
+// js 7486:@F0D
+message Content {
+  YektanetAd yektanet_ad = 1;
+  TapsellAd tapsell_ad = 2;
+  BaleAd bale_ad = 3;
+  NoAd no_ad = 4;
+  BaleCustomAd bale_custom_ad = 5;
+  BaleChannelAd bale_channel_ad = 6;
+  BaleSponsoredMessageAd bale_sponsored_message_ad = 7;
+  BaleUnderPeerAd bale_under_peer_ad = 8;
+}
+
+// js 31130:E
+message ConvertIncomeRequest {
+  ConvertToPoints convert_to_points = 1;
+  ConvertToGiftPacket convert_to_gift_packet = 2;
+  ConvertToGiftPacketForChannelOwner convert_to_gift_packet_for_channel_owner = 3;
+}
+
+// js 7486:@v81
+message ConvertToGiftPacket {
+  .bale.common.Participant peer = 1;
+  .bale.common.GiftPacketMessage message = 2;
+}
+
+// js 7486:@Cmw
+message ConvertToGiftPacketForChannelOwner {
+  int32 group_id = 1;
+  int64 amount = 2;
+}
+
+// js 7486:@UOI
+message ConvertToPoints {
+  int32 group_id = 1;
+  int64 points = 2;
+}
+
+// js 31130:eY
+message CreateAdRequest {
+  AdData ad_data = 1;
+  int64 price = 2;
+  google.protobuf.StringValue deposit_tracking_id = 3;
+  int32 payment_method = 4;
+  google.protobuf.Int64Value payment_date = 5;
+  google.protobuf.BoolValue is_pin_banner = 6;
+}
+
+// js 31130:eK
+message CreateAdResponse {
+  string ad_id = 1;
+}
+
+// js 31130:eT
+message CreateAndStartChannelAdRequest {
+  string title = 1;
+  string description = 2;
+  string link = 3;
+  int32 platform = 4;
+  int32 view_count = 5;
+  int32 click_count = 6;
+  int64 start_time = 7;
+}
+
+// js 31130:eB
+message CreateAndStartChannelAdResponse {
+  string id = 1;
+}
+
+// js 31130:ii
+message CreateAutomatedAudienceRequest {
+  Definition definition = 1;
+  Single single = 2;
+  RandomGroups random_groups = 3;
+}
+
+// js 31130:ir
+message CreateAutomatedAudienceResponse {
+  repeated CreateAutomatedAudienceResponseResult result = 1;
+}
+
+// js 7486:@P0Z
+message CreateAutomatedAudienceResponseResult {
+  string name = 1;
+  int32 group_id = 2;
+  string query = 3;
+  string state = 4;
+  int64 size = 5;
+  string err = 6;
+}
+
+// js 31130:ek
+message CreateBaleDialogCustomAdRequest {
+  string pic = 1;
+  string title = 2;
+  string description = 3;
+  string link = 4;
+  int32 platform = 5;
+}
+
+// js 31130:eb
+message CreateBaleDialogCustomAdResponse {
+  string id = 1;
+}
+
+// js 31130:e4
+message CreateBonusCodeRequest {
+  CreateBonusCodeRequestData data = 1;
+  bool auto_generate = 2;
+}
+
+// js 7486:@BS3
+message CreateBonusCodeRequestData {
+  string id = 1;
+  int32 owner_id = 2;
+  string code = 3;
+  int32 type = 4;
+  int32 value = 5;
+  string ad_id = 6;
+  int64 create_time = 7;
+  int32 state = 8;
+  int64 exp_date = 9;
+  bool is_special = 10;
+  repeated int32 allowed_users = 11;
+  int32 use_counts = 12;
+  bool does_expire = 13;
+  int32 condition = 14;
+  int64 price_threshold = 15;
+  int64 time_period_begin = 16;
+  int64 time_period_end = 17;
+  int32 audience_id = 18;
+  int32 max_member_count = 19;
+  int64 discount_celling = 20;
+}
+
+// js 31130:e5
+message CreateBonusCodeResponse {
+  string code = 1;
+}
+
+// js 31130:en
+message CreateChannelIncomeFactorRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  int32 year = 2;
+  int32 month = 3;
+}
+
+// js 31130:ei
+message CreateChannelIncomeFactorResponse {
+  string factor_html = 1;
+}
+
+// js 31130:np
+message CreateCustomCampaignPackageRequest {
+  optional int32 user_id = 1;
+  int64 base_credit = 2;
+  int32 credit_expire_days = 3;
+  int64 campaign_daily_capacity = 4;
+  int32 allowed_concurrent_campaign = 5;
+  optional int32 audience_id = 6;
+  int32 campaign_view_coef = 7;
+  int32 campaign_click_coef = 8;
+}
+
+// js 7486:@eiP
+message CreditHistory {
+  int64 amount = 1;
+  int64 date = 2;
+  int32 reason = 3;
+}
+
+// js 7486:z
+message CustomIncomeRecord {
+  string id = 1;
+  int32 type = 2;
+  int64 amount = 3;
+  string description = 4;
+  int64 created_at = 5;
+  int32 created_by = 6;
+  int32 customer_user_id = 7;
+  int32 customer_state = 8;
+  string customer_name = 9;
+  int32 payment_method = 10;
+  int64 payment_date = 11;
+  google.protobuf.StringValue ad_id = 12;
+  google.protobuf.StringValue invoice_request_id = 13;
+}
+
+// js 7486:@veF
+message DailyReport {
+  int64 date = 1;
+  int64 view_count = 2;
+  double click_rate = 3;
+  int64 income = 4;
+  int32 ad_count = 5;
+}
+
+// js 31130:tN
+message Data {
+  repeated DataData data = 1;
+}
+
+// js 7486:@Np8
+message DataData {
+  string id = 1;
+  int32 owner_id = 2;
+  int32 state = 3;
+  int64 created_at = 4;
+  int64 accept_date = 5;
+  string rejection_reason = 6;
+  int64 start_time = 7;
+  int64 finish_time = 8;
+  repeated EditCampaignAdRequestAd ads = 9;
+}
+
+// js 7486:@brF
+message Definition {
+  repeated Exclusion inclusions = 1;
+  repeated Exclusion exclusions = 2;
+  string description = 3;
+}
+
+// js 31130:nj
+message DeleteCustomIncomeRequest {
+  string id = 1;
+}
+
+// js 7486:@i6b
+message DialogAdOrder {
+  string ad_id = 1;
+  string title = 2;
+  string description = 3;
+  string link = 4;
+  string image = 5;
+  int64 view_count = 6;
+  int64 click_count = 7;
+  int32 status = 8;
+  int64 start_time = 9;
+  int64 created_at = 10;
+  string rejection_reason = 11;
+  int64 expiration_date = 12;
+  int64 end_time = 13;
+  int64 click_rate = 14;
+  int64 view_rate = 15;
+  int32 spot = 16;
+}
+
+// js 31130:tz
+message EditAccountRequest {
+  Account account = 1;
+  bool is_restore_expired_credit = 2;
+  google.protobuf.StringValue deposit_tracking_id = 3;
+}
+
+// js 31130:e$
+message EditAdRequest {
+  AdData ad = 1;
+}
+
+// js 31130:tq
+message EditCampaignAdRequest {
+  EditCampaignAdRequestAd ad = 1;
+}
+
+// js 7486:G
+message EditCampaignAdRequestAd {
+  string campaign_id = 1;
+  string id = 2;
+  string title = 3;
+  string pic_url = 4;
+  string description = 5;
+  string link = 6;
+  string link_title = 7;
+  int32 type = 8;
+  int64 view_count = 9;
+  int64 click_count = 10;
+  int32 spot = 11;
+  int32 platform = 12;
+  int32 topic = 13;
+  int64 cost = 14;
+  int32 tag1 = 15;
+  int32 tag2 = 16;
+  Targeting targeting = 17;
+  bool is_only_targeted = 18;
+}
+
+// js 31130:n2
+message EditCampaignContentRequest {
+  Campaign campaign = 1;
+}
+
+// js 31130:Y
+message EstimateChannelSponsoredIncomeRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:K
+message EstimateChannelSponsoredIncomeResponse {
+  int64 estimated_views = 1;
+  int64 estimated_income = 2;
+}
+
+// js 7486:J
+message Exclusion {
+  int32 event_type = 1;
+  int32 boolean_op = 2;
+  int32 last_x_days = 3;
+  repeated string channel_nicks = 4;
+  repeated string persian_tokens = 5;
+  repeated string bot_nicks = 6;
+  int32 gender_type = 7;
+  repeated int32 locations = 8;
+}
+
+// js 7486:@uE4
+message Factor {
+  .bale.common.GroupPeer channel_id = 1;
+  int32 owner_id = 2;
+  int64 file_id = 3;
+}
+
+// js 31130:eV
+message FinishAdRequest {
+  string id = 1;
+}
+
+// js 31130:eS
+message FinishAdResponse {
+}
+
+// js 31130:eJ
+message FinishAdV2Request {
+  string ad_id = 1;
+}
+
+// js 31130:eq
+message FinishChannelAdRequest {
+  string id = 1;
+}
+
+// js 31130:ez
+message FinishChannelAdResponse {
+}
+
+// js 7486:_
+message Gender {
+  int32 gender = 1;
+}
+
+// js 31130:ti
+message GetAccountDataRequest {
+  int32 owner_id = 1;
+}
+
+// js 31130:tr
+message GetAccountDataResponse {
+  Account data = 1;
+}
+
+// js 31130:ta
+message GetAccountsByStateRequest {
+  int32 state = 1;
+  .bale.common.PagingData page_data = 2;
+}
+
+// js 31130:td
+message GetAccountsByStateResponse {
+  repeated Account data = 1;
+}
+
+// js 31130:to
+message GetAccountsRequest {
+  .bale.common.PagingData page_data = 1;
+}
+
+// js 31130:ts
+message GetAccountsResponse {
+  repeated Account data = 1;
+}
+
+// js 31130:ey
+message GetActiveAdsRequest {
+}
+
+// js 31130:ew
+message GetActiveAdsResponse {
+  repeated DialogAdOrder ads = 1;
+}
+
+// js 31130:eD
+message GetActiveChannelAdsRequest {
+}
+
+// js 31130:eO
+message GetActiveChannelAdsResponse {
+  repeated Order ads = 1;
+}
+
+// js 31130:e_
+message GetAdDataRequest {
+  string ad_id = 1;
+}
+
+// js 31130:eZ
+message GetAdDataResponse {
+  AdData ad_data = 1;
+}
+
+// js 31130:eR
+message GetAdDetailRequest {
+  string title = 1;
+  int64 from = 2;
+  int64 to = 3;
+}
+
+// js 31130:eF
+message GetAdDetailResponse {
+  repeated Ad ads = 1;
+}
+
+// js 31130:j
+message GetAdProviderRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  int32 ad_type = 2;
+  int32 ad_spot = 3;
+  int64 ad_count = 4;
+  google.protobuf.BoolValue include_non_zero_placements = 5;
+}
+
+// js 31130:A
+message GetAdProviderResponse {
+  repeated Content content = 1;
+}
+
+// js 31130:eh
+message GetAdReportRequest {
+  string ad_id = 1;
+}
+
+// js 31130:em
+message GetAdReportResponse {
+  int64 views = 1;
+  int64 clicks = 2;
+  string title = 3;
+  string link = 4;
+}
+
+// js 31130:e0
+message GetAdReportV2Request {
+  string ad_id = 1;
+}
+
+// js 31130:e1
+message GetAdReportV2Response {
+  GetAdReportV2ResponseData data = 1;
+}
+
+// js 7486:@pvr
+message GetAdReportV2ResponseData {
+  string ad_id = 1;
+  int64 view_count = 2;
+  int64 click_count = 3;
+  repeated int64 view_segment = 4;
+  repeated int64 click_segment = 5;
+  int64 start_time = 6;
+  repeated string top_channels = 7;
+}
+
+// js 31130:tt
+message GetAdsBySpotAndPlatformRequest {
+  int32 spot = 1;
+  .bale.common.GroupPeer peer_id = 2;
+}
+
+// js 31130:tn
+message GetAdsBySpotAndPlatformResponse {
+  GetAdsBySpotAndPlatformResponseData data = 1;
+}
+
+// js 7486:@$ry
+message GetAdsBySpotAndPlatformResponseData {
+  int32 type = 1;
+  repeated AdData ads = 2;
+  string token = 3;
+}
+
+// js 31130:eE
+message GetAdsByStateAndSpotRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 state = 2;
+  int32 spot = 3;
+}
+
+// js 31130:eM
+message GetAdsByStateAndSpotResponse {
+  repeated AdData ads = 1;
+}
+
+// js 31130:er
+message GetAllChannelIncomesFactorRequest {
+  int32 year = 1;
+  int32 month = 2;
+}
+
+// js 31130:eo
+message GetAllChannelIncomesFactorResponse {
+  repeated Factor factors = 1;
+}
+
+// js 31130:nU
+message GetAllPaymentHistoryRequest {
+  int64 start_date = 1;
+  int64 end_date = 2;
+}
+
+// js 31130:nF
+message GetAllPaymentHistoryResponse {
+  repeated GetAllPaymentHistoryResponseRecord records = 1;
+}
+
+// js 7486:@omi
+message GetAllPaymentHistoryResponseRecord {
+  InvoiceStatus invoice_status = 1;
+  PaymentRecord payment_record = 2;
+  CampaignPaymentRecord campaign_payment_record = 3;
+  IncreaseCreditRecord increase_credit_record = 4;
+  CustomIncomeRecord custom_income_record = 5;
+}
+
+// js 31130:nb
+message GetAvailableCampaignStartDateRequest {
+}
+
+// js 31130:nm
+message GetAvailableCampaignStartDateResponse {
+  int64 date = 1;
+}
+
+// js 31130:ev
+message GetAwaitingToShowAdsRequest {
+}
+
+// js 31130:eg
+message GetAwaitingToShowAdsResponse {
+  repeated DialogAdOrder ads = 1;
+}
+
+// js 31130:ej
+message GetAwaitingToShowChannelAdsRequest {
+}
+
+// js 31130:eA
+message GetAwaitingToShowChannelAdsResponse {
+  repeated Order ads = 1;
+}
+
+// js 31130:ef
+message GetBaleCustomAdRequest {
+  string ad_id = 1;
+}
+
+// js 31130:ep
+message GetBaleCustomAdResponse {
+  StartBaleCustomAdResponseAd ad = 1;
+}
+
+// js 31130:e8
+message GetBonusCodeDataRequest {
+  string code = 1;
+}
+
+// js 31130:e9
+message GetBonusCodeDataResponse {
+  CreateBonusCodeRequestData data = 1;
+}
+
+// js 31130:e7
+message GetBonusCodesRequest {
+  .bale.common.PagingData page_data = 1;
+}
+
+// js 31130:e6
+message GetBonusCodesResponse {
+  repeated CreateBonusCodeRequestData data = 1;
+}
+
+// js 31130:ex
+message GetBusinessAdsRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 state = 2;
+}
+
+// js 31130:eL
+message GetBusinessAdsResponse {
+  repeated UpdatedAd ads = 1;
+}
+
+// js 31130:iu
+message GetBusinessLicensesByPeerRequest {
+  string link = 1;
+  int32 owner_id = 2;
+}
+
+// js 31130:il
+message GetBusinessLicensesByPeerResponse {
+  repeated Record records = 1;
+}
+
+// js 31130:id
+message GetBusinessLicensesRequest {
+  int32 user_id = 1;
+  int32 status = 2;
+  .bale.common.PagingData paging_data = 3;
+}
+
+// js 31130:ic
+message GetBusinessLicensesResponse {
+  repeated Record records = 1;
+}
+
+// js 31130:nr
+message GetCRMIssuesRequest {
+  UserIssue user_issue = 1;
+  AllIssue all_issue = 2;
+}
+
+// js 31130:na
+message GetCRMIssuesResponse {
+  repeated GetCRMIssuesResponseData data = 1;
+}
+
+// js 7486:@Knj
+message GetCRMIssuesResponseData {
+  int32 user_id = 1;
+  string name = 2;
+  string phone = 3;
+  repeated Comment comments = 4;
+  int32 type = 5;
+  bool is_resolved = 6;
+  int64 last_update_date = 7;
+}
+
+// js 31130:tG
+message GetCampaignAdsRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 state = 2;
+}
+
+// js 31130:n4
+message GetCampaignContentByIdRequest {
+  string campaign_id = 1;
+}
+
+// js 31130:n5
+message GetCampaignContentByIdResponse {
+  Campaign campaign = 1;
+}
+
+// js 31130:n0
+message GetCampaignContentsRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 state = 2;
+}
+
+// js 31130:n1
+message GetCampaignContentsResponse {
+  repeated Campaign campaigns = 1;
+}
+
+// js 31130:tE
+message GetCampaignDataRequest {
+  string campaign_id = 1;
+}
+
+// js 31130:tM
+message GetCampaignDataResponse {
+  DataData data = 1;
+}
+
+// js 31130:S
+message GetChannelAdsRequest {
+  .bale.common.Participant group_id = 1;
+}
+
+// js 31130:T
+message GetChannelAdsResponse {
+  repeated GetChannelAdsResponseAd ads = 1;
+}
+
+// js 7486:@ity
+message GetChannelAdsResponseAd {
+  int64 date = 1;
+}
+
+// js 31130:y
+message GetChannelEarnMoneyInfoRequest {
+  .bale.common.Participant group_id = 1;
+}
+
+// js 31130:w
+message GetChannelEarnMoneyInfoResponse {
+  double current_month_income = 1;
+  double not_paid_income = 2;
+  int64 ad_count = 3;
+  int64 ad_count_update_date = 4;
+}
+
+// js 31130:v
+message GetChannelEarnMoneyStatusRequest {
+  .bale.common.Participant group_id = 1;
+}
+
+// js 31130:g
+message GetChannelEarnMoneyStatusResponse {
+  int32 status = 1;
+}
+
+// js 31130:x
+message GetChannelGraphReportRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+
+// js 31130:M
+message GetChannelGraphReportResponse {
+  repeated ViewGraph view_graph = 1;
+}
+
+// js 31130:H
+message GetChannelIncomeReportRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:W
+message GetChannelIncomeReportResponse {
+  repeated IncomeReport income_reports = 1;
+}
+
+// js 31130:t6
+message GetChannelOwnerBankInformationRequest {
+  .bale.common.GroupPeer channel_id = 1;
+}
+
+// js 31130:ne
+message GetChannelOwnerBankInformationResponse {
+  int32 user_id = 1;
+  string national_code = 2;
+  string birth_date = 3;
+  string address = 4;
+  string postal_code = 5;
+  string melli_account_number = 6;
+  string first_name = 7;
+  string last_name = 8;
+  string phone = 9;
+  int32 state = 10;
+  int32 reason = 11;
+  string channel_nick = 12;
+}
+
+// js 31130:tK
+message GetChannelShowAdCategoryFilterRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:t_
+message GetChannelShowAdCategoryFilterResponse {
+  repeated Category categories = 1;
+}
+
+// js 31130:tQ
+message GetChannelShowAdPermissionsRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:tJ
+message GetChannelShowAdPermissionsResponse {
+  bool show_sponsored_ad = 1;
+  int32 verified_user_id = 2;
+  int32 income_share_percent = 3;
+  int64 freezed_permission_until = 4;
+}
+
+// js 31130:tZ
+message GetChannelShowAdTimeRestrictRequest {
+  .bale.common.GroupPeer peer_id = 1;
+}
+
+// js 31130:t$
+message GetChannelShowAdTimeRestrictResponse {
+  TimeRestrictData data = 1;
+}
+
+// js 31130:_
+message GetChannelSponsoredIncomeReportRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+
+// js 31130:Z
+message GetChannelSponsoredIncomeReportResponse {
+  int64 total_views = 1;
+  int64 total_income = 2;
+  int32 total_ad_count = 3;
+  double average_ctr = 4;
+  repeated DailyReport daily_reports = 5;
+  repeated CategoryReport category_reports = 6;
+}
+
+// js 31130:nP
+message GetChannelUndepositedIncomesRequest {
+  int32 year = 1;
+  int32 month = 2;
+}
+
+// js 31130:nR
+message GetChannelUndepositedIncomesResponse {
+  repeated Item items = 1;
+}
+
+// js 31130:X
+message GetChannelsViewReportRequest {
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+
+// js 31130:L
+message GetChannelsViewReportResponse {
+  repeated ChannelsView channels_view = 1;
+}
+
+// js 31130:tA
+message GetConfigRequest {
+}
+
+// js 31130:tO
+message GetConfigResponse {
+  string config = 1;
+}
+
+// js 31130:nv
+message GetCreditHistoryRequest {
+  int32 owner_id = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+
+// js 31130:ng
+message GetCreditHistoryResponse {
+  repeated CreditHistory credit_histories = 1;
+}
+
+// js 31130:tc
+message GetCreditableAccountsRequest {
+  .bale.common.PagingData page_data = 1;
+}
+
+// js 31130:tu
+message GetCreditableAccountsResponse {
+  repeated Account data = 1;
+}
+
+// js 31130:nT
+message GetCustomIncomesRequest {
+  int64 start_time = 1;
+  int64 end_time = 2;
+}
+
+// js 31130:nB
+message GetCustomIncomesResponse {
+  repeated CustomIncomeRecord records = 1;
+}
+
+// js 31130:z
+message GetDialogAdOrderDetailsRequest {
+}
+
+// js 31130:P
+message GetDialogAdOrderDetailsResponse {
+  repeated DialogAdOrder dialog_ad_order = 2;
+}
+
+// js 31130:U
+message GetDialogAdOrderPaymentTokenRequest {
+  string id = 1;
+  int64 rial_amount = 2;
+  int64 coin_amount = 3;
+}
+
+// js 31130:F
+message GetDialogAdOrderPaymentTokenResponse {
+  string token = 1;
+}
+
+// js 31130:tI
+message GetFactorEligibleAdsRequest {
+  int64 t_begin = 1;
+  int64 t_end = 2;
+}
+
+// js 31130:tC
+message GetFactorEligibleAdsResponse {
+  repeated GetPaidAdsByTimeResponseAd ads = 1;
+}
+
+// js 31130:nW
+message GetInvoiceContentRequest {
+  string invoice_request_id = 1;
+}
+
+// js 31130:nY
+message GetInvoiceContentResponse {
+  optional string id = 1;
+  repeated string description = 2;
+  string response_code = 3;
+  GetInvoiceContentResponseData data = 4;
+}
+
+// js 31130:nK
+message GetInvoiceContentResponseData {
+  string id = 1;
+  int64 create_date = 2;
+  string tracking_code = 3;
+  ModifyDate internal_serial_number = 4;
+  string client_id = 5;
+  ModifyDate fiscal_id = 6;
+  int32 state = 7;
+  ModifyDate sent_date = 8;
+  ModifyDate errors = 9;
+  ModifyDate warning = 10;
+  ModifyDate description = 11;
+  repeated InvoiceBody invoice_bodies = 12;
+  InvoiceCase invoice_case = 13;
+  InvoiceHeader invoice_header = 14;
+}
+
+// js 31130:nD
+message GetLegalOrgChannelsRequest {
+}
+
+// js 31130:nO
+message GetLegalOrgChannelsResponse {
+  repeated Channel channels = 1;
+}
+
+// js 31130:ny
+message GetMyContactPopularChannelsRequest {
+}
+
+// js 31130:nw
+message GetMyContactPopularChannelsResponse {
+  repeated GetMyContactPopularChannelsResponseChannel channels = 1;
+}
+
+// js 7486:@j8G
+message GetMyContactPopularChannelsResponseChannel {
+  int32 channel_id = 1;
+  int32 contact_member_count = 2;
+}
+
+// js 31130:tk
+message GetOnBoardingChannelsRequest {
+}
+
+// js 31130:tb
+message GetOnBoardingChannelsResponse {
+  repeated GetOnBoardingChannelsResponseChannel channels = 1;
+  bool show_on_boarding = 2;
+}
+
+// js 7486:@VdV
+message GetOnBoardingChannelsResponseChannel {
+  int32 id = 1;
+  string nickname = 2;
+  string title = 3;
+  int32 members_count = 4;
+  int32 order = 5;
+  bool is_selected = 6;
+}
+
+// js 31130:tv
+message GetOnboardingPeersRequest {
+}
+
+// js 31130:tg
+message GetOnboardingPeersResponse {
+  repeated Peer peers = 1;
+}
+
+// js 31130:nI
+message GetOnboardingPostsRequest {
+  int32 category_id = 1;
+}
+
+// js 31130:nC
+message GetOnboardingPostsResponse {
+  repeated Post posts = 1;
+}
+
+// js 31130:ty
+message GetOnboardingSpotDataRequest {
+  int32 onboarding_spot = 1;
+  int32 suggested_peer_type = 2;
+}
+
+// js 31130:tw
+message GetOnboardingSpotDataResponse {
+  ContactChannels contact_channels = 1;
+  SuggestedChannels suggested_channels = 2;
+}
+
+// js 31130:nh
+message GetOwnerIdByPhoneRequest {
+  string phone_number = 1;
+}
+
+// js 31130:nk
+message GetOwnerIdByPhoneResponse {
+  int32 user_id = 1;
+}
+
+// js 31130:e3
+message GetPaidAdsByTimeRequest {
+  .bale.common.PagingData paging_data = 1;
+  int64 start_time = 4;
+  int64 end_time = 5;
+}
+
+// js 31130:e2
+message GetPaidAdsByTimeResponse {
+  repeated GetPaidAdsByTimeResponseAd ads = 1;
+}
+
+// js 7486:@edx
+message GetPaidAdsByTimeResponseAd {
+  string id = 1;
+  string title = 2;
+  string pic_url = 3;
+  string description = 4;
+  string link = 5;
+  string link_title = 6;
+  int32 owner_id = 7;
+  int32 view_count = 8;
+  int32 click_count = 9;
+  int64 created_at = 10;
+  int64 paid_at = 11;
+  int32 spot = 12;
+  int32 platform = 13;
+  int64 total_price = 14;
+  int64 payed_price = 15;
+  string phone_no = 16;
+  int32 price_per_unit = 17;
+  int32 account_type = 18;
+  string owner_name = 19;
+  string address = 20;
+  string national_code = 21;
+  string melli_shenase = 22;
+  string postal_code = 23;
+  string name = 24;
+  string full_name = 25;
+}
+
+// js 31130:tV
+message GetPaymentDataRequest {
+  string ad_id = 1;
+}
+
+// js 31130:tS
+message GetPaymentDataResponse {
+  GetPaymentDataResponseData data = 1;
+}
+
+// js 7486:@FgU
+message GetPaymentDataResponseData {
+  string ad_id = 1;
+  int64 rial_amount = 2;
+  int64 discount_fixed_amount = 3;
+  int32 discount_percent = 4;
+  int64 created_at = 5;
+  int32 serial_number = 6;
+}
+
+// js 31130:is
+message GetPendingBusinessLicensesRequest {
+  .bale.common.PagingData paging_data = 1;
+}
+
+// js 31130:ia
+message GetPendingBusinessLicensesResponse {
+  repeated Record records = 1;
+}
+
+// js 31130:tT
+message GetPeriodCapacityDataRequest {
+  int64 begin_date = 1;
+  int64 end_date = 2;
+}
+
+// js 31130:tB
+message GetPeriodCapacityDataResponse {
+  repeated GetPeriodCapacityDataResponseData data = 1;
+}
+
+// js 7486:@PVT
+message GetPeriodCapacityDataResponseData {
+  int64 date = 1;
+  repeated int32 segment_capacity_used = 2;
+  repeated int32 max_adds_per_segment = 3;
+  int32 current_reserved_views = 4;
+  int32 max_views = 5;
+  int32 campaign_reserved_views = 6;
+  int32 sponsored_reserved_views = 7;
+  int64 sponsored_max_views = 8;
+}
+
+// js 31130:tU
+message GetUserAdsRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 user_id = 2;
+}
+
+// js 31130:tF
+message GetUserAdsResponse {
+  repeated AdData ads = 1;
+}
+
+// js 31130:t7
+message GetUserAuthDataRequest {
+  .bale.common.GroupPeer channel_id = 1;
+}
+
+// js 31130:t9
+message GetUserAuthDataResponse {
+  int32 user_id = 1;
+  string national_code = 2;
+  string birth_date = 3;
+  string address = 4;
+  string postal_code = 5;
+  string melli_account_number = 6;
+  string first_name = 7;
+  string last_name = 8;
+  string phone = 9;
+  int32 state = 10;
+  int32 reason = 11;
+  string channel_nick = 12;
+  repeated string other_bank_account_numbers = 13;
+}
+
+// js 31130:tR
+message GetUserCampaignsRequest {
+  .bale.common.PagingData paging_data = 1;
+  int32 user_id = 2;
+}
+
+// js 31130:tD
+message GetUserOnboardingScenarioRequest {
+}
+
+// js 31130:V
+message GetUserOnboardingScenarioResponse {
+  int32 scenario = 1;
+}
+
+// js 31130:I
+message GetUserStatusRequest {
+  int64 user_id = 1;
+}
+
+// js 31130:C
+message GetUserStatusResponse {
+  int32 status = 1;
+}
+
+// js 31130:nn
+message GetUsersAuthDataByStateRequest {
+  int32 state = 1;
+}
+
+// js 31130:ni
+message GetUsersAuthDataByStateResponse {
+  repeated UsersData users_data = 1;
+}
+
+// js 31130:n7
+message GetVODContentsRequest {
+}
+
+// js 31130:n6
+message GetVODContentsResponse {
+  repeated GetVODContentsResponseContent contents = 1;
+}
+
+// js 7486:@Lct
+message GetVODContentsResponseContent {
+  .bale.common.Image256 provider_icon = 1;
+  string provider_name = 2;
+  string content_name = 3;
+  string content_type = 4;
+  string content_link = 5;
+  string more_content_link = 6;
+  .bale.common.Image256 content_banner = 7;
+}
+
+// js 31130:nf
+message IgnoreUser {
+  int32 user_id = 1;
+}
+
+// js 7486:@mC7
+message IncomeReport {
+  int32 year = 1;
+  int32 month = 2;
+  int64 amount = 3;
+  bool is_payed = 4;
+  bool is_payable = 5;
+  .bale.common.Date payed_at = 6;
+  int32 state = 7;
+  int32 type = 8;
+  int32 jib_settlement_state = 9;
+}
+
+// js 7486:Z
+message IncreaseCreditRecord {
+  string id = 1;
+  int32 user_id = 2;
+  int64 amount = 3;
+  int64 created_at = 4;
+}
+
+// js 7486:@Ysq
+message Info {
+  int32 user_id = 1;
+  int32 status = 2;
+  int64 request_date = 3;
+  int64 accept_date = 4;
+  string reject_reason = 5;
+  string name = 6;
+  string family = 7;
+  string national_code = 8;
+  string postal_code = 9;
+  string phone = 10;
+  string address = 11;
+  string card_image = 12;
+  int32 associated_group_id = 13;
+}
+
+// js 31130:nQ
+message InvoiceBody {
+  string stuff_service_id = 1;
+  string stuff_service_description = 2;
+  ModifyDate stuff_service_nick_name = 3;
+  int32 quantity = 4;
+  ModifyDate measurement_unit = 5;
+  ModifyDate net_weight = 6;
+  int32 fee = 7;
+  ModifyDate currency_unit_amount = 8;
+  ModifyDate currency_type = 9;
+  ModifyDate exchange_rate = 10;
+  ModifyDate stuff_service_rial_value = 11;
+  ModifyDate stuff_service_currency_value = 12;
+  int32 pre_discount = 13;
+  int32 discount = 14;
+  int32 after_discount = 15;
+  int32 vat_rate = 16;
+  int32 vat_amount = 17;
+  ModifyDate other_duties_tax = 18;
+  ModifyDate other_duties_rate = 19;
+  ModifyDate other_duties_amount = 20;
+  ModifyDate other_legal_tax = 21;
+  ModifyDate other_legal_rate = 22;
+  ModifyDate other_legal_amount = 23;
+  ModifyDate construction_fee = 24;
+  ModifyDate seller_profit = 25;
+  ModifyDate operation_stipend = 26;
+  ModifyDate total_complete_profit_buyer_stipend = 27;
+  ModifyDate cash_of_payment = 28;
+  ModifyDate vat_of_payment = 29;
+  ModifyDate operation_stipend_register_number = 30;
+  int32 total_stuff_service_amount = 31;
+  ModifyDate cutie = 32;
+  ModifyDate currency_price = 33;
+  ModifyDate source_vat = 34;
+  string id = 35;
+  int64 create_date = 36;
+  ModifyDate modify_date = 37;
+}
+
+// js 31130:nZ
+message InvoiceCase {
+  string business_name = 1;
+  string economy_code = 2;
+  string branch_code = 3;
+  ContactInformation contact_information = 4;
+}
+
+// js 31130:nJ
+message InvoiceHeader {
+  string tax_id = 1;
+  int64 issuing_date_time = 2;
+  ModifyDate create_date_time = 3;
+  int32 invoice_type = 4;
+  string invoice_number = 5;
+  ModifyDate reference_tax_id = 6;
+  int32 invoice_pattern = 7;
+  int32 invoice_subject = 8;
+  string seller_economic_number = 9;
+  int32 type_of_buyer = 10;
+  string buyer_name = 11;
+  ModifyDate buyer_landline_number = 12;
+  ModifyDate buyer_address = 13;
+  string buyer_national_identity_code = 14;
+  ModifyDate buyer_economic_number = 15;
+  ModifyDate seller_branch_code = 16;
+  ModifyDate buyer_postal_code = 17;
+  ModifyDate buyer_branch_code = 18;
+  ModifyDate flight_type = 19;
+  ModifyDate buyer_passport_number = 20;
+  ModifyDate serial_customs_license_number = 21;
+  ModifyDate seller_customs_code = 22;
+  ModifyDate cottage_declaration_customs_number = 23;
+  ModifyDate cottage_declaration_customs_date = 24;
+  ModifyDate contact_registration_number = 25;
+  ModifyDate bill_id = 26;
+  int32 total_price_before_discount = 27;
+  int32 total_discount = 28;
+  int32 total_price_after_discount = 29;
+  int32 total_value_add_tax = 30;
+  int32 total_other_duties_add_tax = 31;
+  int32 total_invoice_value = 32;
+  double total_net_weight = 33;
+  int32 total_rial_value = 34;
+  double total_currency_value = 35;
+  int32 settlement_method = 36;
+  ModifyDate cash_payment_value = 37;
+  ModifyDate installments_payment_value = 38;
+  int32 total_vat_of_payment = 39;
+  ModifyDate tax17 = 40;
+  ModifyDate agency_economic_number = 41;
+  ModifyDate lading_number = 42;
+  ModifyDate lading_reference_number = 43;
+  ModifyDate origin_country = 44;
+  ModifyDate origin_city = 45;
+  ModifyDate destination_country = 46;
+  ModifyDate destination_city = 47;
+  ModifyDate transmitter_national_identity_code = 48;
+  ModifyDate receiver_national_identity_code = 49;
+  ModifyDate lading_type = 50;
+  ModifyDate carrier_number = 51;
+  ModifyDate driver_national_identity_code = 52;
+  ModifyDate announcement_sales_number = 53;
+  ModifyDate announcement_sales_date = 54;
+  repeated InvoiceShippingGood invoice_shipping_goods = 55;
+  string id = 56;
+  int64 create_date = 57;
+  ModifyDate modify_date = 58;
+}
+
+// js 31130:n$
+message InvoiceShippingGood {
+  string stuff_service_description = 1;
+  string stuff_service_id = 2;
+}
+
+// js 7486:X
+message InvoiceStatus {
+  bool found = 1;
+  int32 status = 2;
+  string invoice_request_id = 3;
+  string tax_id = 4;
+  string error_description = 5;
+}
+
+// js 31130:nz
+message Item {
+  int32 channel_id = 1;
+  int32 receiver_user_id = 2;
+  int32 year = 3;
+  int32 month = 4;
+  int32 pay_type = 5;
+  int64 unpaid_amount = 6;
+  int64 amount = 7;
+  string unpaid_reason = 8;
+}
+
+// js 31130:l
+message ListValue {
+  repeated ModifyDate values = 1;
+}
+
+// js 7486:B
+message Locations {
+}
+
+// js 31130:nX
+message MergeCustomIncomeRecordsRequest {
+  repeated string custom_income_ids = 1;
+}
+
+// js 31130:nH
+message MergeCustomIncomeRecordsResponse {
+}
+
+// js 31130:nx
+message MergeIncreaseCreditRecordsRequest {
+  repeated string increase_credit_ids = 1;
+}
+
+// js 31130:nL
+message MergeIncreaseCreditRecordsResponse {
+}
+
+// js 31130:tp
+message ModifyCapacityRequest {
+  int64 date = 1;
+  int32 val = 2;
+}
+
+// js 31130:th
+message ModifyCapacityResponse {
+}
+
+// js 31130:c
+message ModifyDate {
+  optional int32 null_value = 1;
+  optional double number_value = 2;
+  optional string string_value = 3;
+  optional bool bool_value = 4;
+  StructValue struct_value = 5;
+  ListValue list_value = 6;
+}
+
+// js 7486:D
+message NoAd {
+}
+
+// js 7486:@za7
+message Order {
+  string ad_id = 1;
+  string title = 2;
+  string description = 3;
+  string link = 4;
+  int64 view_count = 5;
+  int64 click_count = 6;
+  int32 status = 7;
+  int64 start_time = 8;
+  int64 created_at = 9;
+  string rejection_reason = 10;
+  int64 expiration_date = 11;
+  int64 end_time = 12;
+  int64 click_rate = 13;
+  int64 view_rate = 14;
+  string phone_number = 15;
+}
+
+// js 7486:Q
+message PaymentRecord {
+  string id = 1;
+  string ad_id = 2;
+  string token = 3;
+  int64 rial_amount = 4;
+  int64 coin_amount = 5;
+  int64 discount_fixed_amount = 6;
+  int32 discount_percent = 7;
+  string discount_code = 8;
+  int32 state = 9;
+  int64 created_at = 10;
+  string approval_code = 11;
+  int32 owner_id = 12;
+}
+
+// js 7486:W
+message Peer {
+  .bale.common.ExPeer peer = 1;
+  int32 peer_identity = 2;
+  string title = 3;
+  string description = 4;
+  string call_to_action_txt = 5;
+  bool is_started = 6;
+}
+
+// js 31130:$
+message PeerIdPayTypeIban {
+  .bale.common.GroupPeer peer_id = 1;
+  int32 pay_type = 2;
+  google.protobuf.StringValue iban = 3;
+}
+
+// js 7486:@eJN
+message Post {
+  .bale.common.ExPeer peer = 1;
+  string nickname = 2;
+  string title = 3;
+  int32 members_count = 4;
+  .bale.common.Pin message = 5;
+  .bale.common.Image256 avatar = 6;
+}
+
+// js 7486:@N1l
+message RandomGroups {
+  int32 n_groups = 1;
+  int32 users_per_group = 2;
+  int64 seed = 3;
+  string description_prefix = 4;
+}
+
+// js 7486:@PgI
+message Record {
+  int32 owner_id = 1;
+  string peer_key = 2;
+  int32 license_type = 3;
+  string file_id = 4;
+  string license_code = 5;
+  int64 expires_at = 6;
+  int32 status = 7;
+  string rejection_reason = 8;
+  int64 updated_at = 9;
+  string channel_nickname = 10;
+}
+
+// js 31130:m
+message RegisterForEarnMoneyRequest {
+  Info info = 1;
+}
+
+// js 31130:nl
+message ResolveIssue {
+  int32 user_id = 1;
+}
+
+// js 31130:nN
+message Result {
+  int32 channel_id = 1;
+  int64 paid_amount = 2;
+}
+
+// js 31130:t3
+message RetryFailedAutoSentInvoiceRequest {
+  string failed_invoice_request_id = 1;
+}
+
+// js 31130:t2
+message RetryFailedAutoSentInvoiceResponse {
+}
+
+// js 31130:tx
+message SendAdminMessageRequest {
+  int32 receiver = 1;
+  string message_text = 2;
+  int64 file_id = 3;
+  string file_name = 4;
+}
+
+// js 31130:tL
+message SendFactorMessageRequest {
+  int32 channel_id = 1;
+  string message_text = 2;
+  int64 file_id = 3;
+  string file_name = 4;
+  int32 year = 5;
+  int32 month = 6;
+}
+
+// js 31130:nE
+message SendInvoiceForPaymentHistoryRecordRequest {
+  string record_id = 1;
+  google.protobuf.StringValue deposit_tracking_id = 2;
+  int32 payment_history_type = 3;
+}
+
+// js 31130:nM
+message SendInvoiceForPaymentHistoryRecordResponse {
+  string invoice_request_id = 1;
+}
+
+// js 31130:nG
+message SendLegalOrgChannelIncomeRequest {
+  int32 channel_id = 1;
+}
+
+// js 31130:nq
+message SendLegalOrgChannelIncomeResponse {
+  repeated Result results = 1;
+}
+
+// js 31130:eH
+message SetAdTargetRequest {
+  string ad_id = 1;
+  Targeting targeting = 2;
+}
+
+// js 31130:tj
+message SetCapacityMaxViewsRequest {
+  repeated SetCapacityMaxViewsRequestData data = 1;
+  int32 spot = 2;
+}
+
+// js 7486:@BWA
+message SetCapacityMaxViewsRequestData {
+  int64 date = 1;
+  int32 max_views = 2;
+}
+
+// js 31130:t0
+message SetChannelIncomeSharePercentRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  int32 percent = 2;
+}
+
+// js 31130:t1
+message SetChannelInvoiceInfoRequest {
+  .bale.common.GroupPeer peer_id = 1;
+  string national_code = 2;
+  string address = 3;
+  string postal_code = 4;
+  string name = 5;
+  int32 tag1 = 6;
+  int32 tag2 = 7;
+  string birth_date = 8;
+}
+
+// js 31130:t5
+message SetChannelOwnerBankInformationRequest {
+  .bale.common.GroupPeer channel_id = 1;
+  string national_code = 2;
+  string birth_date = 3;
+  string address = 4;
+  string postal_code = 5;
+  string melli_account_number = 6;
+}
+
+// js 31130:tm
+message SetOnBoardingChannelsRequest {
+  repeated GetOnBoardingChannelsResponseChannel channels = 1;
+}
+
+// js 31130:t4
+message SetUserAuthDataRequest {
+  .bale.common.GroupPeer channel_id = 1;
+  string national_code = 2;
+  string birth_date = 3;
+  string address = 4;
+  string postal_code = 5;
+  string melli_account_number = 6;
+}
+
+// js 31130:tH
+message ShowAds {
+  bool show_sponsored_ad = 1;
+  bool freeze_conditions = 2;
+}
+
+// js 7486:@$kV
+message Single {
+}
+
+// js 7486:L
+message SponsoredMessageOption {
+  int32 min_channel_members = 1;
+  int32 max_channel_members = 2;
+}
+
+// js 31130:eQ
+message StartAdRequest {
+  string ad_id = 1;
+  int64 start_time = 2;
+  int32 platform = 3;
+  bool auto_finish = 4;
+}
+
+// js 31130:es
+message StartBaleCustomAdRequest {
+  string id = 1;
+  int32 platform = 2;
+  string pic = 3;
+  string title = 4;
+  string description = 5;
+  string link = 6;
+  int64 start_time = 7;
+  int32 view_count = 8;
+  int32 click_count = 9;
+}
+
+// js 31130:ea
+message StartBaleCustomAdResponse {
+  StartBaleCustomAdResponseAd ad = 1;
+}
+
+// js 7486:@we4
+message StartBaleCustomAdResponseAd {
+  string id = 1;
+  string pic = 2;
+  string title = 3;
+  string description = 4;
+  string link = 5;
+  int32 status = 6;
+}
+
+// js 31130:eG
+message StartChannelAdFromOrderRequest {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string link = 4;
+  int64 start_time = 5;
+  int32 view_count = 6;
+  int32 click_count = 7;
+  int32 platform = 8;
+}
+
+// js 31130:eN
+message StartChannelAdFromOrderResponse {
+}
+
+// js 31130:eI
+message StartFromOrderRequest {
+  string id = 1;
+  int32 platform = 2;
+  string pic = 3;
+  string title = 4;
+  string description = 5;
+  string link = 6;
+  int64 start_time = 7;
+  int64 view_count = 8;
+  int64 click_count = 9;
+}
+
+// js 31130:eC
+message StartFromOrderResponse {
+}
+
+// js 31130:ed
+message StopAllBaleCustomAdsRequest {
+}
+
+// js 31130:ec
+message StopAllBaleCustomAdsResponse {
+}
+
+// js 31130:s
+message StructValue {
+  map<string, ModifyDate> fields = 1;
+}
+
+// js 7486:H
+message Subcategory {
+  int32 id = 1;
+  string title = 2;
+  bool is_active = 3;
+}
+
+// js 31130:eP
+message SubmitChannelAdOrderRequest {
+  Order order = 1;
+}
+
+// js 31130:q
+message SubmitDialogAdOrderRequest {
+  DialogAdOrder dialog_ad_order = 1;
+}
+
+// js 31130:eu
+message SubmitPhotoForBaleCustomAdRequest {
+  string ad_id = 1;
+  string pic = 2;
+}
+
+// js 31130:el
+message SubmitPhotoForBaleCustomAdResponse {
+  StartBaleCustomAdResponseAd ad = 1;
+}
+
+// js 7486:@ue
+message SuggestedChannels {
+  repeated Peer peers = 1;
+  string banner_url = 2;
+  .bale.common.Offset title = 3;
+  .bale.common.Offset description = 4;
+  int32 dialog_image_position = 5;
+  int32 image_cover = 6;
+  string inner_banner_url = 7;
+  string inner_banner_title = 8;
+}
+
+// js 7486:N
+message TapsellAd {
+  string tag = 1;
+}
+
+// js 7486:j
+message Targeting {
+  Audience audience = 1;
+  Channels channels = 2;
+  ChannelMembers channel_members = 3;
+  Gender gender = 4;
+  Locations locations = 5;
+  Categories categories = 6;
+}
+
+// js 31130:tW
+message TimeRestrict {
+  TimeRestrictData data = 1;
+}
+
+// js 7486:@NMq
+message TimeRestrictData {
+  bool show_with_time_limit = 1;
+  google.protobuf.Int32Value start_hour = 2;
+  google.protobuf.Int32Value end_hour = 3;
+}
+
+// js 31130:eW
+message UpdateBusinessAdRequest {
+  UpdatedAd updated_ad = 1;
+}
+
+// js 31130:nd
+message UpdateCRMIssueRequest {
+  AddIssue add_issue = 1;
+  AddComment add_comment = 2;
+  ResolveIssue resolve_issue = 3;
+  IgnoreUser ignore_user = 4;
+}
+
+// js 31130:G
+message UpdateClickRequest {
+  string id = 1;
+  int32 count = 2;
+  .bale.common.ExPeer peer = 3;
+}
+
+// js 31130:N
+message UpdateClickResponse {
+}
+
+// js 31130:B
+message UpdateGroupStatusRequest {
+  .bale.common.Participant group_id = 1;
+}
+
+// js 31130:D
+message UpdateViewRequest {
+  string id = 1;
+  int32 count = 2;
+  .bale.common.GroupPeer peer_id = 3;
+}
+
+// js 31130:O
+message UpdateViewResponse {
+  bool is_successful = 1;
+}
+
+// js 7486:@CDn
+message UpdatedAd {
+  string id = 1;
+  string business_name = 2;
+  int32 owner_id = 3;
+  int32 spot = 4;
+  int32 state = 5;
+  string phone_no = 6;
+  string link = 7;
+  int64 created_at = 8;
+}
+
+// js 31130:ip
+message UploadFileRequest {
+  bytes content = 1;
+  string file_type = 2;
+  string filename = 3;
+}
+
+// js 31130:ih
+message UploadFileResponse {
+  string file_id = 1;
+}
+
+// js 31130:no
+message UserIssue {
+  int32 user_id = 1;
+}
+
+// js 7486:@WaD
+message UsersData {
+  int32 user_id = 1;
+  string national_code = 2;
+  string birth_date = 3;
+  string address = 4;
+  string postal_code = 5;
+  string melli_account_number = 6;
+  string first_name = 7;
+  string last_name = 8;
+  string phone = 9;
+  int32 state = 10;
+  int32 reason = 11;
+  string channel_nick = 12;
+}
+
+// js 7486:@XYj
+message ViewGraph {
+  int64 date = 1;
+  int64 view = 2;
+}
+
+// js 7486:E
+message YektanetAd {
+  string placement_id = 1;
+}
+
+service Advertisement {
+  rpc AddCustomIncome(AddCustomIncomeRequest) returns (AddCustomIncomeResponse);
+  rpc BuildAudienceQuery(BuildAudienceQueryRequest) returns (BuildAudienceQueryResponse);
+  rpc CalculatePrice(CalculatePriceRequest) returns (CalculatePriceResponse);
+  rpc ChangeAccountState(ChangeAccountStateRequest) returns (ChangeAccountStateResponse);
+  rpc ChangeAdState(ChangeAdStateRequest) returns (.bale.common.Empty);
+  rpc ChangeBonusCodeState(ChangeBonusCodeStateRequest) returns (.bale.common.Empty);
+  rpc ChangeBusinessLicenseState(ChangeBusinessLicenseStateRequest) returns (.bale.common.Empty);
+  rpc ChangeCampaignContentState(ChangeCampaignContentStateRequest) returns (.bale.common.Empty);
+  rpc ChangeCampaignState(ChangeCampaignStateRequest) returns (.bale.common.Empty);
+  rpc ChangeChannelIncomeOwner(ChangeChannelIncomeOwnerRequest) returns (ChangeChannelIncomeOwnerResponse);
+  rpc ChangeChannelShowAdPermissions(ChangeChannelShowAdPermissionsRequest) returns (.bale.common.Empty);
+  rpc ChangeStatusDialogAdOrder(ChangeStatusDialogAdOrderRequest) returns (.bale.common.Empty);
+  rpc ChangeUserDataState(ChangeUserDataStateRequest) returns (.bale.common.Empty);
+  rpc ChannelIncomeGetCredit(ChannelIncomeGetCreditRequest) returns (.bale.common.Empty);
+  rpc ChannelIncomeKifTransfer(PeerIdPayTypeIban) returns (.bale.common.Empty);
+  rpc ChannelIncomePayment(PeerIdPayTypeIban) returns (ChannelIncomePaymentResponse);
+  rpc ConvertIncome(ConvertIncomeRequest) returns (.bale.common.Empty);
+  rpc CreateAd(CreateAdRequest) returns (CreateAdResponse);
+  rpc CreateAndStartChannelAd(CreateAndStartChannelAdRequest) returns (CreateAndStartChannelAdResponse);
+  rpc CreateAutomatedAudience(CreateAutomatedAudienceRequest) returns (CreateAutomatedAudienceResponse);
+  rpc CreateBaleDialogCustomAd(CreateBaleDialogCustomAdRequest) returns (CreateBaleDialogCustomAdResponse);
+  rpc CreateBonusCode(CreateBonusCodeRequest) returns (CreateBonusCodeResponse);
+  rpc CreateChannelIncomeFactor(CreateChannelIncomeFactorRequest) returns (CreateChannelIncomeFactorResponse);
+  rpc CreateCustomCampaignPackage(CreateCustomCampaignPackageRequest) returns (.bale.common.Empty);
+  rpc DeleteCustomIncome(DeleteCustomIncomeRequest) returns (.bale.common.Empty);
+  rpc EditAccount(EditAccountRequest) returns (.bale.common.Empty);
+  rpc EditAd(EditAdRequest) returns (.bale.common.Empty);
+  rpc EditCampaignAd(EditCampaignAdRequest) returns (.bale.common.Empty);
+  rpc EditCampaignContent(EditCampaignContentRequest) returns (.bale.common.Empty);
+  rpc EstimateChannelSponsoredIncome(EstimateChannelSponsoredIncomeRequest) returns (EstimateChannelSponsoredIncomeResponse);
+  rpc FinishAd(FinishAdRequest) returns (FinishAdResponse);
+  rpc FinishAdV2(FinishAdV2Request) returns (.bale.common.Empty);
+  rpc FinishChannelAd(FinishChannelAdRequest) returns (FinishChannelAdResponse);
+  rpc GetAccountData(GetAccountDataRequest) returns (GetAccountDataResponse);
+  rpc GetAccounts(GetAccountsRequest) returns (GetAccountsResponse);
+  rpc GetAccountsByState(GetAccountsByStateRequest) returns (GetAccountsByStateResponse);
+  rpc GetActiveAds(GetActiveAdsRequest) returns (GetActiveAdsResponse);
+  rpc GetActiveChannelAds(GetActiveChannelAdsRequest) returns (GetActiveChannelAdsResponse);
+  rpc GetAdData(GetAdDataRequest) returns (GetAdDataResponse);
+  rpc GetAdDetail(GetAdDetailRequest) returns (GetAdDetailResponse);
+  rpc GetAdProvider(GetAdProviderRequest) returns (GetAdProviderResponse);
+  rpc GetAdReport(GetAdReportRequest) returns (GetAdReportResponse);
+  rpc GetAdReportV2(GetAdReportV2Request) returns (GetAdReportV2Response);
+  rpc GetAdsBySpotAndPlatform(GetAdsBySpotAndPlatformRequest) returns (GetAdsBySpotAndPlatformResponse);
+  rpc GetAdsByStateAndSpot(GetAdsByStateAndSpotRequest) returns (GetAdsByStateAndSpotResponse);
+  rpc GetAllChannelIncomesFactor(GetAllChannelIncomesFactorRequest) returns (GetAllChannelIncomesFactorResponse);
+  rpc GetAllPaymentHistory(GetAllPaymentHistoryRequest) returns (GetAllPaymentHistoryResponse);
+  rpc GetAvailableCampaignStartDate(GetAvailableCampaignStartDateRequest) returns (GetAvailableCampaignStartDateResponse);
+  rpc GetAwaitingToShowAds(GetAwaitingToShowAdsRequest) returns (GetAwaitingToShowAdsResponse);
+  rpc GetAwaitingToShowChannelAds(GetAwaitingToShowChannelAdsRequest) returns (GetAwaitingToShowChannelAdsResponse);
+  rpc GetBaleCustomAd(GetBaleCustomAdRequest) returns (GetBaleCustomAdResponse);
+  rpc GetBonusCodeData(GetBonusCodeDataRequest) returns (GetBonusCodeDataResponse);
+  rpc GetBonusCodes(GetBonusCodesRequest) returns (GetBonusCodesResponse);
+  rpc GetBusinessAds(GetBusinessAdsRequest) returns (GetBusinessAdsResponse);
+  rpc GetBusinessLicenses(GetBusinessLicensesRequest) returns (GetBusinessLicensesResponse);
+  rpc GetBusinessLicensesByPeer(GetBusinessLicensesByPeerRequest) returns (GetBusinessLicensesByPeerResponse);
+  rpc GetCRMIssues(GetCRMIssuesRequest) returns (GetCRMIssuesResponse);
+  rpc GetCampaignAds(GetCampaignAdsRequest) returns (Data);
+  rpc GetCampaignContentById(GetCampaignContentByIdRequest) returns (GetCampaignContentByIdResponse);
+  rpc GetCampaignContents(GetCampaignContentsRequest) returns (GetCampaignContentsResponse);
+  rpc GetCampaignData(GetCampaignDataRequest) returns (GetCampaignDataResponse);
+  rpc GetChannelAds(GetChannelAdsRequest) returns (GetChannelAdsResponse);
+  rpc GetChannelEarnMoneyInfo(GetChannelEarnMoneyInfoRequest) returns (GetChannelEarnMoneyInfoResponse);
+  rpc GetChannelEarnMoneyStatus(GetChannelEarnMoneyStatusRequest) returns (GetChannelEarnMoneyStatusResponse);
+  rpc GetChannelGraphReport(GetChannelGraphReportRequest) returns (GetChannelGraphReportResponse);
+  rpc GetChannelIncomeReport(GetChannelIncomeReportRequest) returns (GetChannelIncomeReportResponse);
+  rpc GetChannelOwnerBankInformation(GetChannelOwnerBankInformationRequest) returns (GetChannelOwnerBankInformationResponse);
+  rpc GetChannelShowAdCategoryFilter(GetChannelShowAdCategoryFilterRequest) returns (GetChannelShowAdCategoryFilterResponse);
+  rpc GetChannelShowAdPermissions(GetChannelShowAdPermissionsRequest) returns (GetChannelShowAdPermissionsResponse);
+  rpc GetChannelShowAdTimeRestrict(GetChannelShowAdTimeRestrictRequest) returns (GetChannelShowAdTimeRestrictResponse);
+  rpc GetChannelSponsoredIncomeReport(GetChannelSponsoredIncomeReportRequest) returns (GetChannelSponsoredIncomeReportResponse);
+  rpc GetChannelUndepositedIncomes(GetChannelUndepositedIncomesRequest) returns (GetChannelUndepositedIncomesResponse);
+  rpc GetChannelsViewReport(GetChannelsViewReportRequest) returns (GetChannelsViewReportResponse);
+  rpc GetConfig(GetConfigRequest) returns (GetConfigResponse);
+  rpc GetCreditHistory(GetCreditHistoryRequest) returns (GetCreditHistoryResponse);
+  rpc GetCreditableAccounts(GetCreditableAccountsRequest) returns (GetCreditableAccountsResponse);
+  rpc GetCustomIncomes(GetCustomIncomesRequest) returns (GetCustomIncomesResponse);
+  rpc GetDialogAdOrderDetails(GetDialogAdOrderDetailsRequest) returns (GetDialogAdOrderDetailsResponse);
+  rpc GetDialogAdOrderPaymentToken(GetDialogAdOrderPaymentTokenRequest) returns (GetDialogAdOrderPaymentTokenResponse);
+  rpc GetFactorEligibleAds(GetFactorEligibleAdsRequest) returns (GetFactorEligibleAdsResponse);
+  rpc GetInvoiceContent(GetInvoiceContentRequest) returns (GetInvoiceContentResponse);
+  rpc GetLegalOrgChannels(GetLegalOrgChannelsRequest) returns (GetLegalOrgChannelsResponse);
+  rpc GetMyContactPopularChannels(GetMyContactPopularChannelsRequest) returns (GetMyContactPopularChannelsResponse);
+  rpc GetOnBoardingChannels(GetOnBoardingChannelsRequest) returns (GetOnBoardingChannelsResponse);
+  rpc GetOnboardingPeers(GetOnboardingPeersRequest) returns (GetOnboardingPeersResponse);
+  rpc GetOnboardingPosts(GetOnboardingPostsRequest) returns (GetOnboardingPostsResponse);
+  rpc GetOnboardingSpotData(GetOnboardingSpotDataRequest) returns (GetOnboardingSpotDataResponse);
+  rpc GetOwnerIdByPhone(GetOwnerIdByPhoneRequest) returns (GetOwnerIdByPhoneResponse);
+  rpc GetPaidAdsByTime(GetPaidAdsByTimeRequest) returns (GetPaidAdsByTimeResponse);
+  rpc GetPaymentData(GetPaymentDataRequest) returns (GetPaymentDataResponse);
+  rpc GetPendingBusinessLicenses(GetPendingBusinessLicensesRequest) returns (GetPendingBusinessLicensesResponse);
+  rpc GetPeriodCapacityData(GetPeriodCapacityDataRequest) returns (GetPeriodCapacityDataResponse);
+  rpc GetUserAds(GetUserAdsRequest) returns (GetUserAdsResponse);
+  rpc GetUserAuthData(GetUserAuthDataRequest) returns (GetUserAuthDataResponse);
+  rpc GetUserCampaigns(GetUserCampaignsRequest) returns (Data);
+  rpc GetUserOnboardingScenario(GetUserOnboardingScenarioRequest) returns (GetUserOnboardingScenarioResponse);
+  rpc GetUserStatus(GetUserStatusRequest) returns (GetUserStatusResponse);
+  rpc GetUsersAuthDataByState(GetUsersAuthDataByStateRequest) returns (GetUsersAuthDataByStateResponse);
+  rpc GetVODContents(GetVODContentsRequest) returns (GetVODContentsResponse);
+  rpc MergeCustomIncomeRecords(MergeCustomIncomeRecordsRequest) returns (MergeCustomIncomeRecordsResponse);
+  rpc MergeIncreaseCreditRecords(MergeIncreaseCreditRecordsRequest) returns (MergeIncreaseCreditRecordsResponse);
+  rpc ModifyCapacity(ModifyCapacityRequest) returns (ModifyCapacityResponse);
+  rpc RegisterForEarnMoney(RegisterForEarnMoneyRequest) returns (.bale.common.Empty);
+  rpc RetryFailedAutoSentInvoice(RetryFailedAutoSentInvoiceRequest) returns (RetryFailedAutoSentInvoiceResponse);
+  rpc SendAdminMessage(SendAdminMessageRequest) returns (.bale.common.Empty);
+  rpc SendFactorMessage(SendFactorMessageRequest) returns (.bale.common.Empty);
+  rpc SendInvoiceForPaymentHistoryRecord(SendInvoiceForPaymentHistoryRecordRequest) returns (SendInvoiceForPaymentHistoryRecordResponse);
+  rpc SendLegalOrgChannelIncome(SendLegalOrgChannelIncomeRequest) returns (SendLegalOrgChannelIncomeResponse);
+  rpc SetAdTarget(SetAdTargetRequest) returns (.bale.common.Empty);
+  rpc SetCapacityMaxViews(SetCapacityMaxViewsRequest) returns (.bale.common.Empty);
+  rpc SetChannelIncomeSharePercent(SetChannelIncomeSharePercentRequest) returns (.bale.common.Empty);
+  rpc SetChannelInvoiceInfo(SetChannelInvoiceInfoRequest) returns (.bale.common.Empty);
+  rpc SetChannelOwnerBankInformation(SetChannelOwnerBankInformationRequest) returns (.bale.common.Empty);
+  rpc SetOnBoardingChannels(SetOnBoardingChannelsRequest) returns (.bale.common.Empty);
+  rpc SetUserAuthData(SetUserAuthDataRequest) returns (.bale.common.Empty);
+  rpc StartAd(StartAdRequest) returns (.bale.common.Empty);
+  rpc StartBaleCustomAd(StartBaleCustomAdRequest) returns (StartBaleCustomAdResponse);
+  rpc StartChannelAdFromOrder(StartChannelAdFromOrderRequest) returns (StartChannelAdFromOrderResponse);
+  rpc StartFromOrder(StartFromOrderRequest) returns (StartFromOrderResponse);
+  rpc StopAllBaleCustomAds(StopAllBaleCustomAdsRequest) returns (StopAllBaleCustomAdsResponse);
+  rpc SubmitChannelAdOrder(SubmitChannelAdOrderRequest) returns (.bale.common.Empty);
+  rpc SubmitDialogAdOrder(SubmitDialogAdOrderRequest) returns (.bale.common.Empty);
+  rpc SubmitPhotoForBaleCustomAd(SubmitPhotoForBaleCustomAdRequest) returns (SubmitPhotoForBaleCustomAdResponse);
+  rpc UpdateBusinessAd(UpdateBusinessAdRequest) returns (.bale.common.Empty);
+  rpc UpdateCRMIssue(UpdateCRMIssueRequest) returns (.bale.common.Empty);
+  rpc UpdateClick(UpdateClickRequest) returns (UpdateClickResponse);
+  rpc UpdateGroupStatus(UpdateGroupStatusRequest) returns (.bale.common.Empty);
+  rpc UpdateView(UpdateViewRequest) returns (UpdateViewResponse);
+  rpc UploadFile(UploadFileRequest) returns (UploadFileResponse);
+}

@@ -1,0 +1,345 @@
+syntax = "proto3";
+
+package bale.market.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/market/v1;marketv1";
+
+// js 77673:rN
+message AcceptCampaignMarketRequest {
+  int32 market_id = 1;
+  bool is_permanent = 2;
+}
+
+// js 77673:rf
+message AcceptMarketJoinRequestRequest {
+  int32 market_peer_id = 1;
+  int32 request_id = 2;
+  string display_name = 3;
+  int32 category_id = 4;
+}
+
+// js 77673:iA
+message Action {
+  int32 type = 1;
+  int32 id = 2;
+  string url = 3;
+}
+
+// js 77673:iq
+message Banner {
+  Action action = 1;
+  string image_url = 2;
+  int64 file_id = 3;
+}
+
+// js 77673:rp
+message CreateMarketJoinRequestRequest {
+  int32 market_peer_id = 1;
+  string display_name = 2;
+  int32 category_id = 3;
+  repeated int64 tag_ids = 4;
+}
+
+// js 77673:rh
+message CreateMarketJoinRequestResponse {
+}
+
+// js 77673:ro
+message CreateTagRequest {
+  string title = 1;
+  int32 category_id = 2;
+}
+
+// js 77673:rd
+message CreateTagResponse {
+  Tag tag = 1;
+}
+
+// js 77673:rn
+message GetCategoriesListRequest {
+  int32 category_id = 1;
+  .bale.common.TargetUserId level = 2;
+  .bale.common.IsStream include_sample_markets = 3;
+  .bale.common.TargetUserId version = 4;
+}
+
+// js 77673:ra
+message GetCategoriesListResponse {
+  repeated .bale.common.Category categories = 1;
+  .bale.common.TargetUserId version = 2;
+}
+
+// js 77673:rm
+message GetCategoryMarketsRequest {
+  int32 category_id = 1;
+  Pagination pagination = 2;
+  int32 version = 3;
+}
+
+// js 77673:ry
+message GetCategoryMarketsResponse {
+  repeated .bale.common.Market markets = 1;
+  int32 version = 2;
+}
+
+// js 77673:rS
+message GetCategoryProductsRequest {
+  int32 category_id = 1;
+  Pagination pagination = 2;
+  int32 version = 3;
+}
+
+// js 77673:rT
+message GetCategoryProductsResponse {
+  repeated .bale.common.Product products = 1;
+  int32 version = 2;
+}
+
+// js 77673:rD
+message GetIndexedProductsRequest {
+  int64 start_date = 1;
+  int64 end_date = 2;
+  int32 category_id = 3;
+}
+
+// js 77673:rR
+message GetIndexedProductsResponse {
+  repeated .bale.common.Product products = 1;
+}
+
+// js 77673:rc
+message GetMarketJoinRequestsRequest {
+}
+
+// js 77673:rg
+message GetMarketJoinRequestsResponse {
+  repeated Request market_join_requests = 1;
+}
+
+// js 77673:rA
+message GetMarketRequest {
+  optional int32 peer_id = 1;
+  optional string nick_name = 2;
+}
+
+// js 77673:rq
+message GetMarketResponse {
+  GetMarketResponseMarket market = 1;
+  Request last_request = 2;
+}
+
+// js 77673:iN
+message GetMarketResponseMarket {
+  int32 peer_id = 1;
+  string display_name = 2;
+  int32 category_id = 3;
+  int32 primary_category_id = 4;
+  int64 created_at = 5;
+  string nick_name = 6;
+  bool is_active = 7;
+  bool is_basalam = 8;
+  bool is_tazenafas = 9;
+  bool is_banned = 10;
+}
+
+// js 77673:rL
+message GetMarketsPendingJoinRequestRequest {
+}
+
+// js 77673:rx
+message GetMarketsPendingJoinRequestResponse {
+  repeated Request requests = 1;
+}
+
+// js 77673:rI
+message GetNumberOfSalesRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 77673:r_
+message GetNumberOfSalesResponse {
+  int64 number_of_sales = 1;
+  bool is_market = 2;
+}
+
+// js 77673:rM
+message GetOnboardingStatusRequest {
+}
+
+// js 77673:rw
+message GetOnboardingStatusResponse {
+  int32 status = 1;
+  repeated int32 category_ids = 2;
+  int32 gender = 3;
+}
+
+// js 77673:rH
+message GetPendingCampaignMarketsRequest {
+}
+
+// js 77673:rj
+message GetPendingCampaignMarketsResponse {
+  repeated GetMarketResponseMarket markets = 1;
+}
+
+// js 77673:rl
+message GetTagsRequest {
+  int32 category_id = 1;
+}
+
+// js 77673:ru
+message GetTagsResponse {
+  repeated Tag tags = 1;
+}
+
+// js 77673:rE
+message GetTopMarketsRequest {
+  int32 rating_type = 1;
+  Pagination pagination = 2;
+}
+
+// js 77673:rO
+message GetTopMarketsResponse {
+  repeated .bale.common.Market markets = 1;
+}
+
+// js 77673:iY
+message Item {
+  string term = 1;
+  int32 default_tab = 2;
+  string display_name = 3;
+  .bale.common.TargetUserId peer_id = 4;
+}
+
+// js 77673:iz
+message Link {
+  string link = 1;
+  google.protobuf.StringValue android = 2;
+  google.protobuf.StringValue web = 3;
+}
+
+// js 77673:i$
+message Pagination {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+// js 77673:rV
+message RejectCampaignMarketRequest {
+  int32 market_id = 1;
+  bool is_permanent = 2;
+}
+
+// js 77673:rv
+message RejectMarketJoinRequestRequest {
+  int32 market_peer_id = 1;
+  int32 reject_cause = 2;
+  int32 request_id = 3;
+}
+
+// js 77673:iW
+message Request {
+  int32 status = 1;
+  string description = 2;
+  int32 market_peer_id = 3;
+  int64 created_at = 4;
+  int64 updated_at = 5;
+  string display_name = 6;
+  string nick_name = 7;
+  int32 request_id = 8;
+  int32 category_id = 9;
+}
+
+// js 77673:rW
+message SetGenericDeepLinksRequest {
+  repeated Link links = 1;
+}
+
+// js 77673:rF
+message SetMarketBannersRequest {
+  repeated Banner banners = 1;
+}
+
+// js 77673:rb
+message SetOnboardingDataRequest {
+  repeated int32 category_ids = 1;
+  int32 gender = 2;
+  google.protobuf.BoolValue is_skipped = 3;
+}
+
+// js 77673:rk
+message SetOnboardingDataResponse {
+}
+
+// js 77673:rB
+message SetPopularSearchesRequest {
+  repeated Item items = 1;
+}
+
+// js 77673:rr
+message StoresVersion {
+  string stores = 1;
+  int32 version = 2;
+}
+
+// js 77673:rU
+message SubmitMarketFeedbackRequest {
+  int32 rate = 1;
+  .bale.common.Offset user_opinion = 2;
+  .bale.common.Offset client_version = 3;
+  map<string, string> extra_fields = 4;
+}
+
+// js 77673:iB
+message Tag {
+  int64 id = 1;
+  string title = 2;
+  int32 category_id = 3;
+  bool is_default = 4;
+}
+
+// js 77673:rG
+message UpdateMarketInfoRequest {
+  int32 peer_id = 1;
+  google.protobuf.StringValue display_name = 2;
+  google.protobuf.Int32Value primary_category_id = 3;
+  google.protobuf.BoolValue is_banned = 4;
+  google.protobuf.BoolValue is_active = 5;
+}
+
+// js 77673:rs
+message Version {
+  int32 version = 1;
+}
+
+service Market {
+  rpc AcceptCampaignMarket(AcceptCampaignMarketRequest) returns (.bale.common.Empty);
+  rpc AcceptMarketJoinRequest(AcceptMarketJoinRequestRequest) returns (.bale.common.Empty);
+  rpc CreateMarketJoinRequest(CreateMarketJoinRequestRequest) returns (CreateMarketJoinRequestResponse);
+  rpc CreateTag(CreateTagRequest) returns (CreateTagResponse);
+  rpc GetCategoriesList(GetCategoriesListRequest) returns (GetCategoriesListResponse);
+  rpc GetCategoryMarkets(GetCategoryMarketsRequest) returns (GetCategoryMarketsResponse);
+  rpc GetCategoryProducts(GetCategoryProductsRequest) returns (GetCategoryProductsResponse);
+  rpc GetIndexedProducts(GetIndexedProductsRequest) returns (GetIndexedProductsResponse);
+  rpc GetMarket(GetMarketRequest) returns (GetMarketResponse);
+  rpc GetMarketJoinRequests(GetMarketJoinRequestsRequest) returns (GetMarketJoinRequestsResponse);
+  rpc GetMarketsPendingJoinRequest(GetMarketsPendingJoinRequestRequest) returns (GetMarketsPendingJoinRequestResponse);
+  rpc GetNumberOfSales(GetNumberOfSalesRequest) returns (GetNumberOfSalesResponse);
+  rpc GetOnboardingStatus(GetOnboardingStatusRequest) returns (GetOnboardingStatusResponse);
+  rpc GetPendingCampaignMarkets(GetPendingCampaignMarketsRequest) returns (GetPendingCampaignMarketsResponse);
+  rpc GetStores(Version) returns (StoresVersion);
+  rpc GetTags(GetTagsRequest) returns (GetTagsResponse);
+  rpc GetTopMarkets(GetTopMarketsRequest) returns (GetTopMarketsResponse);
+  rpc GetYaldaStores(Version) returns (StoresVersion);
+  rpc RejectCampaignMarket(RejectCampaignMarketRequest) returns (.bale.common.Empty);
+  rpc RejectMarketJoinRequest(RejectMarketJoinRequestRequest) returns (.bale.common.Empty);
+  rpc SetGenericDeepLinks(SetGenericDeepLinksRequest) returns (.bale.common.Empty);
+  rpc SetMarketBanners(SetMarketBannersRequest) returns (.bale.common.Empty);
+  rpc SetOnboardingData(SetOnboardingDataRequest) returns (SetOnboardingDataResponse);
+  rpc SetPopularSearches(SetPopularSearchesRequest) returns (.bale.common.Empty);
+  rpc SubmitMarketFeedback(SubmitMarketFeedbackRequest) returns (.bale.common.Empty);
+  rpc UpdateMarketInfo(UpdateMarketInfoRequest) returns (.bale.common.Empty);
+}

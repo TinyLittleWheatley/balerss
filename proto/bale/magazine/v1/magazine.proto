@@ -1,0 +1,188 @@
+syntax = "proto3";
+
+package bale.magazine.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/magazine/v1;magazinev1";
+
+// js 90902:A
+message AlbumMessage {
+  repeated .bale.common.DocumentMessage document_messages = 1;
+  repeated Item items = 2;
+}
+
+// js 90902:O
+message Category {
+  int32 category_id = 1;
+  Tag name = 2;
+}
+
+// js 90902:Q
+message GetMessageUpvotersRequest {
+  google.protobuf.BytesValue load_more_state = 1;
+  .bale.common.Msg message = 2;
+}
+
+// js 90902:J
+message GetMessageUpvotersResponse {
+  google.protobuf.BytesValue load_more_state = 1;
+  repeated .bale.common.UserPeer users = 2;
+}
+
+// js 90902:H
+message GetMyUpvotesRequest {
+}
+
+// js 90902:K
+message GetMyUpvotesResponse {
+  Upvotes upvotes = 1;
+}
+
+// js 90902:Y
+message GetSimilarPostsRequest {
+  .bale.common.Msg message = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 90902:ee
+message GetSimilarPostsResponse {
+  repeated Message messages = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+  repeated SimilarPost similar_posts = 3;
+}
+
+// js 90902:_
+message Item {
+  .bale.common.DocumentMessage document_message = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 90902:en
+message LoadCategoriesRequest {
+}
+
+// js 90902:eo
+message LoadCategoriesResponse {
+  repeated Category categories = 1;
+}
+
+// js 90902:et
+message LoadCategoryFeedMessagesRequest {
+  int32 category_id = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 90902:er
+message LoadCategoryFeedMessagesResponse {
+  google.protobuf.BytesValue load_more_state = 2;
+  repeated Message messages = 3;
+}
+
+// js 90902:q
+message LoadMoreState {
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 90902:$
+message LoadMoreStateMessages {
+  google.protobuf.BytesValue load_more_state = 2;
+  repeated Message messages = 3;
+}
+
+// js 90902:R
+message Message {
+  int32 sender_uid = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  MessageMessage message = 4;
+  .bale.common.ExPeer ex_peer = 5;
+  repeated .bale.common.Reaction reactions = 6;
+  Tag tag = 7;
+  .bale.common.TargetUserId forwarded_count = 8;
+  .bale.common.TargetUserId upvote_count = 9;
+  .bale.common.IsStream is_upvoted_by_me = 10;
+  .bale.common.Offset category = 11;
+  .bale.common.Date grouped_id = 12;
+  .bale.common.RepliesInfo replies_info = 13;
+  .bale.common.IsStream has_comment = 14;
+  .bale.common.Offset buy_link = 15;
+  .bale.common.IsStream ask_for_interest = 16;
+}
+
+// js 90902:N
+message MessageMessage {
+  .bale.common.DocumentMessage document_message = 1;
+  .bale.common.TextMessage text_message = 2;
+  AlbumMessage album_message = 3;
+}
+
+// js 90902:V
+message ParentId {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 90902:W
+message RevokeUpvotedPostRequest {
+  .bale.common.Msg message = 1;
+  .bale.common.Date album_id = 2;
+}
+
+// js 90902:G
+message RevokeUpvotedPostResponse {
+  Upvotes upvotes = 1;
+}
+
+// js 90902:X
+message SetPostInterestRequest {
+  .bale.common.Msg message = 1;
+  int32 interest = 2;
+}
+
+// js 90902:Z
+message SetPostInterestResponse {
+}
+
+// js 90902:L
+message SimilarPost {
+  Message message = 1;
+  ParentId parent_id = 2;
+}
+
+// js 24458:C
+message Tag {
+  .bale.common.Offset fa = 1;
+  .bale.common.Offset en = 2;
+}
+
+// js 90902:U
+message UpvotePostRequest {
+  .bale.common.Msg message = 1;
+  .bale.common.Date album_id = 2;
+}
+
+// js 90902:z
+message UpvotePostResponse {
+  Upvotes upvotes = 1;
+}
+
+// js 90902:E
+message Upvotes {
+  repeated .bale.common.Msg messages = 1;
+  int32 upvotes_limit = 2;
+}
+
+service Magazine {
+  rpc GetMessageUpvoters(GetMessageUpvotersRequest) returns (GetMessageUpvotersResponse);
+  rpc GetMyUpvotes(GetMyUpvotesRequest) returns (GetMyUpvotesResponse);
+  rpc GetSimilarPosts(GetSimilarPostsRequest) returns (GetSimilarPostsResponse);
+  rpc LoadCategories(LoadCategoriesRequest) returns (LoadCategoriesResponse);
+  rpc LoadCategoryFeedMessages(LoadCategoryFeedMessagesRequest) returns (LoadCategoryFeedMessagesResponse);
+  rpc LoadFeedMessages(LoadMoreState) returns (LoadMoreStateMessages);
+  rpc LoadInternalFeedMessages(LoadMoreState) returns (LoadMoreStateMessages);
+  rpc RevokeUpvotedPost(RevokeUpvotedPostRequest) returns (RevokeUpvotedPostResponse);
+  rpc SetPostInterest(SetPostInterestRequest) returns (SetPostInterestResponse);
+  rpc UpvotePost(UpvotePostRequest) returns (UpvotePostResponse);
+}

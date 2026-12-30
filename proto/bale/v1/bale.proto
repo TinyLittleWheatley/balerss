@@ -1,0 +1,170 @@
+syntax = "proto3";
+
+package bale.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/v1;balev1";
+
+// js 98503:u
+message AddGifRequest {
+  .bale.common.FileLocation gif = 1;
+  bytes thumb = 2;
+  .bale.common.Offset mime_type = 3;
+}
+
+// js 98503:b
+message AddStickerCollectionRequest {
+  int32 id = 1;
+  int64 access_hash = 2;
+}
+
+// js 98503:S
+message AddStickerPackRequest {
+  int32 id = 1;
+}
+
+// js 98503:h
+message CollectionsSeqState {
+  repeated .bale.common.Collection collections = 1;
+  int32 seq = 2;
+  bytes state = 3;
+}
+
+// js 14087:C
+message EditParameterRequest {
+  string key = 1;
+  google.protobuf.StringValue value = 2;
+}
+
+// js 14087:N
+message GetInAppUpdateRequest {
+}
+
+// js 14087:R
+message GetInAppUpdateResponse {
+  int64 file_id = 1;
+  int64 access_hash = 2;
+  int32 file_size = 3;
+}
+
+// js 14087:S
+message GetParametersRequest {
+}
+
+// js 14087:A
+message GetParametersResponse {
+  repeated Parameter parameters = 1;
+}
+
+// js 98503:p
+message GetSavedGifsRequest {
+  .bale.common.Offset offset = 1;
+}
+
+// js 98503:v
+message GetSavedGifsResponse {
+  repeated Gif gifs = 1;
+  .bale.common.Offset offset = 2;
+}
+
+// js 22663:@IR
+message Gif {
+  .bale.common.FileLocation gif_location = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int64 file_size = 4;
+  int32 duration = 5;
+  int64 used_at = 6;
+  bytes thumb = 7;
+  google.protobuf.StringValue mime_type = 8;
+}
+
+// js 98503:k
+message LoadOwnStickersRequest {
+  .bale.common.Offset offset = 1;
+}
+
+// js 98503:g
+message LoadOwnStickersResponse {
+  repeated .bale.common.Collection own_stickers = 1;
+  .bale.common.Offset offset = 2;
+}
+
+// js 98503:y
+message LoadStickerCollectionRequest {
+  int32 id = 1;
+  int64 access_hash = 2;
+}
+
+// js 98503:w
+message LoadStickerCollectionResponse {
+  .bale.common.Collection collection = 1;
+}
+
+// js 98503:I
+message LoadStickerWebpsRequest {
+  int32 collection_id = 1;
+  int64 collection_access_hash = 2;
+  repeated int32 sticker_ids = 3;
+}
+
+// js 98503:j
+message LoadStickerWebpsResponse {
+  repeated Webp webps = 1;
+}
+
+// js 14087:f
+message Parameter {
+  string key = 1;
+  string value = 2;
+}
+
+// js 98503:l
+message RemoveGifRequest {
+  .bale.common.FileLocation gif = 1;
+}
+
+// js 98503:m
+message RemoveStickerCollectionRequest {
+  int32 id = 1;
+  int64 access_hash = 2;
+}
+
+// js 98503:V
+message RemoveStickerPackRequest {
+  int32 id = 1;
+}
+
+// js 98503:f
+message UseGifRequest {
+  .bale.common.FileLocation gif = 1;
+  int64 used_at = 2;
+}
+
+// js 98503:C
+message Webp {
+  int32 sticker_id = 1;
+  .bale.common.Image256 animation_webp = 2;
+}
+
+service Images {
+  rpc AddGif(AddGifRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc AddStickerCollection(AddStickerCollectionRequest) returns (CollectionsSeqState);
+  rpc AddStickerPack(AddStickerPackRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc GetSavedGifs(GetSavedGifsRequest) returns (GetSavedGifsResponse);
+  rpc LoadOwnStickers(LoadOwnStickersRequest) returns (LoadOwnStickersResponse);
+  rpc LoadStickerCollection(LoadStickerCollectionRequest) returns (LoadStickerCollectionResponse);
+  rpc LoadStickerWebps(LoadStickerWebpsRequest) returns (LoadStickerWebpsResponse);
+  rpc RemoveGif(RemoveGifRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc RemoveStickerCollection(RemoveStickerCollectionRequest) returns (CollectionsSeqState);
+  rpc RemoveStickerPack(RemoveStickerPackRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc UseGif(UseGifRequest) returns (.bale.common.Empty);
+}
+
+service Configs {
+  rpc EditParameter(EditParameterRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc GetInAppUpdate(GetInAppUpdateRequest) returns (GetInAppUpdateResponse);
+  rpc GetParameters(GetParametersRequest) returns (GetParametersResponse);
+}

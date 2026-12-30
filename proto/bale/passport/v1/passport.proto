@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package bale.passport.v1;
+
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/passport/v1;passportv1";
+
+// js 27047:p
+message CustomRegex {
+  string regex = 1;
+}
+
+// js 27047:g
+message Date {
+  int64 unix_milli = 1;
+}
+
+// js 27047:l
+message Field {
+  int32 id = 1;
+  string title = 2;
+  string placeholder = 3;
+  google.protobuf.StringValue error_message = 4;
+  bool validate_with_backend = 5;
+  Number number = 6;
+  Text text = 7;
+  FieldDate date = 8;
+  bool uneditable = 9;
+}
+
+// js 27047:v
+message FieldDate {
+  Date value = 1;
+  bool is_gregorian = 2;
+  Date min_date = 3;
+  Date max_date = 4;
+}
+
+// js 27047:@nz
+message Form {
+  repeated InvalidGroup groups = 1;
+}
+
+// js 44747:h
+message GetPassportGroupListRequest {
+  google.protobuf.StringValue language = 1;
+}
+
+// js 44747:k
+message GetPassportGroupListResponse {
+  repeated Group groups = 1;
+}
+
+// js 44747:b
+message GetPassportGroupRequest {
+  int32 group_id = 1;
+  google.protobuf.StringValue language = 2;
+}
+
+// js 44747:m
+message GetPassportGroupResponse {
+  InvalidGroup group = 1;
+}
+
+// js 44747:S
+message GetPassportInfoRequest {
+  google.protobuf.StringValue language = 1;
+}
+
+// js 44747:T
+message GetPassportInfoResponse {
+  Form form = 1;
+}
+
+// js 27047:@fD
+message Group {
+  int32 id = 1;
+  string title = 2;
+}
+
+// js 44747:P
+message HasPassportInfoRequest {
+}
+
+// js 44747:j
+message HasPassportInfoResponse {
+  bool has_passport_info = 1;
+}
+
+// js 27047:d
+message InvalidGroup {
+  repeated Field fields = 1;
+  google.protobuf.StringValue title = 2;
+  bool inline = 3;
+}
+
+// js 44747:u
+message LoadFormLinkRequest {
+  string link = 1;
+  google.protobuf.StringValue language = 2;
+}
+
+// js 44747:d
+message LoadFormLinkResponse {
+  string link_id = 1;
+  Form form = 2;
+  string description = 3;
+  google.protobuf.StringValue success_callback_url = 4;
+  google.protobuf.StringValue cancel_callback_url = 5;
+}
+
+// js 27047:c
+message Number {
+  google.protobuf.Int32Value value = 1;
+  google.protobuf.Int32Value min_value = 2;
+  google.protobuf.Int32Value max_value = 3;
+}
+
+// js 44747:I
+message RemovePassportInfoRequest {
+}
+
+// js 44747:V
+message RemovePassportInfoResponse {
+}
+
+// js 44747:w
+message SetPassportGroupRequest {
+  int32 group_id = 1;
+  repeated Value values = 2;
+  google.protobuf.StringValue language = 3;
+}
+
+// js 44747:y
+message SetPassportGroupResponse {
+  InvalidGroup invalid_group = 1;
+}
+
+// js 44747:v
+message SetPassportInfoByLinkRequest {
+  string link_id = 1;
+}
+
+// js 44747:g
+message SetPassportInfoByLinkResponse {
+}
+
+// js 44747:O
+message SetPassportInfoRequest {
+  repeated Value values = 1;
+  google.protobuf.StringValue language = 2;
+}
+
+// js 44747:U
+message SetPassportInfoResponse {
+  Form invalid_form = 1;
+}
+
+// js 44747:f
+message SubmitFormRequest {
+  string link_id = 1;
+  repeated Value values = 2;
+  google.protobuf.StringValue language = 3;
+}
+
+// js 44747:p
+message SubmitFormResponse {
+  bool show_update_dialog = 1;
+  Form invalid_form = 2;
+}
+
+// js 27047:f
+message Text {
+  google.protobuf.StringValue value = 1;
+  int32 input_mode = 2;
+  google.protobuf.Int32Value min_length = 3;
+  google.protobuf.Int32Value max_length = 4;
+  optional int32 built_in_validation = 5;
+  CustomRegex custom_regex = 6;
+}
+
+// js 44747:l
+message ValidateFieldRequest {
+  Value value = 1;
+  google.protobuf.StringValue language = 2;
+}
+
+// js 44747:c
+message ValidateFieldResponse {
+  Field field = 1;
+}
+
+// js 27047:@W5
+message Value {
+  int32 field_id = 1;
+  google.protobuf.Int32Value number = 2;
+  google.protobuf.StringValue text = 3;
+  Date date = 4;
+}
+
+service Passport {
+  rpc GetPassportGroup(GetPassportGroupRequest) returns (GetPassportGroupResponse);
+  rpc GetPassportGroupList(GetPassportGroupListRequest) returns (GetPassportGroupListResponse);
+  rpc GetPassportInfo(GetPassportInfoRequest) returns (GetPassportInfoResponse);
+  rpc HasPassportInfo(HasPassportInfoRequest) returns (HasPassportInfoResponse);
+  rpc LoadFormLink(LoadFormLinkRequest) returns (LoadFormLinkResponse);
+  rpc RemovePassportInfo(RemovePassportInfoRequest) returns (RemovePassportInfoResponse);
+  rpc SetPassportGroup(SetPassportGroupRequest) returns (SetPassportGroupResponse);
+  rpc SetPassportInfo(SetPassportInfoRequest) returns (SetPassportInfoResponse);
+  rpc SetPassportInfoByLink(SetPassportInfoByLinkRequest) returns (SetPassportInfoByLinkResponse);
+  rpc SubmitForm(SubmitFormRequest) returns (SubmitFormResponse);
+  rpc ValidateField(ValidateFieldRequest) returns (ValidateFieldResponse);
+}

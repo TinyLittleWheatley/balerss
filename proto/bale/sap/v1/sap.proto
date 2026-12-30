@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package bale.sap.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/sap/v1;sapv1";
+
+// js 72645:tG
+message AddDestinationCardsRequest {
+  repeated Card cards = 1;
+}
+
+// js 72645:tq
+message AddDestinationCardsResponse {
+  repeated string ids = 1;
+}
+
+// js 72645:tD
+message AddNewCardsRequest {
+  repeated CardInfo card_info = 1;
+}
+
+// js 72645:tH
+message AddNewCardsResponse {
+  repeated string card_id = 1;
+}
+
+// js 72645:tv
+message Card {
+  string id = 1;
+  string number = 2;
+  string holder_name = 3;
+}
+
+// js 72645:tg
+message CardExpDate {
+  int32 card_expiration_month = 1;
+  int32 card_expiration_year = 2;
+}
+
+// js 72645:tf
+message CardInfo {
+  string card_number = 1;
+  CardExpDate card_exp_date = 2;
+}
+
+// js 72645:tN
+message DeliverOtpRequest {
+  string card_id = 1;
+  string destination_pan = 2;
+  int32 amount = 3;
+  string access_address = 4;
+  string approval_code = 5;
+}
+
+// js 72645:tA
+message DeliverOtpResponse {
+  .bale.common.IsStream is_done = 1;
+}
+
+// js 72645:tY
+message EditCardExpirationDateRequest {
+  string card_id = 1;
+  CardExpDate card_exp_date = 2;
+}
+
+// js 72645:tx
+message EnrollNewCardRequest {
+  .bale.common.Offset origin = 1;
+}
+
+// js 72645:tC
+message EnrollNewCardResponse {
+  string transaction_id = 1;
+  string url = 2;
+}
+
+// js 72645:tk
+message GetCardInfoRequest {
+  string transaction_id = 1;
+  CardInfo card_info = 2;
+  .bale.common.Offset card_id = 3;
+}
+
+// js 72645:tT
+message GetCardInfoResponse {
+  string card_id = 1;
+  string masked_pan = 2;
+}
+
+// js 72645:tB
+message GetCardsRequest {
+}
+
+// js 72645:tR
+message GetCardsResponse {
+  repeated UserCard user_cards = 1;
+}
+
+// js 72645:tz
+message GetDefaultCardRequest {
+}
+
+// js 72645:tW
+message GetDefaultCardResponse {
+  .bale.common.Offset card_id = 1;
+}
+
+// js 72645:tI
+message GetDestinationCardInfoRequest {
+  string card_id = 1;
+  string destination_pan = 2;
+  int32 amount = 3;
+  string source_address = 4;
+  int32 localize = 5;
+  .bale.common.TargetUserId target_user_id = 6;
+  .bale.common.Msg message_data = 7;
+}
+
+// js 72645:tS
+message GetDestinationCardInfoResponse {
+  string card_holder_name = 1;
+  string approval_code = 2;
+}
+
+// js 72645:tU
+message GetDestinationCardsRequest {
+}
+
+// js 72645:tV
+message GetDestinationCardsResponse {
+  repeated Card cards = 1;
+}
+
+// js 72645:tO
+message ReactivateAppRequest {
+}
+
+// js 72645:tP
+message ReactivateAppResponse {
+  string transaction_id = 1;
+  string reactivation_address = 2;
+}
+
+// js 72645:tM
+message RemoveCardRequest {
+  string card_id = 1;
+}
+
+// js 72645:tF
+message RemoveDefaultCardRequest {
+}
+
+// js 72645:tZ
+message RemoveDestinationCardsRequest {
+  repeated string ids = 1;
+}
+
+// js 72645:tL
+message SetDefaultCardRequest {
+  string card_id = 1;
+}
+
+// js 72645:tE
+message TransferMoneyByCardRequest {
+  string card_id = 1;
+  int64 transfer_code = 2;
+  string destination_pan = 3;
+  int32 amount = 4;
+  string pin = 5;
+  string cvv2 = 6;
+  string expiry_date = 7;
+  string source_address = 8;
+  int32 localize = 9;
+  string approval_code = 10;
+  .bale.common.Offset encrypted_transfer_info = 11;
+  .bale.common.Msg message_data = 12;
+  .bale.common.TargetUserId target_user_id = 13;
+  .bale.common.Offset description = 14;
+  .bale.common.Offset ramz_token = 15;
+}
+
+// js 72645:t_
+message TransferMoneyByCardResponse {
+  string trace_number = 1;
+  string transaction_time = 2;
+}
+
+// js 72645:th
+message UserCard {
+  string card_id = 1;
+  CardInfo card_info = 2;
+  .bale.common.IsStream is_enrolled = 3;
+}
+
+service Sap {
+  rpc AddDestinationCards(AddDestinationCardsRequest) returns (AddDestinationCardsResponse);
+  rpc AddNewCards(AddNewCardsRequest) returns (AddNewCardsResponse);
+  rpc DeliverOtp(DeliverOtpRequest) returns (DeliverOtpResponse);
+  rpc EditCardExpirationDate(EditCardExpirationDateRequest) returns (.bale.common.Empty);
+  rpc EnrollNewCard(EnrollNewCardRequest) returns (EnrollNewCardResponse);
+  rpc GetCardInfo(GetCardInfoRequest) returns (GetCardInfoResponse);
+  rpc GetCards(GetCardsRequest) returns (GetCardsResponse);
+  rpc GetDefaultCard(GetDefaultCardRequest) returns (GetDefaultCardResponse);
+  rpc GetDestinationCardInfo(GetDestinationCardInfoRequest) returns (GetDestinationCardInfoResponse);
+  rpc GetDestinationCards(GetDestinationCardsRequest) returns (GetDestinationCardsResponse);
+  rpc ReactivateApp(ReactivateAppRequest) returns (ReactivateAppResponse);
+  rpc RemoveCard(RemoveCardRequest) returns (.bale.common.Empty);
+  rpc RemoveDefaultCard(RemoveDefaultCardRequest) returns (.bale.common.Empty);
+  rpc RemoveDestinationCards(RemoveDestinationCardsRequest) returns (.bale.common.Empty);
+  rpc SetDefaultCard(SetDefaultCardRequest) returns (.bale.common.Empty);
+  rpc TransferMoneyByCard(TransferMoneyByCardRequest) returns (TransferMoneyByCardResponse);
+}

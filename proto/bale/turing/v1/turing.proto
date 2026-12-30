@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package bale.turing.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/turing/v1;turingv1";
+
+// js 73152:k
+message GetTranscriptRequest {
+  .bale.common.DocumentMessage voice = 1;
+  .bale.common.OutPeer out_peer = 2;
+  .bale.common.MessageId message_id = 3;
+}
+
+// js 73152:g
+message GetTranscriptResponse {
+  optional bool must_wait = 1;
+  .bale.common.DownloadSource download_source = 2;
+}
+
+// js 73152:b
+message SendEventRequest {
+  TranscriptReactionEvent transcript_reaction_event = 1;
+}
+
+// js 73152:c
+message TranscriptReactionEvent {
+  int64 voice_file_id = 1;
+  int64 voice_access_hash = 2;
+  int32 reaction_type = 3;
+  .bale.common.OutPeer out_peer = 4;
+}
+
+service AI {
+  rpc GetTranscript(GetTranscriptRequest) returns (GetTranscriptResponse);
+  rpc SendEvent(SendEventRequest) returns (.bale.common.Empty);
+}

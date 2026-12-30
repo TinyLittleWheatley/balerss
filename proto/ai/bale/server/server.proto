@@ -1,0 +1,166 @@
+syntax = "proto3";
+
+package ai.bale.server;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/ai/bale/server;baleserver";
+
+// js 64362:M
+message FileUploadCancelRequest {
+  .bale.common.FileLocation file = 1;
+}
+
+// js 64362:F
+message FileUploadCancelResponse {
+  bool canceled = 1;
+}
+
+// js 65748:j
+message FileUrl {
+  int64 file_id = 1;
+  string url = 2;
+  int32 timeout = 3;
+  google.protobuf.StringValue unsigned_url = 5;
+  repeated UnsignedUrlHeader unsigned_url_headers = 6;
+  google.protobuf.Int32Value chunk_size = 7;
+  bytes file_key = 8;
+  string alg = 9;
+  bytes nonce = 10;
+  int32 integrity_alg = 12;
+  bytes integrity = 13;
+  int64 size = 14;
+  optional int64 expires_at = 15;
+}
+
+// js 64362:H
+message GetFileHashesRequest {
+  .bale.common.FileLocation file = 1;
+  int64 offset = 2;
+}
+
+// js 64362:Y
+message GetFileHashesResponse {
+  int32 chunk_size = 1;
+  repeated Hashe hashes = 2;
+}
+
+// js 64362:V
+message GetNasimFilePublicUrlRequest {
+  .bale.common.Peer peer = 1;
+  .bale.common.FileLocation file = 2;
+  google.protobuf.StringValue filename = 3;
+}
+
+// js 64362:B
+message GetNasimFilePublicUrlResponse {
+  FileUrl file_url = 1;
+}
+
+// js 64362:O
+message GetNasimFileUploadResumeRequest {
+  .bale.common.FileLocation file = 1;
+}
+
+// js 64362:U
+message GetNasimFileUploadResumeResponse {
+  FileUrl file_url = 1;
+  bool can_resume = 2;
+}
+
+// js 64362:_
+message GetNasimFileUploadUrlRequest {
+  int32 expected_size = 1;
+  int64 crc = 2;
+  int64 uid = 3;
+  string name = 4;
+  string mime_type = 5;
+  .bale.common.ExPeer ex_peer = 6;
+  SendType send_type = 7;
+  int64 chunk_size = 8;
+  int32 compressed_size = 9;
+  int32 file_kind = 10;
+  int32 temporary_lifetime_days = 11;
+}
+
+// js 64362:E
+message GetNasimFileUploadUrlResponse {
+  int64 file_id = 1;
+  string url = 2;
+  bool duplicate = 3;
+  int32 chunk_size = 4;
+  int64 block_size = 5;
+  .bale.common.Permanent permanent = 6;
+  .bale.common.Permanent temporary = 7;
+  int64 temporary_expires_at = 8;
+}
+
+// js 64362:I
+message GetNasimFileUrlRequest {
+  .bale.common.FileLocation file = 1;
+  bool ciphertext = 2;
+}
+
+// js 64362:P
+message GetNasimFileUrlResponse {
+  FileUrl file_url = 1;
+  repeated Hashe hashes = 2;
+  int64 size = 3;
+}
+
+// js 64362:w
+message GetNasimFileUrlsRequest {
+  repeated .bale.common.FileLocation files = 1;
+  bool ciphertext = 2;
+}
+
+// js 64362:T
+message GetNasimFileUrlsResponse {
+  repeated FileUrl file_urls = 1;
+}
+
+// js 64362:z
+message GetUploadLimitsRequest {
+}
+
+// js 64362:q
+message GetUploadLimitsResponse {
+  int64 upload_limit_bytes = 1;
+  int64 temporary_max_bytes = 2;
+  int64 permanent_max_bytes = 3;
+  int64 bought_capacity_remaining_bytes = 4;
+  bool bought_capacity_unlimited = 5;
+  .bale.common.Permanent permanent = 6;
+  .bale.common.Permanent temporary = 7;
+  int32 temporary_lifetime_days = 8;
+}
+
+// js 65748:G
+message Hashe {
+  int64 offset = 1;
+  int32 limit = 2;
+  bytes hash = 3;
+}
+
+// js 65748:$
+message SendType {
+  int32 type = 1;
+}
+
+// js 65748:x
+message UnsignedUrlHeader {
+  string key = 1;
+  string value = 2;
+}
+
+service Files {
+  rpc FileUploadCancel(FileUploadCancelRequest) returns (FileUploadCancelResponse);
+  rpc GetFileHashes(GetFileHashesRequest) returns (GetFileHashesResponse);
+  rpc GetNasimFilePublicUrl(GetNasimFilePublicUrlRequest) returns (GetNasimFilePublicUrlResponse);
+  rpc GetNasimFileUploadResume(GetNasimFileUploadResumeRequest) returns (GetNasimFileUploadResumeResponse);
+  rpc GetNasimFileUploadUrl(GetNasimFileUploadUrlRequest) returns (GetNasimFileUploadUrlResponse);
+  rpc GetNasimFileUrl(GetNasimFileUrlRequest) returns (GetNasimFileUrlResponse);
+  rpc GetNasimFileUrls(GetNasimFileUrlsRequest) returns (GetNasimFileUrlsResponse);
+  rpc GetUploadLimits(GetUploadLimitsRequest) returns (GetUploadLimitsResponse);
+}

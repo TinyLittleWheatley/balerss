@@ -1,0 +1,311 @@
+syntax = "proto3";
+
+package bale.arbaeen.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/arbaeen/v1;arbaeenv1";
+
+// js 84227:ee
+message Approval {
+  string text = 1;
+  int32 bank_type = 2;
+  google.protobuf.Int32Value maximum_days = 3;
+}
+
+// js 84227:K
+message Branche {
+  string state_id = 1;
+  string parent_branch = 2;
+  string station_id = 3;
+  string name = 4;
+  string address = 5;
+  string state_name = 6;
+  google.protobuf.Int32Value capacity = 7;
+}
+
+// js 84227:oO
+message CashPaymentCallbackRequest {
+  string payment_code = 1;
+  string national_code = 2;
+  int32 user_id = 3;
+  int32 order_id = 4;
+}
+
+// js 84227:oz
+message CashPaymentCallbackResponse {
+  string first_name = 1;
+  string last_name = 2;
+}
+
+// js 84227:J
+message Currency {
+  int32 currency_type = 1;
+  repeated int32 available_amounts = 3;
+}
+
+// js 84227:oD
+message GetAdminStationListRequest {
+}
+
+// js 84227:o_
+message GetAdminStationListResponse {
+  repeated Branche stations = 1;
+}
+
+// js 84227:ox
+message GetArbaeenCurrenciesListRequest {
+}
+
+// js 84227:oy
+message GetArbaeenCurrenciesListResponse {
+  repeated Currency currencies = 1;
+  int32 icms_wage = 2;
+}
+
+// js 84227:ob
+message GetArbaeenCurrencyPriceRequest {
+  int32 currency_type = 1;
+  int32 currency_amount = 2;
+  int32 reason = 3;
+  int32 country_code = 4;
+  string exit_date = 5;
+  string national_code = 6;
+  int32 delivery_station_type = 7;
+  string station_id = 8;
+  int32 bank_type = 9;
+}
+
+// js 84227:ov
+message GetArbaeenCurrencyPriceResponse {
+  int32 currency_rate = 1;
+  int32 order_id = 2;
+  string new_currency_rate = 3;
+}
+
+// js 84227:oC
+message GetArbaeenPaymentTokenRequest {
+  int32 order_id = 1;
+}
+
+// js 84227:oA
+message GetArbaeenPaymentTokenResponse {
+  string token = 1;
+  string payment_gateway_prefix = 2;
+  string terminal_id = 3;
+  string payment_url = 4;
+}
+
+// js 84227:of
+message GetListOfArbaeenDeliveryStationsRequest {
+  int32 delivery_station_type = 1;
+  int32 reason = 2;
+  string exit_date = 3;
+  int32 bank_type = 4;
+  google.protobuf.BoolValue should_return_capacity = 5;
+}
+
+// js 84227:og
+message GetListOfArbaeenDeliveryStationsResponse {
+  repeated Station stations = 1;
+}
+
+// js 84227:oP
+message GetListOfBoxOfficeRequest {
+  string station_id = 1;
+  string exit_date = 2;
+}
+
+// js 84227:oL
+message GetListOfBoxOfficeResponse {
+  repeated Branche box_office = 1;
+}
+
+// js 84227:oI
+message GetListOfBranchesRequest {
+  string state_id = 1;
+  string exit_date = 2;
+}
+
+// js 84227:oE
+message GetListOfBranchesResponse {
+  repeated Branche branches = 1;
+}
+
+// js 84227:oN
+message GetListOfStatesRequest {
+}
+
+// js 84227:oS
+message GetListOfStatesResponse {
+  repeated State states = 1;
+}
+
+// js 84227:oW
+message GetRateRequest {
+}
+
+// js 84227:oY
+message GetRateResponse {
+  float rate = 1;
+}
+
+// js 84227:oV
+message GetSuggestedGroupsRequest {
+}
+
+// js 84227:oM
+message GetSuggestedGroupsResponse {
+  repeated SuggestedGroup suggested_groups = 1;
+}
+
+// js 84227:od
+message GetValidArbaeenBanksRequest {
+  string national_code = 1;
+  google.protobuf.StringValue account_national_code = 2;
+}
+
+// js 84227:oc
+message GetValidArbaeenBanksResponse {
+}
+
+// js 84227:ol
+message LoadArbaeenHistoryRequest {
+}
+
+// js 84227:os
+message LoadArbaeenHistoryResponse {
+  repeated Order orders = 1;
+  string approval_text = 2;
+}
+
+// js 84227:$
+message NakhodaInfo {
+  string code = 1;
+  string national_code = 2;
+}
+
+// js 84227:X
+message Order {
+  int32 currency_type = 1;
+  int64 currency_amount = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string national_code = 5;
+  string submit_time = 6;
+  string bale_order_id = 7;
+  string puya_order_id = 8;
+  Station station = 9;
+  string birth_date = 10;
+}
+
+// js 84227:oj
+message SendOTPRequest {
+  string phone_number = 1;
+}
+
+// js 84227:ow
+message SendOTPResponse {
+}
+
+// js 84227:oG
+message StartBotRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 84227:oU
+message StartBotResponse {
+}
+
+// js 84227:Q
+message State {
+  string id = 1;
+  string name = 2;
+}
+
+// js 84227:Z
+message Station {
+  string name = 1;
+  string id = 2;
+  string address = 3;
+  int32 bank_type = 4;
+  string state_name = 5;
+  google.protobuf.Int32Value capacity = 6;
+}
+
+// js 84227:et
+message SuggestedGroup {
+  .bale.common.GroupPeer channel = 1;
+  string url = 2;
+}
+
+// js 84227:oR
+message UserHasAccessRequest {
+}
+
+// js 84227:oB
+message UserHasAccessResponse {
+  bool access = 1;
+}
+
+// js 84227:oT
+message VerifyOTPRequest {
+  string phone_number = 1;
+  string code = 2;
+}
+
+// js 84227:ok
+message VerifyOTPResponse {
+  bool verified = 1;
+}
+
+// js 84227:op
+message VerifyUserArbaeenAuthorityRequest {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  string passport_code = 4;
+  string postal_code = 5;
+  string birth_date = 6;
+  string father_name = 7;
+  string sh_id = 8;
+  int32 bank_type = 9;
+  optional string phone_number = 10;
+}
+
+// js 84227:ou
+message VerifyUserArbaeenAuthorityResponse {
+  Approval approval = 1;
+}
+
+// js 84227:om
+message VerifyUserArbaeenExtraInfoRequest {
+  NakhodaInfo nakhoda_info = 1;
+}
+
+// js 84227:oh
+message VerifyUserArbaeenExtraInfoResponse {
+}
+
+service Arbaeen {
+  rpc CashPaymentCallback(CashPaymentCallbackRequest) returns (CashPaymentCallbackResponse);
+  rpc GetAdminStationList(GetAdminStationListRequest) returns (GetAdminStationListResponse);
+  rpc GetArbaeenCurrenciesList(GetArbaeenCurrenciesListRequest) returns (GetArbaeenCurrenciesListResponse);
+  rpc GetArbaeenCurrencyPrice(GetArbaeenCurrencyPriceRequest) returns (GetArbaeenCurrencyPriceResponse);
+  rpc GetArbaeenPaymentToken(GetArbaeenPaymentTokenRequest) returns (GetArbaeenPaymentTokenResponse);
+  rpc GetListOfArbaeenDeliveryStations(GetListOfArbaeenDeliveryStationsRequest) returns (GetListOfArbaeenDeliveryStationsResponse);
+  rpc GetListOfBoxOffice(GetListOfBoxOfficeRequest) returns (GetListOfBoxOfficeResponse);
+  rpc GetListOfBranches(GetListOfBranchesRequest) returns (GetListOfBranchesResponse);
+  rpc GetListOfStates(GetListOfStatesRequest) returns (GetListOfStatesResponse);
+  rpc GetRate(GetRateRequest) returns (GetRateResponse);
+  rpc GetSuggestedGroups(GetSuggestedGroupsRequest) returns (GetSuggestedGroupsResponse);
+  rpc GetValidArbaeenBanks(GetValidArbaeenBanksRequest) returns (GetValidArbaeenBanksResponse);
+  rpc LoadArbaeenHistory(LoadArbaeenHistoryRequest) returns (LoadArbaeenHistoryResponse);
+  rpc SendOTP(SendOTPRequest) returns (SendOTPResponse);
+  rpc StartBot(StartBotRequest) returns (StartBotResponse);
+  rpc UserHasAccess(UserHasAccessRequest) returns (UserHasAccessResponse);
+  rpc VerifyOTP(VerifyOTPRequest) returns (VerifyOTPResponse);
+  rpc VerifyUserArbaeenAuthority(VerifyUserArbaeenAuthorityRequest) returns (VerifyUserArbaeenAuthorityResponse);
+  rpc VerifyUserArbaeenExtraInfo(VerifyUserArbaeenExtraInfoRequest) returns (VerifyUserArbaeenExtraInfoResponse);
+}

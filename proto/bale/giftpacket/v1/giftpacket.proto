@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package bale.giftpacket.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/giftpacket/v1;giftpacketv1";
+
+// js 77673:s$
+message GetGiftPacketPaymentTokenRequest {
+  string token = 1;
+  int64 amount = 2;
+  .bale.common.Participant peer = 3;
+  .bale.common.GiftPacketMessage message = 4;
+}
+
+// js 77673:sY
+message GetGiftPacketPaymentTokenResponse {
+  string payment_token = 1;
+}
+
+// js 77673:sB
+message OpenGiftPacketRequest {
+  .bale.common.Msg msg_identifier = 1;
+  string receiver_wallet_id = 2;
+  google.protobuf.Int32Value page_no = 3;
+  int32 order_type = 4;
+}
+
+// js 77673:sW
+message OpenGiftPacketResponse {
+  repeated .bale.common.GiftReceiver gift_receivers = 1;
+  int32 status = 2;
+  int32 opened_count = 3;
+  .bale.common.Date self_win_amount = 4;
+  google.protobuf.Int32Value rank = 5;
+  repeated .bale.common.UserPeer user_out_peers = 6;
+}
+
+// js 77673:sV
+message SendGiftPacketWithWalletRequest {
+  .bale.common.Participant peer = 1;
+  int64 random_id = 2;
+  .bale.common.GiftPacketMessage message = 3;
+  string source_wallet_id = 4;
+}
+
+service GiftPacket {
+  rpc GetGiftPacketPaymentToken(GetGiftPacketPaymentTokenRequest) returns (GetGiftPacketPaymentTokenResponse);
+  rpc OpenGiftPacket(OpenGiftPacketRequest) returns (OpenGiftPacketResponse);
+  rpc SendGiftPacketWithWallet(SendGiftPacketWithWalletRequest) returns (.bale.common.SeqDateState);
+}

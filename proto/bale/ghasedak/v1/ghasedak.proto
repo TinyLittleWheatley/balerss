@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package bale.ghasedak.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/ghasedak/v1;ghasedakv1";
+
+// js 77673:ii
+message GetDiffRequest {
+  repeated State states = 1;
+  repeated int32 optimizations = 2;
+  bool no_recover_missing_groups = 3;
+}
+
+// js 77673:is
+message GetDiffResponse {
+  repeated Update updates = 1;
+  repeated .bale.common.UserPeer users_refs = 2;
+  repeated .bale.common.GroupPeer groups_refs = 3;
+}
+
+// js 77673:ie
+message GetRoutesStatesRequest {
+  repeated .bale.common.GroupPeer group_peers = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 77673:it
+message GetRoutesStatesResponse {
+  repeated State seqs = 1;
+}
+
+// js 77673:t8
+message NewUpdate {
+  .bale.common.Update update = 1;
+  int64 date = 2;
+}
+
+// js 77673:t7
+message State {
+  .bale.common.GroupPeer group_peer = 1;
+  int32 seq = 2;
+}
+
+// js 77673:t6
+message Update {
+  State state = 1;
+  repeated .bale.common.Update updates = 2;
+  bool need_more = 3;
+  google.protobuf.BoolValue too_long = 4;
+  repeated NewUpdate new_updates = 5;
+}
+
+service GhasedakService {
+  rpc GetDiff(GetDiffRequest) returns (GetDiffResponse);
+  rpc GetRoutesStates(GetRoutesStatesRequest) returns (GetRoutesStatesResponse);
+}

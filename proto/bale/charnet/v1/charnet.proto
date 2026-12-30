@@ -1,0 +1,201 @@
+syntax = "proto3";
+
+package bale.charnet.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/charnet/v1;charnetv1";
+
+// js 44322:I
+message Bundle {
+  int64 id = 1;
+  string title = 2;
+  int32 amount = 3;
+  int32 bill_amount = 4;
+}
+
+// js 44322:w
+message BundleList {
+  int32 type = 1;
+  repeated Bundle bundles = 2;
+}
+
+// js 44322:V
+message BuyChargeRequest {
+  string wallet_token = 1;
+  string phone_number = 2;
+  int64 amount = 3;
+  int32 operator_type = 4;
+  .bale.common.Date remaining = 5;
+  int32 charge_type = 6;
+  google.protobuf.Int32Value target_user_id = 7;
+  google.protobuf.Int32Value voucher_id = 8;
+}
+
+// js 44322:G
+message BuyChargeResponse {
+  .bale.common.Offset payment_token = 1;
+  BuyChargeResponseReceipt receipt = 2;
+}
+
+// js 44322:N
+message BuyChargeResponseReceipt {
+  int64 order_id = 1;
+  int64 bale_club_score = 2;
+  .bale.common.Offset charge_code = 3;
+  .bale.common.Offset transaction_key = 4;
+}
+
+// js 44322:q
+message BuyInternetBundleRequest {
+  string wallet_token = 1;
+  string phone_number = 2;
+  int64 bundle_id = 3;
+  int32 operator_type = 4;
+  .bale.common.Date remaining = 5;
+  google.protobuf.Int32Value target_user_id = 6;
+}
+
+// js 44322:Z
+message BuyInternetBundleResponse {
+  .bale.common.Offset payment_token = 1;
+  Receipt receipt = 2;
+}
+
+// js 44322:U
+message DeleteRecentChargeOrderRequest {
+  string access_hash = 1;
+}
+
+// js 44322:W
+message DeleteRecentInternetBundleOrderRequest {
+  int64 order_id = 1;
+}
+
+// js 44322:$
+message GetAvailableChargesRequest {
+  int32 operator = 1;
+  int32 charge_type = 2;
+}
+
+// js 44322:ee
+message GetAvailableChargesResponse {
+  repeated int64 amounts = 1;
+  bool can_be_optional = 2;
+}
+
+// js 44322:D
+message GetInternetBundleListRequest {
+  int32 operator_type = 1;
+  int32 sim_card_type = 2;
+  string phone_number = 3;
+}
+
+// js 44322:H
+message GetInternetBundleListResponse {
+  repeated BundleList bundle_lists = 1;
+}
+
+// js 44322:R
+message GetInternetBundlePaymentTokenRequest {
+  int32 operator_type = 1;
+  int64 bundle_id = 2;
+  string phone_number = 3;
+  google.protobuf.Int32Value target_user_id = 4;
+}
+
+// js 44322:M
+message GetInternetBundlePaymentTokenResponse {
+  string token = 1;
+}
+
+// js 44322:F
+message GetRecentChargeOrdersRequest {
+  int32 count = 1;
+  repeated int32 types = 2;
+}
+
+// js 44322:Y
+message GetRecentChargeOrdersResponse {
+  repeated GetRecentChargeOrdersResponseOrder orders = 1;
+}
+
+// js 44322:j
+message GetRecentChargeOrdersResponseOrder {
+  string access_hash = 1;
+  int32 operator_code = 2;
+  int32 type = 3;
+  int64 amount = 5;
+  string phone_number = 6;
+  int64 date = 7;
+  .bale.common.TargetUserId target_user_id = 8;
+}
+
+// js 44322:L
+message GetRecentInternetBundleOrdersRequest {
+  int32 count = 1;
+}
+
+// js 44322:z
+message GetRecentInternetBundleOrdersResponse {
+  repeated Order orders = 1;
+}
+
+// js 44322:K
+message GetTopUpChargePaymentTokenRequest {
+  string provider_code = 1;
+  string topup_type = 2;
+  int32 amount = 3;
+  string target_phone_number = 4;
+  google.protobuf.Int32Value target_user_id = 5;
+}
+
+// js 44322:X
+message GetTopUpChargePaymentTokenResponse {
+  string token = 1;
+}
+
+// js 44322:J
+message GetVoucherChargePaymentTokenRequest {
+  string provider_code = 1;
+  int32 amount = 3;
+  google.protobuf.Int32Value target_user_id = 4;
+}
+
+// js 44322:Q
+message GetVoucherChargePaymentTokenResponse {
+  string token = 1;
+}
+
+// js 44322:S
+message Order {
+  int64 id = 1;
+  int32 operator_type = 2;
+  string phone_number = 3;
+  int32 bundle_type = 4;
+  .bale.common.IsStream is_still_valid = 5;
+  Bundle bundle_info = 6;
+  .bale.common.TargetUserId target_user_id = 7;
+}
+
+// js 44322:A
+message Receipt {
+  int64 order_id = 1;
+  int64 bale_club_score = 2;
+  .bale.common.Offset transaction_key = 3;
+}
+
+service CharnetService {
+  rpc BuyCharge(BuyChargeRequest) returns (BuyChargeResponse);
+  rpc BuyInternetBundle(BuyInternetBundleRequest) returns (BuyInternetBundleResponse);
+  rpc DeleteRecentChargeOrder(DeleteRecentChargeOrderRequest) returns (.bale.common.Empty);
+  rpc DeleteRecentInternetBundleOrder(DeleteRecentInternetBundleOrderRequest) returns (.bale.common.Empty);
+  rpc GetAvailableCharges(GetAvailableChargesRequest) returns (GetAvailableChargesResponse);
+  rpc GetInternetBundleList(GetInternetBundleListRequest) returns (GetInternetBundleListResponse);
+  rpc GetInternetBundlePaymentToken(GetInternetBundlePaymentTokenRequest) returns (GetInternetBundlePaymentTokenResponse);
+  rpc GetRecentChargeOrders(GetRecentChargeOrdersRequest) returns (GetRecentChargeOrdersResponse);
+  rpc GetRecentInternetBundleOrders(GetRecentInternetBundleOrdersRequest) returns (GetRecentInternetBundleOrdersResponse);
+  rpc GetTopUpChargePaymentToken(GetTopUpChargePaymentTokenRequest) returns (GetTopUpChargePaymentTokenResponse);
+  rpc GetVoucherChargePaymentToken(GetVoucherChargePaymentTokenRequest) returns (GetVoucherChargePaymentTokenResponse);
+}

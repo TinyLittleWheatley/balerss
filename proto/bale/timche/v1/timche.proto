@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package bale.timche.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/timche/v1;timchev1";
+
+// js 37935:y
+message AskBotReviewCallbackRequest {
+  int32 bot_id = 1;
+  string payload = 2;
+}
+
+// js 37935:w
+message AskBotReviewCallbackResponse {
+}
+
+// js 37935:d
+message Bot {
+  int32 id = 1;
+  string name = 2;
+  .bale.common.Avatar avatar = 3;
+  google.protobuf.FloatValue average_rating = 4;
+  string description = 5;
+}
+
+// js 37935:v
+message GetBotPageRequest {
+  int32 bot_id = 1;
+}
+
+// js 37935:h
+message GetBotPageResponse {
+  string name = 1;
+  string nickname = 2;
+  int32 active_users = 3;
+  google.protobuf.FloatValue average_rating = 4;
+  string description = 5;
+  string intro = 6;
+  .bale.common.Avatar avatar = 7;
+  repeated string image_links = 8;
+}
+
+// js 37935:k
+message GetHomePageRequest {
+}
+
+// js 37935:g
+message GetHomePageResponse {
+  repeated Section sections = 1;
+}
+
+// js 37935:b
+message GetSectionPageRequest {
+  int32 section_id = 1;
+}
+
+// js 37935:m
+message GetSectionPageResponse {
+  int32 section_id = 1;
+  string section_name = 2;
+  repeated Bot bots = 3;
+}
+
+// js 37935:a
+message Section {
+  int32 section_id = 1;
+  string section_name = 2;
+  repeated Bot bots = 3;
+}
+
+// js 37935:f
+message SubmitReviewRequest {
+  int32 bot_id = 1;
+  google.protobuf.Int32Value rating = 2;
+  google.protobuf.StringValue comment = 3;
+  google.protobuf.StringValue payload = 4;
+  int32 origin = 5;
+  google.protobuf.StringValue language = 6;
+}
+
+// js 37935:p
+message SubmitReviewResponse {
+  bool should_ask_bale_review = 1;
+  string bale_review_text = 2;
+}
+
+service Timche {
+  rpc AskBotReviewCallback(AskBotReviewCallbackRequest) returns (AskBotReviewCallbackResponse);
+  rpc GetBotPage(GetBotPageRequest) returns (GetBotPageResponse);
+  rpc GetHomePage(GetHomePageRequest) returns (GetHomePageResponse);
+  rpc GetSectionPage(GetSectionPageRequest) returns (GetSectionPageResponse);
+  rpc SubmitReview(SubmitReviewRequest) returns (SubmitReviewResponse);
+}

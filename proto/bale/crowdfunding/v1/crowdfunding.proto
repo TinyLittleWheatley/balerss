@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package bale.crowdfunding.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/crowdfunding/v1;crowdfundingv1";
+
+// js 75029:d
+message GetParticipantsRequest {
+  .bale.common.Msg message_id = 1;
+  int32 limit = 3;
+  int32 offset = 4;
+}
+
+// js 75029:c
+message GetParticipantsResponse {
+  repeated UserPayment user_payments = 1;
+}
+
+// js 75029:m
+message GetTotalPaidAmountRequest {
+  .bale.common.Msg message_id = 1;
+}
+
+// js 75029:u
+message GetTotalPaidAmountResponse {
+  int64 total_paid_amount = 1;
+  int32 creator_user_id = 2;
+}
+
+// js 75029:r
+message UserPayment {
+  int32 user_id = 1;
+  int64 payment_amount = 2;
+  int64 date = 3;
+}
+
+service CrowdFunding {
+  rpc GetParticipants(GetParticipantsRequest) returns (GetParticipantsResponse);
+  rpc GetTotalPaidAmount(GetTotalPaidAmountRequest) returns (GetTotalPaidAmountResponse);
+}

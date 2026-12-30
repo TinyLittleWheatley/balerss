@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package bale.ramz.v1;
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/ramz/v1;ramzv1";
+
+// js 82787:x
+message CheckPasswordRequest {
+  string password = 1;
+  int32 services_type = 2;
+}
+
+// js 82787:j
+message CheckPasswordResponse {
+  string token = 1;
+}
+
+// js 82787:D
+message CheckPasswordSetRequest {
+}
+
+// js 82787:L
+message CheckPasswordSetResponse {
+  bool has_set = 1;
+  bool is_session_authorized = 2;
+}
+
+// js 82787:k
+message DeletePasswordRequest {
+  int32 otp = 1;
+}
+
+// js 82787:S
+message DeletePasswordResponse {
+}
+
+// js 82787:N
+message ForgetPasswordRequest {
+}
+
+// js 82787:R
+message ForgetPasswordResponse {
+}
+
+// js 82787:A
+message SendOTPRequest {
+}
+
+// js 82787:C
+message SendOTPResponse {
+}
+
+// js 82787:v
+message SetPasswordRequest {
+  string password = 1;
+}
+
+// js 82787:y
+message SetPasswordResponse {
+}
+
+// js 82787:G
+message ValidateOTPRequest {
+  int32 otp = 1;
+  int32 services_type = 2;
+}
+
+// js 82787:$
+message ValidateOTPResponse {
+  bool otp_valid = 1;
+}
+
+service Ramz {
+  rpc CheckPassword(CheckPasswordRequest) returns (CheckPasswordResponse);
+  rpc CheckPasswordSet(CheckPasswordSetRequest) returns (CheckPasswordSetResponse);
+  rpc DeletePassword(DeletePasswordRequest) returns (DeletePasswordResponse);
+  rpc ForgetPassword(ForgetPasswordRequest) returns (ForgetPasswordResponse);
+  rpc SendOTP(SendOTPRequest) returns (SendOTPResponse);
+  rpc SetPassword(SetPasswordRequest) returns (SetPasswordResponse);
+  rpc ValidateOTP(ValidateOTPRequest) returns (ValidateOTPResponse);
+}

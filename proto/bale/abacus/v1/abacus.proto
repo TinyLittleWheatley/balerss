@@ -1,0 +1,139 @@
+syntax = "proto3";
+
+package bale.abacus.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/abacus/v1;abacusv1";
+
+// js 77108:nC
+message Container {
+  int64 rid = 1;
+  int64 date = 2;
+  repeated .bale.common.Reaction reactions = 3;
+}
+
+// js 79002:w
+message EnableShowReactionFlagRequest {
+}
+
+// js 79002:u
+message GetMessageReactionsListRequest {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  string code = 4;
+  int32 page = 5;
+  int32 limit = 6;
+}
+
+// js 79002:f
+message GetMessageReactionsListResponse {
+  repeated UserReaction user_reactions = 1;
+}
+
+// js 79002:g
+message GetMessagesReactionsRequest {
+  .bale.common.Participant peer = 1;
+  repeated .bale.common.MessageId mids = 2;
+  .bale.common.Participant origin_peer = 3;
+  repeated .bale.common.MessageId origin_mids = 4;
+  int32 source = 5;
+}
+
+// js 79002:b
+message GetMessagesReactionsResponse {
+  repeated Container containers = 1;
+}
+
+// js 79002:m
+message GetMessagesViewsRequest {
+  .bale.common.Participant peer = 1;
+  repeated .bale.common.MessageId mids = 2;
+  bool increment = 3;
+  repeated .bale.common.MessageId correct_mids = 4;
+  int32 source = 5;
+}
+
+// js 79002:y
+message GetMessagesViewsResponse {
+  repeated GetMessagesViewsResponseContainer containers = 1;
+}
+
+// js 77108:nN
+message GetMessagesViewsResponseContainer {
+  .bale.common.MessageId m_id = 1;
+  .bale.common.Date views = 2;
+}
+
+// js 79002:I
+message GetShowReactionFlagRequest {
+}
+
+// js 79002:j
+message GetShowReactionFlagResponse {
+  int32 user_id = 1;
+  bool is_enable = 2;
+}
+
+// js 79002:h
+message LoadReactionsRequest {
+  .bale.common.Participant peer = 1;
+  repeated .bale.common.MessageId mids = 2;
+  bool ignore_count_views = 3;
+}
+
+// js 79002:k
+message LoadReactionsResponse {
+  repeated Container containers = 1;
+}
+
+// js 79002:C
+message MessageReactionsReadRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 79002:p
+message MessageRemoveReactionRequest {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  string code = 3;
+  int64 date = 4;
+  int32 source = 5;
+}
+
+// js 79002:c
+message MessageSetReactionRequest {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  string code = 3;
+  int64 date = 4;
+  int32 source = 5;
+}
+
+// js 79002:v
+message SeqReactionsState {
+  int32 seq = 1;
+  repeated .bale.common.Reaction reactions = 2;
+  bytes state = 3;
+}
+
+// js 79002:l
+message UserReaction {
+  int32 user_id = 1;
+  string code = 2;
+  int64 reaction_time = 3;
+}
+
+service Abacus {
+  rpc EnableShowReactionFlag(EnableShowReactionFlagRequest) returns (.bale.common.Empty);
+  rpc GetMessageReactionsList(GetMessageReactionsListRequest) returns (GetMessageReactionsListResponse);
+  rpc GetMessagesReactions(GetMessagesReactionsRequest) returns (GetMessagesReactionsResponse);
+  rpc GetMessagesViews(GetMessagesViewsRequest) returns (GetMessagesViewsResponse);
+  rpc GetShowReactionFlag(GetShowReactionFlagRequest) returns (GetShowReactionFlagResponse);
+  rpc LoadReactions(LoadReactionsRequest) returns (LoadReactionsResponse);
+  rpc MessageReactionsRead(MessageReactionsReadRequest) returns (.bale.common.Empty);
+  rpc MessageRemoveReaction(MessageRemoveReactionRequest) returns (SeqReactionsState);
+  rpc MessageSetReaction(MessageSetReactionRequest) returns (SeqReactionsState);
+}

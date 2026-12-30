@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package bale.recommender.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/recommender/v1;recommenderv1";
+
+// js 90902:u
+message GetChannelRecommendationsRequest {
+}
+
+// js 90902:p
+message GetChannelRecommendationsResponse {
+  repeated .bale.common.GroupPeer channels = 1;
+}
+
+// js 90902:b
+message GetGroupsRecommendationRequest {
+  int32 source = 1;
+}
+
+// js 90902:w
+message GetGroupsRecommendationResponse {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 90902:m
+message GetRelatedChannelsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 90902:g
+message GetRelatedChannelsResponse {
+  repeated RelatedChannel related_channels = 1;
+}
+
+// js 90902:v
+message GetRelatedGroupsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 90902:x
+message GetRelatedGroupsResponse {
+  repeated RelatedGroup related_groups = 1;
+}
+
+// js 90902:h
+message RelatedChannel {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 90902:y
+message RelatedGroup {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+service Recommender {
+  rpc GetChannelRecommendations(GetChannelRecommendationsRequest) returns (GetChannelRecommendationsResponse);
+  rpc GetGroupsRecommendation(GetGroupsRecommendationRequest) returns (GetGroupsRecommendationResponse);
+  rpc GetRelatedChannels(GetRelatedChannelsRequest) returns (GetRelatedChannelsResponse);
+  rpc GetRelatedGroups(GetRelatedGroupsRequest) returns (GetRelatedGroupsResponse);
+}

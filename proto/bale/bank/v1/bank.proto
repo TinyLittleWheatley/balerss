@@ -1,0 +1,252 @@
+syntax = "proto3";
+
+package bale.bank.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/bank/v1;bankv1";
+
+// js 23439:x
+message BuyFastChargeRequest {
+  int64 amount = 1;
+  google.protobuf.StringValue phone_number = 2;
+  int32 operator = 3;
+  int32 charge_type = 4;
+}
+
+// js 23439:G
+message BuyFastChargeResponse {
+  int64 transaction_date = 1;
+  string refrence_number = 2;
+  google.protobuf.StringValue pin = 3;
+  google.protobuf.StringValue serial = 4;
+}
+
+// js 23439:F
+message GetCardRemainRequest {
+  string card_number = 1;
+  string cvv2 = 2;
+  string expire_date = 3;
+  string pin2 = 4;
+}
+
+// js 23439:K
+message GetCardRemainResponse {
+  string current_balance_amount = 1;
+  string available_balance_amount = 2;
+}
+
+// js 23439:f
+message GetCardTransferTokenRequest {
+  google.protobuf.Int32Value peer_user_id = 1;
+  .bale.common.Date msg_rid = 2;
+  google.protobuf.StringValue description = 3;
+}
+
+// js 23439:p
+message GetCardTransferTokenResponse {
+  string request_end_point = 1;
+  string token = 2;
+  google.protobuf.StringValue dest_card_no = 3;
+}
+
+// js 23439:O
+message GetOTPTokenRequest {
+  string card_number_starting_six = 1;
+}
+
+// js 23439:M
+message GetOTPTokenResponse {
+  string request_end_point = 1;
+  string token = 2;
+}
+
+// js 23439:q
+message GetOTPTokenV2Request {
+  .bale.common.Peer message_peer = 1;
+  int64 msg_rid = 2;
+  int64 msg_date = 3;
+  google.protobuf.Int32Value peer_user_id = 4;
+  string card_number_starting_six = 5;
+}
+
+// js 23439:U
+message GetOTPTokenV2Response {
+  string request_end_point = 1;
+  string token = 2;
+}
+
+// js 23439:B
+message GetOrganizationPaymentTokenRequest {
+  string organization_id = 1;
+  string invoice_id = 2;
+  int64 amount = 3;
+}
+
+// js 23439:z
+message GetOrganizationPaymentTokenResponse {
+  string token = 1;
+  string bill_holder_name = 2;
+  double amount = 3;
+}
+
+// js 23439:S
+message GetPSProxyPaymentTokenRequest {
+  int64 payment_amount = 1;
+  .bale.common.Msg msg = 2;
+  google.protobuf.StringValue description = 3;
+}
+
+// js 23439:V
+message GetPSProxyPaymentTokenResponse {
+  string endpoint = 1;
+  string token = 2;
+}
+
+// js 23439:j
+message GetPSProxyTokenRequest {
+}
+
+// js 23439:C
+message GetPSProxyTokenResponse {
+  string endpoint = 1;
+  string token = 2;
+}
+
+// js 23439:v
+message GetPayMoneyRequestTokenRequest {
+  .bale.common.Peer message_peer = 1;
+  int64 msg_rid = 2;
+  int64 msg_date = 3;
+  int32 recipient = 4;
+  google.protobuf.StringValue description = 5;
+}
+
+// js 23439:h
+message GetPayMoneyRequestTokenResponse {
+  string request_end_point = 1;
+  string token = 2;
+}
+
+// js 23439:D
+message GetPaymentTokenRequest {
+  .bale.common.Msg msg = 1;
+  google.protobuf.StringValue description = 2;
+  google.protobuf.Int32Value amount = 3;
+}
+
+// js 23439:N
+message GetPaymentTokenResponse {
+  string token = 1;
+  string endpoint = 2;
+  google.protobuf.StringValue terminal_id = 3;
+  google.protobuf.StringValue card_acq_id = 4;
+  .bale.common.Date order_id = 5;
+}
+
+// js 23439:m
+message GetPayvandCardListRequest {
+}
+
+// js 23439:y
+message GetPayvandCardListResponse {
+  repeated PayvandCard payvand_cards = 1;
+}
+
+// js 23439:w
+message GetPayvandCardRequest {
+  string index = 1;
+}
+
+// js 23439:I
+message GetPayvandCardResponse {
+  string card = 1;
+}
+
+// js 23439:E
+message GetRecentChargesRequest {
+}
+
+// js 23439:A
+message GetRecentChargesResponse {
+  repeated RecentCharge recent_charges = 1;
+}
+
+// js 23439:g
+message GetRemainTokenRequest {
+  string card_number_starting_six = 1;
+}
+
+// js 23439:b
+message GetRemainTokenResponse {
+  string request_end_point = 1;
+  string token = 2;
+}
+
+// js 23439:P
+message GetSadadPSPPaymentTokenRequest {
+  .bale.common.Msg msg = 1;
+  int64 payment_amount = 2;
+  google.protobuf.StringValue description = 3;
+}
+
+// js 23439:T
+message GetSadadPSPPaymentTokenResponse {
+  string endpoint = 1;
+  string token = 2;
+  string terminal_id = 3;
+  string merchant_code = 4;
+}
+
+// js 23439:W
+message GetTokenInvoiceRequest {
+  int32 service = 1;
+}
+
+// js 23439:_
+message GetTokenInvoiceResponse {
+  string endpoint = 1;
+  string token = 2;
+}
+
+// js 23439:L
+message GrantBankiAccessRequest {
+  .bale.common.UserPeer bot = 1;
+  string service_key = 2;
+}
+
+// js 34959:@or
+message PayvandCard {
+  string index = 1;
+  string bank_code = 2;
+  string last4_digit = 3;
+}
+
+// js 34959:@UQ
+message RecentCharge {
+  int64 amount = 1;
+  google.protobuf.StringValue phone_no = 2;
+  int32 operator = 3;
+  int32 charge_type = 4;
+}
+
+service Bank {
+  rpc BuyFastCharge(BuyFastChargeRequest) returns (BuyFastChargeResponse);
+  rpc GetCardRemain(GetCardRemainRequest) returns (GetCardRemainResponse);
+  rpc GetCardTransferToken(GetCardTransferTokenRequest) returns (GetCardTransferTokenResponse);
+  rpc GetOTPToken(GetOTPTokenRequest) returns (GetOTPTokenResponse);
+  rpc GetOTPTokenV2(GetOTPTokenV2Request) returns (GetOTPTokenV2Response);
+  rpc GetOrganizationPaymentToken(GetOrganizationPaymentTokenRequest) returns (GetOrganizationPaymentTokenResponse);
+  rpc GetPSProxyPaymentToken(GetPSProxyPaymentTokenRequest) returns (GetPSProxyPaymentTokenResponse);
+  rpc GetPSProxyToken(GetPSProxyTokenRequest) returns (GetPSProxyTokenResponse);
+  rpc GetPayMoneyRequestToken(GetPayMoneyRequestTokenRequest) returns (GetPayMoneyRequestTokenResponse);
+  rpc GetPaymentToken(GetPaymentTokenRequest) returns (GetPaymentTokenResponse);
+  rpc GetPayvandCard(GetPayvandCardRequest) returns (GetPayvandCardResponse);
+  rpc GetPayvandCardList(GetPayvandCardListRequest) returns (GetPayvandCardListResponse);
+  rpc GetRecentCharges(GetRecentChargesRequest) returns (GetRecentChargesResponse);
+  rpc GetRemainToken(GetRemainTokenRequest) returns (GetRemainTokenResponse);
+  rpc GetSadadPSPPaymentToken(GetSadadPSPPaymentTokenRequest) returns (GetSadadPSPPaymentTokenResponse);
+  rpc GetTokenInvoice(GetTokenInvoiceRequest) returns (GetTokenInvoiceResponse);
+  rpc GrantBankiAccess(GrantBankiAccessRequest) returns (.bale.common.Empty);
+}

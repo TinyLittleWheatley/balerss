@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package bale.report.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/report/v1;reportv1";
+
+// js 37155:w
+message MessageReport {
+  .bale.common.ExPeer peer = 1;
+  repeated .bale.common.MessageId mids = 2;
+}
+
+// js 37155:E
+message PeerReport {
+  int32 source = 1;
+  .bale.common.ExPeer peer = 2;
+}
+
+// js 63291:E
+message ReportDismissRequest {
+  .bale.common.ExPeer ex_peer = 2;
+}
+
+// js 63291:_
+message ReportInappropriateContentRequest {
+  ReportInappropriateContentRequestReport report = 1;
+}
+
+// js 37155:_
+message ReportInappropriateContentRequestReport {
+  int32 kind = 1;
+  string description = 2;
+  PeerReport peer_report = 101;
+  MessageReport message_report = 102;
+  StoryReport story_report = 103;
+}
+
+// js 37155:T
+message StoryReport {
+  repeated google.protobuf.StringValue story_id = 1;
+}
+
+service Report {
+  rpc ReportDismiss(ReportDismissRequest) returns (.bale.common.Empty);
+  rpc ReportInappropriateContent(ReportInappropriateContentRequest) returns (.bale.common.Empty);
+}

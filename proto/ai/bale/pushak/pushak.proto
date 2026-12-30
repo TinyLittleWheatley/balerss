@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package ai.bale.pushak;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/ai/bale/pushak;balepushak";
+
+// js 62411:th
+message ApnRegister {
+  string device_token = 1;
+  string vo_ip_device_token = 2;
+  int32 app_id = 3;
+  string bundle_id = 4;
+}
+
+// js 62411:tE
+message ApnUnregister {
+  string device_token = 1;
+  string vo_ip_device_token = 2;
+}
+
+// js 62411:tw
+message Config {
+  GlobalConfig global_config = 1;
+  PeerConfig peer_config = 2;
+}
+
+// js 62411:t_
+message FirebaseRegister {
+  string token = 1;
+}
+
+// js 62411:tT
+message GlobalConfig {
+  int32 type = 1;
+  bool enable = 2;
+}
+
+// js 62411:tI
+message PeerConfig {
+  .bale.common.ExPeer ex_peer = 1;
+  int32 type = 2;
+  bool enable = 3;
+}
+
+// js 62411:ts
+message Register {
+  RegisterWebRegister web_register = 1;
+  RegisterFirebaseRegister firebase_register = 2;
+  ApnRegister apn_register = 3;
+}
+
+// js 62411:td
+message RegisterFirebaseRegister {
+  string token = 1;
+  int64 project_id = 2;
+  .bale.common.Date expiration_time = 3;
+  bool is_web = 4;
+}
+
+// js 62411:tD
+message RegisterGooglePushRequest {
+  int64 project_id = 1;
+  string token = 2;
+}
+
+// js 62411:tj
+message RegisterPushRequest {
+  Register register = 1;
+  int32 push_version = 2;
+}
+
+// js 62411:tG
+message RegisterPushResponse {
+  bytes encryption_key = 1;
+}
+
+// js 62411:tc
+message RegisterWebRegister {
+  string endpoint = 1;
+  string auth = 2;
+  string p256dh = 3;
+  .bale.common.Date expiration_time = 4;
+}
+
+// js 62411:tW
+message SetConfigRequest {
+  Config config = 1;
+}
+
+// js 62411:tg
+message Unregister {
+  WebRegister web_register = 1;
+  FirebaseRegister firebase_register = 2;
+  ApnUnregister apn_unregister = 3;
+}
+
+// js 62411:tx
+message UnregisterAllPushCredentialsRequest {
+}
+
+// js 62411:tL
+message UnregisterGooglePushRequest {
+  string token = 1;
+}
+
+// js 62411:t$
+message UnregisterPushRequest {
+  Unregister unregister = 1;
+}
+
+// js 62411:tb
+message WebRegister {
+  string auth = 1;
+  string p256dh = 2;
+}
+
+service Push {
+  rpc RegisterGooglePush(RegisterGooglePushRequest) returns (.bale.common.Empty);
+  rpc RegisterPush(RegisterPushRequest) returns (RegisterPushResponse);
+  rpc SetConfig(SetConfigRequest) returns (.bale.common.Empty);
+  rpc UnregisterAllPushCredentials(UnregisterAllPushCredentialsRequest) returns (.bale.common.Empty);
+  rpc UnregisterGooglePush(UnregisterGooglePushRequest) returns (.bale.common.Empty);
+  rpc UnregisterPush(UnregisterPushRequest) returns (.bale.common.Empty);
+}

@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package bale.microbanki.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/microbanki/v1;microbankiv1";
+
+// js 72645:au
+message GetBamServiceTokenRequest {
+  int32 service = 1;
+}
+
+// js 72645:ap
+message GetBamServiceTokenResponse {
+  string endpoint = 1;
+  string token = 2;
+}
+
+// js 72645:as
+message GetMoneyRequestDetailsRequest {
+  .bale.common.Msg message = 1;
+}
+
+// js 72645:al
+message GetMoneyRequestDetailsResponse {
+  int64 total_amount = 1;
+  int32 pay_count = 2;
+  int64 last_pay_date = 3;
+  int32 response_type = 4;
+}
+
+// js 72645:ad
+message GetMoneyRequestPaymentListRequest {
+  .bale.common.Msg message = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 72645:ac
+message GetMoneyRequestPaymentListResponse {
+  repeated Payment payment = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+  int32 response_type = 3;
+  repeated .bale.common.UserPeer user_peers = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+}
+
+// js 34959:@W3
+message Payment {
+  int64 id = 1;
+  .bale.common.Peer receipt_peer = 2;
+  int64 receipt_random_id = 3;
+  int64 receipt_date = 4;
+  int64 trace_number = 5;
+  int64 amount = 6;
+  int64 date = 7;
+  int32 payer_user_id = 8;
+}
+
+service MicroBanki {
+  rpc GetBamServiceToken(GetBamServiceTokenRequest) returns (GetBamServiceTokenResponse);
+  rpc GetMoneyRequestDetails(GetMoneyRequestDetailsRequest) returns (GetMoneyRequestDetailsResponse);
+  rpc GetMoneyRequestPaymentList(GetMoneyRequestPaymentListRequest) returns (GetMoneyRequestPaymentListResponse);
+}

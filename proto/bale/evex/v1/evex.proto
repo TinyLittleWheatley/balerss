@@ -1,0 +1,167 @@
+syntax = "proto3";
+
+package bale.evex.v1;
+
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/evex/v1;evexv1";
+
+// js 84227:eT
+message Approval {
+  string text = 1;
+  int32 bank_type = 2;
+}
+
+// js 84227:ej
+message Currency {
+  int32 currency_type = 1;
+  repeated int32 available_amounts = 3;
+}
+
+// js 84227:lh
+message GetEvexCurrenciesListRequest {
+}
+
+// js 84227:lf
+message GetEvexCurrenciesListResponse {
+  repeated Currency currencies = 1;
+  int32 icms_wage = 2;
+}
+
+// js 84227:lg
+message GetEvexCurrencyPriceRequest {
+  int32 currency_type = 1;
+  int32 currency_amount = 2;
+  int32 reason = 3;
+  int32 country_code = 4;
+  string exit_date = 5;
+  string national_code = 6;
+  int32 delivery_station_type = 7;
+  string station_id = 8;
+  int32 bank_type = 9;
+}
+
+// js 84227:lx
+message GetEvexCurrencyPriceResponse {
+  int32 currency_rate = 1;
+  int32 order_id = 2;
+  int64 amount_to_pay = 3;
+  int64 rial_amount = 4;
+  int64 melli_wage = 5;
+  int64 ice_wage = 6;
+  int64 other_wages = 7;
+}
+
+// js 84227:ly
+message GetEvexPaymentTokenRequest {
+  int32 order_id = 1;
+}
+
+// js 84227:lb
+message GetEvexPaymentTokenResponse {
+  string token = 1;
+  string payment_gateway_prefix = 2;
+  string terminal_id = 3;
+}
+
+// js 84227:lu
+message GetListOfEvexDeliveryStationsRequest {
+  int32 delivery_station_type = 1;
+  int32 reason = 2;
+  string exit_date = 3;
+  int32 bank_type = 4;
+  google.protobuf.BoolValue should_return_capacity = 5;
+}
+
+// js 84227:lm
+message GetListOfEvexDeliveryStationsResponse {
+  repeated Station stations = 1;
+}
+
+// js 84227:lo
+message GetValidBanksRequest {
+  string national_code = 1;
+  google.protobuf.StringValue account_national_code = 2;
+}
+
+// js 84227:ll
+message GetValidBanksResponse {
+}
+
+// js 84227:lr
+message LoadEvexHistoryRequest {
+}
+
+// js 84227:li
+message LoadEvexHistoryResponse {
+  repeated Order orders = 1;
+  string approval_text = 2;
+}
+
+// js 84227:ew
+message NakhodaInfo {
+  string code = 1;
+  string national_code = 2;
+}
+
+// js 84227:eC
+message Order {
+  int32 currency_type = 1;
+  int64 currency_amount = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string national_code = 5;
+  string submit_time = 6;
+  string bale_order_id = 7;
+  string puya_order_id = 8;
+  Station station = 9;
+  string birth_date = 10;
+}
+
+// js 84227:eA
+message Station {
+  string name = 1;
+  string id = 2;
+  string address = 3;
+  int32 bank_type = 4;
+  string state_name = 5;
+  google.protobuf.Int32Value capacity = 6;
+}
+
+// js 84227:ls
+message VerifyUserEvexAuthorityRequest {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  string passport_code = 4;
+  string postal_code = 5;
+  string birth_date = 6;
+  string father_name = 7;
+  string sh_id = 8;
+  int32 bank_type = 9;
+}
+
+// js 84227:ld
+message VerifyUserEvexAuthorityResponse {
+  Approval approval = 1;
+}
+
+// js 84227:lc
+message VerifyUserEvexExtraInfoRequest {
+  NakhodaInfo nakhoda_info = 1;
+}
+
+// js 84227:lp
+message VerifyUserEvexExtraInfoResponse {
+}
+
+service Evex {
+  rpc GetEvexCurrenciesList(GetEvexCurrenciesListRequest) returns (GetEvexCurrenciesListResponse);
+  rpc GetEvexCurrencyPrice(GetEvexCurrencyPriceRequest) returns (GetEvexCurrencyPriceResponse);
+  rpc GetEvexPaymentToken(GetEvexPaymentTokenRequest) returns (GetEvexPaymentTokenResponse);
+  rpc GetListOfEvexDeliveryStations(GetListOfEvexDeliveryStationsRequest) returns (GetListOfEvexDeliveryStationsResponse);
+  rpc GetValidBanks(GetValidBanksRequest) returns (GetValidBanksResponse);
+  rpc LoadEvexHistory(LoadEvexHistoryRequest) returns (LoadEvexHistoryResponse);
+  rpc VerifyUserEvexAuthority(VerifyUserEvexAuthorityRequest) returns (VerifyUserEvexAuthorityResponse);
+  rpc VerifyUserEvexExtraInfo(VerifyUserEvexExtraInfoRequest) returns (VerifyUserEvexExtraInfoResponse);
+}

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package bale.shared_media.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/shared_media/v1;sharedmediav1";
+
+// js 77673:s4
+message GetActiveSharedMediaRequest {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 77673:s5
+message GetActiveSharedMediaResponse {
+}
+
+// js 77673:s2
+message LoadMediaRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.Date date = 2;
+  int32 content_type = 3;
+  int32 load_mode = 4;
+  int32 minimum_results = 5;
+}
+
+// js 77673:s3
+message LoadMediaResponse {
+  repeated MediaResult media_results = 1;
+}
+
+// js 77673:sQ
+message MediaResult {
+  .bale.common.ExPeer ex_peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  int32 sender_id = 4;
+  .bale.common.OriginalMessage content = 5;
+}
+
+service SharedMediaService {
+  rpc GetActiveSharedMedia(GetActiveSharedMediaRequest) returns (GetActiveSharedMediaResponse);
+  rpc LoadMedia(LoadMediaRequest) returns (LoadMediaResponse);
+}

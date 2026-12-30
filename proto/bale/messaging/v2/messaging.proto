@@ -1,0 +1,517 @@
+syntax = "proto3";
+
+package bale.messaging.v2;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/messaging/v2;messagingv2";
+
+// js 18913:C
+message ArchiveDialogsRequest {
+  repeated .bale.common.ExPeer ex_peers = 1;
+}
+
+// js 18913:I
+message ClearChatRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 18913:eV
+message ClearTopicRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId topic_id = 2;
+}
+
+// js 77108:nA
+message Container {
+  int64 rid = 1;
+  int64 date = 2;
+  .bale.common.RepliesInfo replies_info = 3;
+}
+
+// js 18913:$
+message CreateFolderRequest {
+  string name = 1;
+  repeated .bale.common.ExPeer peers = 2;
+}
+
+// js 18913:ee
+message CreateFolderResponse {
+  int32 folder_id = 1;
+  int32 index = 2;
+  repeated .bale.common.ExPeer unread_peers = 3;
+}
+
+// js 18913:en
+message CreateReservedFolderRequest {
+  int32 folder_id = 1;
+}
+
+// js 18913:ei
+message CreateReservedFolderResponse {
+  int32 index = 1;
+  repeated .bale.common.ExPeer unread_peers = 2;
+}
+
+// js 18913:p
+message CreateThreadRequest {
+  .bale.common.OutPeer peer = 1;
+  int64 date = 2;
+  int64 random_id = 3;
+  string title = 4;
+}
+
+// js 18913:v
+message CreateThreadResponse {
+  int32 thread_id = 1;
+}
+
+// js 18913:eb
+message CreateTopicRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  string title = 2;
+  int64 rid = 3;
+  string emoji = 4;
+}
+
+// js 18913:em
+message CreateTopicResponse {
+  .bale.common.MessageId topic_id = 1;
+}
+
+// js 18913:j
+message DeleteChatRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 18913:ed
+message DeleteFolderRequest {
+  int32 folder_id = 1;
+}
+
+// js 18913:eS
+message DeleteTopicRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId topic_id = 2;
+}
+
+// js 18913:ea
+message EditFolderRequest {
+  int32 folder_id = 1;
+  string name = 2;
+  repeated .bale.common.ExPeer added_peers = 3;
+  repeated .bale.common.ExPeer deleted_peers = 4;
+}
+
+// js 18913:ec
+message EditFolderResponse {
+  repeated .bale.common.ExPeer unread_peers = 1;
+}
+
+// js 18913:ey
+message EditTopicRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId topic_id = 2;
+  string title = 3;
+  string emoji = 4;
+  int32 state = 5;
+  int64 rid = 7;
+}
+
+// js 18913:ef
+message FetchProtectedMessageRequest {
+  .bale.common.OutPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 18913:ep
+message FetchProtectedMessageResponse {
+  .bale.common.Pin history = 1;
+}
+
+// js 18913:g
+message ForwardMessagesRequest {
+  .bale.common.OutPeer peer = 1;
+  repeated int64 rid = 2;
+  repeated .bale.common.RepliedMessage forwarded_messages = 3;
+  .bale.common.Date grouped_id = 4;
+  bool hide_sender = 5;
+  .bale.common.MessageId thread_id = 6;
+}
+
+// js 18913:z
+message GetDiscussionMessageRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 18913:D
+message GetDiscussionMessageResponse {
+  .bale.common.Pin discussion_message = 1;
+}
+
+// js 18913:A
+message GetMessagesRepliesInfoRequest {
+  .bale.common.ExPeer peer = 1;
+  repeated .bale.common.MessageId mids = 2;
+}
+
+// js 18913:x
+message GetMessagesRepliesInfoResponse {
+  repeated Container containers = 1;
+}
+
+// js 18913:ej
+message GetTopicByIDRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  .bale.common.MessageId topic_id = 2;
+}
+
+// js 18913:eC
+message GetTopicByIDResponse {
+  .bale.common.Topic topic = 1;
+}
+
+// js 18913:ew
+message GetTopicsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  int64 min_date = 2;
+  int32 limit = 3;
+}
+
+// js 18913:eI
+message GetTopicsResponse {
+  repeated .bale.common.Topic topics = 1;
+}
+
+// js 18913:O
+message LoadDialogsRequest {
+  int64 min_date = 1;
+  int32 limit = 2;
+  repeated int32 optimizations = 3;
+  int32 dialog_type = 4;
+  bool exclude_pinned_dialogs = 5;
+  int32 archive_filter = 6;
+}
+
+// js 18913:M
+message LoadDialogsResponse {
+  repeated .bale.common.Group groups = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.Dialog dialogs = 3;
+  repeated .bale.common.UserPeer user_peers = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+}
+
+// js 18913:eu
+message LoadFolderDialogsRequest {
+  int64 min_date = 1;
+  int32 limit = 2;
+  int32 folder_id = 3;
+  int32 archive_filter = 4;
+}
+
+// js 18913:el
+message LoadFolderDialogsResponse {
+  repeated .bale.common.Dialog dialogs = 1;
+}
+
+// js 18913:et
+message LoadFoldersRequest {
+  bool include_muted_unread_peers = 1;
+  bool is_new_user = 2;
+}
+
+// js 18913:eo
+message LoadFoldersResponse {
+  repeated .bale.common.Folder folders = 1;
+  repeated UnreadPeer unread_peers = 2;
+}
+
+// js 18913:R
+message LoadGroupedDialogsRequest {
+  repeated int32 optimizations = 1;
+  int32 archive_filter = 2;
+}
+
+// js 18913:q
+message LoadGroupedDialogsResponse {
+  repeated .bale.common.LoadGroupedDialogsResponseDialog dialogs = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.Group groups = 3;
+  google.protobuf.BoolValue show_archived = 4;
+  google.protobuf.BoolValue show_invite = 5;
+  repeated .bale.common.UserPeer user_peers = 6;
+  repeated .bale.common.GroupPeer group_peers = 7;
+}
+
+// js 18913:P
+message LoadHistoryRequest {
+  .bale.common.Participant peer = 1;
+  int64 date = 2;
+  int32 load_mode = 4;
+  int32 limit = 5;
+  repeated int32 optimizations = 6;
+}
+
+// js 18913:T
+message LoadHistoryResponse {
+  repeated .bale.common.Pin history = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.UserPeer user_peers = 3;
+  repeated .bale.common.Group groups = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+  bool reactions_filled = 6;
+}
+
+// js 18913:U
+message LoadPeerDialogsRequest {
+  repeated .bale.common.Participant peers = 1;
+}
+
+// js 18913:B
+message LoadPeerDialogsResponse {
+  repeated .bale.common.Dialog dialogs = 1;
+  repeated .bale.common.Group groups = 2;
+  repeated .bale.common.User users = 3;
+  repeated .bale.common.UserPeer user_peers = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+}
+
+// js 18913:ek
+message LoadPeersRequest {
+}
+
+// js 18913:eg
+message LoadPeersResponse {
+  repeated Peer peers = 2;
+}
+
+// js 18913:K
+message LoadPinnedDialogsRequest {
+  int32 folder_id = 1;
+}
+
+// js 18913:W
+message LoadPinnedDialogsResponse {
+  repeated .bale.common.Dialog dialogs = 1;
+}
+
+// js 18913:J
+message LoadPinnedMessagesRequest {
+  .bale.common.ExPeer peer = 1;
+}
+
+// js 18913:Y
+message LoadPinnedMessagesResponse {
+  repeated .bale.common.Pin pinned_messages = 1;
+}
+
+// js 18913:N
+message LoadRepliesRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId thread_id = 2;
+  int64 date = 3;
+  int32 load_mode = 4;
+  int32 limit = 5;
+}
+
+// js 18913:E
+message LoadRepliesResponse {
+  repeated .bale.common.Pin history = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.UserPeer user_peers = 3;
+}
+
+// js 18913:eh
+message MarkDialogsAsReadRequest {
+  repeated .bale.common.ExPeer peers = 1;
+}
+
+// js 18913:ev
+message MarkDialogsAsUnreadRequest {
+  repeated .bale.common.ExPeer peers = 1;
+}
+
+// js 18913:F
+message MentionReadRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+}
+
+// js 18913:y
+message MessageReadRequest {
+  .bale.common.Participant peer = 1;
+  int64 date = 2;
+  .bale.common.ExPeer ex_peer = 3;
+}
+
+// js 18913:m
+message MessageReceivedRequest {
+  .bale.common.Participant peer = 1;
+  int64 date = 2;
+}
+
+// js 77108:rp
+message Peer {
+  .bale.common.ExPeer peer = 1;
+  int64 last_message_date = 2;
+}
+
+// js 18913:G
+message PinDialogsRequest {
+  repeated .bale.common.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+// js 18913:L
+message PinDialogsResponse {
+  repeated .bale.common.Dialog dialogs = 1;
+  repeated .bale.common.ExPeer peers = 2;
+}
+
+// js 18913:Q
+message PinMessageRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+  bool just_mine = 3;
+}
+
+// js 18913:eT
+message PinTopicsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  repeated .bale.common.MessageId topic_ids = 2;
+}
+
+// js 18913:eO
+message PinTopicsResponse {
+  repeated .bale.common.MessageId topic_ids = 1;
+}
+
+// js 18913:er
+message ReorderFoldersRequest {
+}
+
+// js 18913:es
+message ReorderFoldersResponse {
+}
+
+// js 18913:Z
+message ReorderPinnedDialogsRequest {
+  repeated .bale.common.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+// js 18913:X
+message ReorderPinnedDialogsResponse {
+  repeated .bale.common.Dialog dialogs = 1;
+  repeated .bale.common.ExPeer peers = 2;
+}
+
+// js 18913:eR
+message ReorderPinnedTopicsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  repeated .bale.common.MessageId topic_ids = 2;
+}
+
+// js 18913:eq
+message ReorderPinnedTopicsResponse {
+  repeated .bale.common.MessageId topic_ids = 1;
+}
+
+// js 18913:eP
+message SetTopicsViewRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  int32 topics_view = 2;
+}
+
+// js 18913:S
+message UnArchiveDialogsRequest {
+  repeated .bale.common.ExPeer ex_peers = 1;
+}
+
+// js 18913:H
+message UnPinMessagesRequest {
+  .bale.common.ExPeer peer = 1;
+  repeated .bale.common.MessageId message_ids = 2;
+  bool all = 3;
+}
+
+// js 18913:_
+message UnpinDialogsRequest {
+  repeated .bale.common.ExPeer peers = 1;
+  int32 folder_id = 2;
+}
+
+// js 18913:eM
+message UnpinTopicsRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  repeated .bale.common.MessageId topic_ids = 2;
+}
+
+// js 77108:rf
+message UnreadPeer {
+  .bale.common.ExPeer peer = 1;
+  int64 last_message_date = 2;
+  bool is_muted = 3;
+  bool marked_as_unread = 4;
+}
+
+// js 18913:b
+message UpdateMessageRequest {
+  .bale.common.Participant peer = 1;
+  int64 rid = 2;
+  .bale.common.OriginalMessage updated_message = 3;
+}
+
+service Messaging {
+  rpc ArchiveDialogs(ArchiveDialogsRequest) returns (.bale.common.Empty);
+  rpc ClearChat(ClearChatRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc ClearTopic(ClearTopicRequest) returns (.bale.common.Empty);
+  rpc CreateFolder(CreateFolderRequest) returns (CreateFolderResponse);
+  rpc CreateReservedFolder(CreateReservedFolderRequest) returns (CreateReservedFolderResponse);
+  rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse);
+  rpc CreateTopic(CreateTopicRequest) returns (CreateTopicResponse);
+  rpc DeleteChat(DeleteChatRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc DeleteFolder(DeleteFolderRequest) returns (.bale.common.Empty);
+  rpc DeleteMessage(.bale.common.DeleteMessageRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc DeleteTopic(DeleteTopicRequest) returns (.bale.common.Empty);
+  rpc EditFolder(EditFolderRequest) returns (EditFolderResponse);
+  rpc EditTopic(EditTopicRequest) returns (.bale.common.Empty);
+  rpc FetchProtectedMessage(FetchProtectedMessageRequest) returns (FetchProtectedMessageResponse);
+  rpc ForwardMessages(ForwardMessagesRequest) returns (.bale.common.SeqDateState);
+  rpc GetDiscussionMessage(GetDiscussionMessageRequest) returns (GetDiscussionMessageResponse);
+  rpc GetMessagesRepliesInfo(GetMessagesRepliesInfoRequest) returns (GetMessagesRepliesInfoResponse);
+  rpc GetTopicByID(GetTopicByIDRequest) returns (GetTopicByIDResponse);
+  rpc GetTopics(GetTopicsRequest) returns (GetTopicsResponse);
+  rpc LoadDialogs(LoadDialogsRequest) returns (LoadDialogsResponse);
+  rpc LoadFolderDialogs(LoadFolderDialogsRequest) returns (LoadFolderDialogsResponse);
+  rpc LoadFolders(LoadFoldersRequest) returns (LoadFoldersResponse);
+  rpc LoadGroupedDialogs(LoadGroupedDialogsRequest) returns (LoadGroupedDialogsResponse);
+  rpc LoadHistory(LoadHistoryRequest) returns (LoadHistoryResponse);
+  rpc LoadPeerDialogs(LoadPeerDialogsRequest) returns (LoadPeerDialogsResponse);
+  rpc LoadPeers(LoadPeersRequest) returns (LoadPeersResponse);
+  rpc LoadPinnedDialogs(LoadPinnedDialogsRequest) returns (LoadPinnedDialogsResponse);
+  rpc LoadPinnedMessages(LoadPinnedMessagesRequest) returns (LoadPinnedMessagesResponse);
+  rpc LoadReplies(LoadRepliesRequest) returns (LoadRepliesResponse);
+  rpc MarkDialogsAsRead(MarkDialogsAsReadRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc MarkDialogsAsUnread(MarkDialogsAsUnreadRequest) returns (.bale.common.SeqStateSeqBig);
+  rpc MentionRead(MentionReadRequest) returns (.bale.common.Empty);
+  rpc MessageRead(MessageReadRequest) returns (.bale.common.Empty);
+  rpc MessageReceived(MessageReceivedRequest) returns (.bale.common.Empty);
+  rpc PinDialogs(PinDialogsRequest) returns (PinDialogsResponse);
+  rpc PinMessage(PinMessageRequest) returns (.bale.common.Empty);
+  rpc PinTopics(PinTopicsRequest) returns (PinTopicsResponse);
+  rpc ReorderFolders(ReorderFoldersRequest) returns (ReorderFoldersResponse);
+  rpc ReorderPinnedDialogs(ReorderPinnedDialogsRequest) returns (ReorderPinnedDialogsResponse);
+  rpc ReorderPinnedTopics(ReorderPinnedTopicsRequest) returns (ReorderPinnedTopicsResponse);
+  rpc SendMessage(.bale.common.SendMessageRequest) returns (.bale.common.SeqDateState);
+  rpc SendMultiMediaMessage(.bale.common.SendMultiMediaMessageRequest) returns (.bale.common.SeqDateState);
+  rpc SetTopicsView(SetTopicsViewRequest) returns (.bale.common.Empty);
+  rpc UnArchiveDialogs(UnArchiveDialogsRequest) returns (.bale.common.Empty);
+  rpc UnPinMessages(UnPinMessagesRequest) returns (.bale.common.Empty);
+  rpc UnpinDialogs(UnpinDialogsRequest) returns (.bale.common.Empty);
+  rpc UnpinTopics(UnpinTopicsRequest) returns (.bale.common.Empty);
+  rpc UpdateMessage(UpdateMessageRequest) returns (.bale.common.SeqDateState);
+}

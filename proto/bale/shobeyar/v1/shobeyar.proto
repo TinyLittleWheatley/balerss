@@ -1,0 +1,364 @@
+syntax = "proto3";
+
+package bale.shobeyar.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/shobeyar/v1;shobeyarv1";
+
+// js 58888:j
+message AccountCardServices {
+  string account_number = 1;
+  string card_number = 2;
+  repeated int32 services = 3;
+  string statement_from = 4;
+  string statement_to = 5;
+  string current_mobile = 6;
+  string new_mobile = 7;
+  string current_address = 8;
+  string new_address = 9;
+  bool information_confirmed = 10;
+}
+
+// js 58888:I
+message AccountWithdrawal {
+  string iban = 1;
+  string amount_rial = 2;
+  string father_name = 3;
+  string address = 4;
+  string postal_code = 5;
+  bool information_confirmed = 6;
+}
+
+// js 58888:y
+message Branch {
+  string code = 1;
+  string name = 2;
+}
+
+// js 53835:N
+message CancelRequestRequest {
+  string tracking_code = 1;
+}
+
+// js 53835:k
+message CancelRequestResponse {
+  Request request = 1;
+}
+
+// js 58888:w
+message CardWithdrawal {
+  string card_number = 1;
+  string amount_rial = 2;
+  string father_name = 3;
+  string address = 4;
+  string postal_code = 5;
+  bool information_confirmed = 6;
+  string owner_name = 7;
+}
+
+// js 58888:D
+message CashDeposit {
+  string destination_account = 1;
+  string destination_card = 2;
+  string amount_rial = 3;
+  string payer_name = 4;
+  string payer_national_code = 5;
+  string deposit_id = 6;
+  string reason = 7;
+  string address = 8;
+  bool information_confirmed = 9;
+  string destination_owner_name = 10;
+}
+
+// js 58888:T
+message Cheque {
+  string number = 1;
+  string amount_rial = 2;
+  string date = 3;
+  string bank = 4;
+}
+
+// js 58888:k
+message ChequeCollection {
+  string destination_account = 1;
+  string destination_iban = 2;
+  string owner_name = 3;
+  bool information_confirmed = 4;
+  repeated Cheque cheques = 5;
+}
+
+// js 58888:@Go
+message Counts {
+  int32 active = 1;
+  int32 done = 2;
+  int32 cancelled = 3;
+  int32 expired = 4;
+}
+
+// js 53835:H
+message GetBranchRequestRequest {
+  string tracking_code = 1;
+}
+
+// js 53835:q
+message GetBranchRequestResponse {
+  GetBranchRequestResponseRequest request = 1;
+}
+
+// js 58888:@K0
+message GetBranchRequestResponseRequest {
+  Item item = 1;
+  Branch branch = 2;
+  string national_code = 3;
+  string birth_date = 4;
+  int32 cancel_reason = 5;
+  CashDeposit cash_deposit = 6;
+  ChequeCollection cheque_collection = 7;
+  Satna satna = 8;
+  CardWithdrawal card_withdrawal = 9;
+  AccountWithdrawal account_withdrawal = 10;
+  AccountCardServices account_card_services = 11;
+  repeated Inquiry inquiries = 12;
+  repeated int32 warnings = 13;
+  int64 done_at = 14;
+  repeated int64 printed_at = 15;
+  bool can_mark_done = 16;
+  int32 mark_done_blocked = 17;
+  bool can_print = 18;
+  int32 print_blocked = 19;
+}
+
+// js 53835:v
+message GetMyIdentityRequest {
+}
+
+// js 53835:A
+message GetMyIdentityResponse {
+  bool valid = 1;
+  string full_name = 2;
+  string national_code = 3;
+  string birth_date = 4;
+}
+
+// js 53835:j
+message GetMyRoleRequest {
+}
+
+// js 53835:I
+message GetMyRoleResponse {
+  int32 role = 1;
+  Branch branch = 2;
+}
+
+// js 53835:C
+message GetSubmitPreviewRequest {
+  string branch_code = 1;
+  int32 service = 2;
+}
+
+// js 53835:g
+message GetSubmitPreviewResponse {
+  string service_day = 1;
+  optional int64 remaining_cap_rial = 2;
+}
+
+// js 58888:@ac
+message Identity {
+  string full_name = 1;
+}
+
+// js 53835:S
+message InquireCardRequest {
+  string card_number = 1;
+  int32 role = 2;
+}
+
+// js 53835:E
+message InquireCardResponse {
+  repeated Owner owners = 1;
+  int32 decision = 2;
+}
+
+// js 53835:R
+message InquireIbanRequest {
+  string iban = 1;
+  int32 role = 2;
+}
+
+// js 53835:x
+message InquireIbanResponse {
+  repeated Owner owners = 1;
+  int32 decision = 2;
+  string account_number = 3;
+}
+
+// js 58888:H
+message Inquiry {
+  int32 kind = 1;
+  string number = 2;
+  int32 role = 3;
+  repeated Owner owners = 4;
+  int32 status = 5;
+  string account_number = 6;
+}
+
+// js 58888:U
+message Item {
+  string tracking_code = 1;
+  string applicant_name = 2;
+  int32 service = 3;
+  string amount_rial = 4;
+  int32 status = 5;
+  string service_day = 6;
+  int64 created_at = 7;
+  bool printed = 8;
+}
+
+// js 53835:w
+message ListBranchRequestsRequest {
+  string day = 1;
+  int32 status = 2;
+  .bale.common.PagingData paging = 3;
+}
+
+// js 53835:D
+message ListBranchRequestsResponse {
+  repeated Item requests = 1;
+  Counts counts = 2;
+  string day = 3;
+  bool has_more = 4;
+}
+
+// js 53835:O
+message ListMyRequestsRequest {
+}
+
+// js 53835:T
+message ListMyRequestsResponse {
+  repeated Request requests = 1;
+}
+
+// js 53835:M
+message MarkDoneRequest {
+  string tracking_code = 1;
+}
+
+// js 53835:V
+message MarkDoneResponse {
+  GetBranchRequestResponseRequest request = 1;
+}
+
+// js 58888:O
+message Owner {
+  string first_name = 1;
+  string last_name = 2;
+}
+
+// js 53835:L
+message RecordPrintRequest {
+  string tracking_code = 1;
+}
+
+// js 53835:Y
+message RecordPrintResponse {
+  GetBranchRequestResponseRequest request = 1;
+}
+
+// js 58888:@JL
+message Request {
+  string tracking_code = 1;
+  int32 status = 2;
+  Branch branch = 3;
+  int32 service = 4;
+  string service_day = 5;
+  string amount_rial = 6;
+  int32 cancel_reason = 7;
+  repeated Summary summary = 8;
+}
+
+// js 53835:m
+message ResolveBranchRequest {
+  string branch_code = 1;
+}
+
+// js 53835:f
+message ResolveBranchResponse {
+  Branch branch = 1;
+}
+
+// js 58888:N
+message Satna {
+  int32 customer_type = 1;
+  string amount_rial = 2;
+  string destination_iban = 3;
+  string source_iban = 4;
+  string reason = 5;
+  string source_account = 6;
+  string payment_id = 7;
+  repeated int32 accepted_clause_ids = 8;
+  string accepted_terms_version = 9;
+}
+
+// js 53835:B
+message SearchBranchRequestsRequest {
+  string query = 1;
+}
+
+// js 53835:U
+message SearchBranchRequestsResponse {
+  repeated Item requests = 1;
+}
+
+// js 53835:_
+message SubmitRequestRequest {
+  string idempotency_key = 1;
+  string branch_code = 2;
+  int32 service = 3;
+  CashDeposit cash_deposit = 4;
+  ChequeCollection cheque_collection = 5;
+  Satna satna = 6;
+  CardWithdrawal card_withdrawal = 7;
+  AccountWithdrawal account_withdrawal = 8;
+  AccountCardServices account_card_services = 9;
+}
+
+// js 53835:y
+message SubmitRequestResponse {
+  Request request = 1;
+}
+
+// js 58888:B
+message Summary {
+  string label = 1;
+  string value = 2;
+}
+
+// js 53835:p
+message VerifyIdentityRequest {
+  string national_code = 1;
+  string birth_date = 2;
+}
+
+// js 53835:b
+message VerifyIdentityResponse {
+  Identity identity = 1;
+}
+
+service Shobeyar {
+  rpc CancelRequest(CancelRequestRequest) returns (CancelRequestResponse);
+  rpc GetBranchRequest(GetBranchRequestRequest) returns (GetBranchRequestResponse);
+  rpc GetMyIdentity(GetMyIdentityRequest) returns (GetMyIdentityResponse);
+  rpc GetMyRole(GetMyRoleRequest) returns (GetMyRoleResponse);
+  rpc GetSubmitPreview(GetSubmitPreviewRequest) returns (GetSubmitPreviewResponse);
+  rpc InquireCard(InquireCardRequest) returns (InquireCardResponse);
+  rpc InquireIban(InquireIbanRequest) returns (InquireIbanResponse);
+  rpc ListBranchRequests(ListBranchRequestsRequest) returns (ListBranchRequestsResponse);
+  rpc ListMyRequests(ListMyRequestsRequest) returns (ListMyRequestsResponse);
+  rpc MarkDone(MarkDoneRequest) returns (MarkDoneResponse);
+  rpc RecordPrint(RecordPrintRequest) returns (RecordPrintResponse);
+  rpc ResolveBranch(ResolveBranchRequest) returns (ResolveBranchResponse);
+  rpc SearchBranchRequests(SearchBranchRequestsRequest) returns (SearchBranchRequestsResponse);
+  rpc SubmitRequest(SubmitRequestRequest) returns (SubmitRequestResponse);
+  rpc VerifyIdentity(VerifyIdentityRequest) returns (VerifyIdentityResponse);
+}

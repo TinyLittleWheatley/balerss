@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package bale.BankAccountPreferences.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/bankaccountpreferences/v1;bankaccountpreferencesv1";
+
+// js 79185:eh
+message Account {
+  string account_number = 1;
+  int32 yara_messaging_status = 2;
+}
+
+// js 79185:ex
+message ActivateYaraMessagingRequest {
+  string account_number = 1;
+}
+
+// js 79185:eb
+message EditPreferenceRequest {
+  Account preference = 1;
+}
+
+// js 79185:eA
+message GetMelliAccountsRequest {
+  string national_code = 1;
+}
+
+// js 79185:ej
+message GetMelliAccountsResponse {
+  repeated GetMelliAccountsResponseAccount accounts = 1;
+}
+
+// js 79185:em
+message GetMelliAccountsResponseAccount {
+  string account_number = 1;
+  string account_type = 2;
+}
+
+// js 79185:ev
+message GetPreferencesRequest {
+}
+
+// js 79185:ey
+message GetPreferencesResponse {
+  repeated Account accounts = 1;
+  bool has_national_code = 2;
+}
+
+service BankAccountPreferences {
+  rpc ActivateYaraMessaging(ActivateYaraMessagingRequest) returns (.bale.common.Empty);
+  rpc EditPreference(EditPreferenceRequest) returns (.bale.common.Empty);
+  rpc GetMelliAccounts(GetMelliAccountsRequest) returns (GetMelliAccountsResponse);
+  rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
+}

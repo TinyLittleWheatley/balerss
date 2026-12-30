@@ -1,0 +1,348 @@
+syntax = "proto3";
+
+package bale.ketf.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/ketf/v1;ketfv1";
+
+// js 45743:@pI
+message Answer {
+  string text = 1;
+  int32 type = 2;
+}
+
+// js 45743:@cC
+message Bot {
+  int32 user_id = 1;
+  string username = 2;
+  int32 score = 3;
+  string title = 4;
+}
+
+// js 45743:@KP
+message BotInfo {
+  repeated WebApp web_app = 2;
+  InlineMode inline_mode = 3;
+}
+
+// js 45743:h
+message BotInlineMediaResult {
+  .bale.common.FileLocation file = 1;
+  string mime_type = 2;
+  .bale.common.Ext extra = 3;
+  int32 file_size = 4;
+  string file_name = 5;
+  .bale.common.Thumb thumb = 6;
+}
+
+// js 45743:E
+message BotInlineMessage {
+  BotInlineMessageText bot_inline_message_text = 1;
+  BotInlineMessageMediaAuto bot_inline_message_media_auto = 2;
+}
+
+// js 45743:A
+message BotInlineMessageMediaAuto {
+  string caption = 1;
+}
+
+// js 45743:w
+message BotInlineMessageText {
+  string text = 1;
+}
+
+// js 45743:v
+message BotInlineResult {
+  string url = 1;
+}
+
+// js 45743:@g7
+message Disapproved {
+  int32 reason = 1;
+}
+
+// js 45743:@gp
+message Done {
+}
+
+// js 45743:@Zf
+message Gateway {
+}
+
+// js 45743:@ZQ
+message GatewayRedirect {
+  string payment_token = 1;
+  string payment_url = 2;
+}
+
+// js 15631:G
+message GetBotGroupPermissionsRequest {
+  int32 bot_user_id = 1;
+  int32 group_id = 2;
+}
+
+// js 15631:z
+message GetBotGroupPermissionsResponse {
+  bool has_access_to_messages = 1;
+}
+
+// js 15631:U
+message GetBotInfoRequest {
+  int32 bot_user_id = 1;
+}
+
+// js 15631:q
+message GetBotInfoResponse {
+  BotInfo bot_info = 1;
+}
+
+// js 15631:I
+message GetBotWhiteListRequest {
+  int32 bot_user_id = 1;
+}
+
+// js 15631:g
+message GetBotWhiteListResponse {
+  .bale.common.List list = 1;
+}
+
+// js 15631:B
+message GetBotsRequest {
+  Pagination pagination = 1;
+}
+
+// js 15631:V
+message GetBotsResponse {
+  int32 page_count = 1;
+  repeated Bot bots = 2;
+}
+
+// js 15631:O
+message GetInlineBotResultsRequest {
+  string query = 1;
+  .bale.common.Participant peer = 2;
+  int32 bot_user_id = 3;
+  string offset = 4;
+}
+
+// js 15631:T
+message GetInlineBotResultsResponse {
+  repeated Result results = 1;
+  .bale.common.Offset next_offset = 2;
+  .bale.common.Date query_id = 3;
+  bool is_gallery = 4;
+}
+
+// js 15631:D
+message GetPaymentDetailsRequest {
+  .bale.common.Msg purchase_message_id = 1;
+  InvoiceIdentifier invoice_identifier = 2;
+}
+
+// js 15631:C
+message GetPaymentDetailsResponse {
+  string title = 1;
+  int64 total_amount = 2;
+  repeated PaymentReceipt payments_history = 3;
+  Session session = 4;
+  Disapproved disapproved = 5;
+  string description = 6;
+  repeated LabeledPrice labeled_prices = 7;
+}
+
+// js 15631:w
+message GetUserContextRequest {
+  int32 bot_user_id = 1;
+}
+
+// js 15631:m
+message GetUserContextResponse {
+  int32 bot_user_id = 1;
+  int32 user_id = 2;
+  string nonce = 3;
+  string sign = 4;
+}
+
+// js 15631:j
+message GetWebappHashRequest {
+  int32 bot_user_id = 1;
+  string data = 2;
+}
+
+// js 15631:S
+message GetWebappHashResponse {
+  string hash = 1;
+  string query_id = 2;
+  int64 auth_date = 3;
+}
+
+// js 45743:T
+message InlineMode {
+  bool enabled = 1;
+  .bale.common.Offset placeholder = 2;
+}
+
+// js 45743:@zy
+message InvoiceIdentifier {
+  .bale.common.Participant peer = 1;
+  string invoice_id = 2;
+  int32 bot_id = 3;
+}
+
+// js 15631:M
+message InvokeCustomActionRequest {
+  string id = 1;
+  .bale.common.MessageId message_id = 2;
+  .bale.common.OutPeer peer = 3;
+  OpenDialogAction open_dialog_action = 4;
+  Done done = 5;
+}
+
+// js 15631:R
+message InvokeCustomActionResponse {
+}
+
+// js 45743:@v9
+message LabeledPrice {
+  string label = 1;
+  int64 price = 2;
+}
+
+// js 15631:P
+message MakePaymentRequest {
+  string payment_session_id = 1;
+  string payment_option_id = 2;
+  Wallet wallet = 3;
+  Gateway gateway = 4;
+}
+
+// js 15631:A
+message MakePaymentResponse {
+  GatewayRedirect gateway_redirect = 1;
+  PaymentReceipt payment_receipt = 2;
+}
+
+// js 45743:@ez
+message OpenDialogAction {
+  bool result = 1;
+}
+
+// js 45743:@jq
+message Pagination {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+// js 45743:m
+message PaymentOption {
+  string payment_option_id = 1;
+  int32 payment_type = 2;
+  PaymentOptionWallet wallet = 3;
+  PaymentOptionGateway gateway = 4;
+}
+
+// js 45743:M
+message PaymentOptionGateway {
+}
+
+// js 45743:y
+message PaymentOptionWallet {
+  int32 pocket_type = 1;
+}
+
+// js 45743:@hr
+message PaymentReceipt {
+  string track_code = 1;
+  int64 unix_date = 2;
+  google.protobuf.StringValue bot_message = 3;
+  int32 status = 4;
+}
+
+// js 45743:@L
+message Result {
+  int32 type = 1;
+  .bale.common.Offset title = 2;
+  .bale.common.Offset description = 3;
+  BotInlineMessage bot_inline_message = 8;
+  BotInlineResult bot_inline_result = 101;
+  BotInlineMediaResult bot_inline_media_result = 102;
+}
+
+// js 15631:b
+message SendAuthenticatedInlineCallBackDataRequest {
+  .bale.common.Msg template_message_id = 1;
+  google.protobuf.StringValue data = 2;
+}
+
+// js 15631:k
+message SendAuthenticatedInlineCallBackDataResponse {
+}
+
+// js 15631:f
+message SendInlineCallBackDataRequest {
+  .bale.common.Msg history_message_identifier = 1;
+  google.protobuf.StringValue data = 2;
+}
+
+// js 15631:p
+message SendInlineCallbackRequest {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+  google.protobuf.StringValue data = 3;
+}
+
+// js 15631:h
+message SendInlineCallbackResponse {
+  Answer answer = 1;
+}
+
+// js 15631:v
+message SendMiniAppDataRequest {
+  int32 bot_user_id = 1;
+  google.protobuf.StringValue query_id = 2;
+  google.protobuf.StringValue data = 3;
+  google.protobuf.StringValue button_text = 4;
+}
+
+// js 15631:y
+message SendMiniAppDataResponse {
+}
+
+// js 45743:@dH
+message Session {
+  string payment_session_id = 1;
+  repeated PaymentOption payment_options = 2;
+}
+
+// js 45743:@yS
+message Wallet {
+  int64 charge_amount = 1;
+}
+
+// js 45743:I
+message WebApp {
+  string url = 1;
+  string short_name = 2;
+  string title = 3;
+  string description = 4;
+  .bale.common.Image256 image = 5;
+}
+
+service Ketf {
+  rpc GetBotGroupPermissions(GetBotGroupPermissionsRequest) returns (GetBotGroupPermissionsResponse);
+  rpc GetBotInfo(GetBotInfoRequest) returns (GetBotInfoResponse);
+  rpc GetBotWhiteList(GetBotWhiteListRequest) returns (GetBotWhiteListResponse);
+  rpc GetBots(GetBotsRequest) returns (GetBotsResponse);
+  rpc GetInlineBotResults(GetInlineBotResultsRequest) returns (GetInlineBotResultsResponse);
+  rpc GetPaymentDetails(GetPaymentDetailsRequest) returns (GetPaymentDetailsResponse);
+  rpc GetUserContext(GetUserContextRequest) returns (GetUserContextResponse);
+  rpc GetWebappHash(GetWebappHashRequest) returns (GetWebappHashResponse);
+  rpc InvokeCustomAction(InvokeCustomActionRequest) returns (InvokeCustomActionResponse);
+  rpc MakePayment(MakePaymentRequest) returns (MakePaymentResponse);
+  rpc SendAuthenticatedInlineCallBackData(SendAuthenticatedInlineCallBackDataRequest) returns (SendAuthenticatedInlineCallBackDataResponse);
+  rpc SendInlineCallBackData(SendInlineCallBackDataRequest) returns (.bale.common.Empty);
+  rpc SendInlineCallback(SendInlineCallbackRequest) returns (SendInlineCallbackResponse);
+  rpc SendMiniAppData(SendMiniAppDataRequest) returns (SendMiniAppDataResponse);
+}

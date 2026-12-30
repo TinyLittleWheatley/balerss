@@ -1,0 +1,359 @@
+syntax = "proto3";
+
+package bale.garson.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/garson/v1;garsonv1";
+
+// js 65171:g
+message Action {
+  int32 type = 1;
+  Payload payload = 2;
+}
+
+// js 65171:E
+message Banner {
+  Action action = 1;
+  optional string url = 2;
+  int32 file_id_banner = 3;
+}
+
+// js 65171:R
+message Banners {
+  repeated Banner banners = 1;
+}
+
+// js 65171:O
+message Bot {
+  int32 bot_user_id = 1;
+  string description = 2;
+}
+
+// js 65171:A
+message Bots {
+  BotsCategory category = 1;
+  repeated Bot bots = 2;
+}
+
+// js 65171:w
+message BotsCategory {
+  int32 id = 1;
+  string text = 2;
+}
+
+// js 65171:G
+message BotsVitrine {
+  repeated Bot bots = 1;
+}
+
+// js 65171:B
+message CardExtra {
+  Extra services_section = 1;
+}
+
+// js 65171:D
+message Category {
+  int32 id = 1;
+  string title = 2;
+  int32 badge_type = 3;
+  string badge = 4;
+  repeated ItemItem items = 5;
+}
+
+// js 65171:N
+message CustomItems {
+}
+
+// js 51783:b
+message EditCustomServicesRequest {
+}
+
+// js 51783:k
+message EditCustomServicesResponse {
+  CustomItems custom_items = 1;
+}
+
+// js 65171:l
+message Empty {
+}
+
+// js 65171:_
+message Extra {
+  string title = 1;
+  Navigation button_navigation = 2;
+  string button_text = 3;
+  int32 badge_type = 4;
+  repeated Item items = 5;
+  int32 display_type = 6;
+}
+
+// js 51783:v
+message GetAdvertisementBotRequest {
+}
+
+// js 51783:h
+message GetAdvertisementBotResponse {
+  repeated Bot bots = 1;
+}
+
+// js 51783:E
+message GetBotBannersRequest {
+}
+
+// js 51783:N
+message GetBotBannersResponse {
+  repeated Banner banners = 1;
+}
+
+// js 51783:g
+message GetBotsByCategoryRequest {
+  int32 category_id = 1;
+  Pagination pagination = 2;
+}
+
+// js 51783:T
+message GetBotsByCategoryResponse {
+  Bots bots = 1;
+}
+
+// js 51783:I
+message GetCategorizedBotsRequest {
+}
+
+// js 51783:S
+message GetCategorizedBotsResponse {
+  repeated Bots categorized_bots = 1;
+}
+
+// js 51783:f
+message GetCustomServicesRequest {
+}
+
+// js 51783:p
+message GetCustomServicesResponse {
+  CustomItems custom_items = 1;
+}
+
+// js 51783:m
+message GetRecommendedBotsRequest {
+  int32 bot_id = 1;
+  Pagination pagination = 2;
+}
+
+// js 51783:V
+message GetRecommendedBotsResponse {
+  repeated Bot bots = 1;
+  google.protobuf.StringValue more_bots_url = 2;
+}
+
+// js 51783:G
+message GetRecommendedServicesRequest {
+}
+
+// js 51783:_
+message GetRecommendedServicesResponse {
+  repeated Service services = 1;
+}
+
+// js 51783:u
+message GetServicesRequest {
+  int32 version = 1;
+}
+
+// js 51783:l
+message GetServicesResponse {
+  int32 version = 1;
+  bool is_changed = 2;
+  string data = 3;
+  repeated Banner banners = 4;
+  Services services = 5;
+  repeated Section sections = 6;
+}
+
+// js 51783:O
+message GetTrendBotsRequest {
+}
+
+// js 51783:w
+message GetTrendBotsResponse {
+  repeated Bot bots = 1;
+}
+
+// js 51783:A
+message GetUserRepeatedBotsRequest {
+}
+
+// js 51783:y
+message GetUserRepeatedBotsResponse {
+  repeated Bot bots = 1;
+}
+
+// js 65171:L
+message Icon {
+  .bale.common.FileLocation light = 1;
+  .bale.common.FileLocation dark = 2;
+}
+
+// js 65171:P
+message Item {
+  ItemItem service = 1;
+  Bot bot = 2;
+}
+
+// js 65171:Y
+message ItemItem {
+  int32 id = 1;
+  string title = 2;
+  string badge = 3;
+  string icon = 4;
+  int32 action = 5;
+  Payload payload = 6;
+  int32 min_app_version = 7;
+  int32 max_app_version = 8;
+  string custom_icon = 9;
+  string label = 10;
+  google.protobuf.Int32Value bot_user_id = 11;
+  Icon icon_location = 12;
+  Icon custom_icon_location = 13;
+}
+
+// js 65171:V
+message Known {
+}
+
+// js 65171:H
+message Local {
+  int32 type = 1;
+}
+
+// js 65171:K
+message Menu {
+  repeated MenuItem items = 1;
+}
+
+// js 65171:W
+message MenuItem {
+  int32 id = 1;
+  string title = 2;
+  string icon = 3;
+  int32 action = 4;
+  Payload payload = 5;
+}
+
+// js 65171:j
+message Navigation {
+  int32 type = 1;
+  int32 service_category_id = 2;
+  google.protobuf.StringValue destination_url = 3;
+}
+
+// js 65171:y
+message Pagination {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+// js 65171:T
+message Payload {
+  Empty empty = 1;
+  optional string url = 2;
+  .bale.common.Participant peer = 3;
+  Menu menu = 4;
+}
+
+// js 51783:C
+message SearchServicesRequest {
+  google.protobuf.StringValue query = 1;
+  google.protobuf.StringValue language = 2;
+  int32 source = 3;
+}
+
+// js 51783:R
+message SearchServicesResponse {
+  repeated SearchServicesResponseSection sections = 1;
+}
+
+// js 65171:z
+message SearchServicesResponseSection {
+  string title = 1;
+  Server server = 2;
+  Local local = 3;
+}
+
+// js 65171:m
+message Section {
+  int32 type = 1;
+  Known known = 2;
+  Shortcuts shortcuts = 3;
+  CustomItems custom_services = 4;
+  Banners banners = 5;
+  BotsVitrine bots_vitrine = 6;
+  Extra extra = 7;
+  int32 section_id = 8;
+  CardExtra card_extra = 9;
+  int32 min_version = 10;
+}
+
+// js 65171:q
+message Server {
+  repeated ServerItem items = 1;
+}
+
+// js 65171:x
+message ServerItem {
+  int32 id = 1;
+  google.protobuf.Int32Value bot_id = 2;
+  string title = 3;
+  string sub_title = 4;
+  Icon icon = 5;
+  Action action = 6;
+}
+
+// js 65171:F
+message Service {
+  int32 id = 1;
+  string title = 2;
+  string label = 3;
+  string badge = 4;
+  Icon icon = 5;
+  int32 action = 6;
+  Payload payload = 7;
+  int32 bot_id = 8;
+}
+
+// js 65171:M
+message Services {
+  repeated Category categories = 1;
+}
+
+// js 65171:U
+message Shortcut {
+  Navigation navigation = 1;
+  string title = 2;
+  string icon = 3;
+  string bg_color = 4;
+  int32 shortcut_id = 5;
+  string dark_bg_color = 6;
+}
+
+// js 65171:C
+message Shortcuts {
+  repeated Shortcut shortcuts = 1;
+}
+
+service Garson {
+  rpc EditCustomServices(EditCustomServicesRequest) returns (EditCustomServicesResponse);
+  rpc GetAdvertisementBot(GetAdvertisementBotRequest) returns (GetAdvertisementBotResponse);
+  rpc GetBotBanners(GetBotBannersRequest) returns (GetBotBannersResponse);
+  rpc GetBotsByCategory(GetBotsByCategoryRequest) returns (GetBotsByCategoryResponse);
+  rpc GetCategorizedBots(GetCategorizedBotsRequest) returns (GetCategorizedBotsResponse);
+  rpc GetCustomServices(GetCustomServicesRequest) returns (GetCustomServicesResponse);
+  rpc GetRecommendedBots(GetRecommendedBotsRequest) returns (GetRecommendedBotsResponse);
+  rpc GetRecommendedServices(GetRecommendedServicesRequest) returns (GetRecommendedServicesResponse);
+  rpc GetServices(GetServicesRequest) returns (GetServicesResponse);
+  rpc GetTrendBots(GetTrendBotsRequest) returns (GetTrendBotsResponse);
+  rpc GetUserRepeatedBots(GetUserRepeatedBotsRequest) returns (GetUserRepeatedBotsResponse);
+  rpc SearchServices(SearchServicesRequest) returns (SearchServicesResponse);
+}

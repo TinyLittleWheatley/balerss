@@ -1,0 +1,715 @@
+syntax = "proto3";
+
+package bale.groups.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/groups/v1;groupsv1";
+
+// js 61193:eS
+message AddDiscussionGroupAdminRequest {
+  .bale.common.GroupPeer channel = 1;
+  .bale.common.GroupPeer discussion_group = 2;
+}
+
+// js 11125:ei
+message BannedUser {
+  .bale.common.UserPeer banned_user = 1;
+  .bale.common.UserPeer banner_user = 2;
+}
+
+// js 11125:G
+message Condition {
+  google.protobuf.BoolValue excepted_permissions = 1;
+  google.protobuf.BoolValue contacts = 2;
+  google.protobuf.StringValue query = 3;
+}
+
+// js 61193:y
+message CreateGroupRequest {
+  int64 rid = 1;
+  string title = 2;
+  repeated .bale.common.UserPeer users = 3;
+  int32 group_type = 6;
+  repeated int32 optimizations = 7;
+  google.protobuf.StringValue nick = 8;
+  int32 restriction = 9;
+}
+
+// js 61193:V
+message CreateGroupResponse {
+  int32 seq = 1;
+  bytes state = 2;
+  .bale.common.Group group = 3;
+  repeated .bale.common.User users = 4;
+  repeated .bale.common.UserPeer user_peers = 5;
+  repeated .bale.common.UserPeer not_added_user_peers = 6;
+  string invite_link = 7;
+}
+
+// js 61193:eR
+message CreateGroupWelcomeMessageRequest {
+  int32 group_id = 1;
+  int64 rid = 2;
+  .bale.common.OriginalMessage message = 3;
+}
+
+// js 61193:eE
+message CreateGroupWelcomeMessageResponse {
+  .bale.common.Message message = 1;
+}
+
+// js 61193:eL
+message DeleteGroupWelcomeMessageRequest {
+  int32 group_id = 1;
+  int64 rid = 2;
+}
+
+// js 61193:U
+message EditChannelNickRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  string nick = 2;
+  int64 random_id = 3;
+}
+
+// js 61193:B
+message EditGroupAboutRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int64 rid = 2;
+  google.protobuf.StringValue about = 3;
+  repeated int32 optimizations = 5;
+}
+
+// js 61193:z
+message EditGroupAvatarRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.FileLocation file_location = 3;
+  int64 rid = 4;
+  repeated int32 optimizations = 5;
+}
+
+// js 61193:T
+message EditGroupAvatarResponse {
+  .bale.common.Avatar avatar = 1;
+  int32 seq = 2;
+  bytes state = 3;
+  int64 date = 4;
+}
+
+// js 61193:j
+message EditGroupDefaultCardNumberRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  string card_number = 2;
+}
+
+// js 61193:S
+message EditGroupTitleRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  string title = 3;
+  int64 rid = 4;
+  repeated int32 optimizations = 5;
+}
+
+// js 61193:eD
+message EditGroupWelcomeMessageRequest {
+  int32 group_id = 1;
+  int64 rid = 2;
+  .bale.common.OriginalMessage message = 3;
+}
+
+// js 61193:et
+message FetchGroupAdminsRequest {
+  .bale.common.GroupPeer group_out_peer = 1;
+}
+
+// js 61193:er
+message FetchGroupAdminsResponse {
+  repeated .bale.common.UserPeer users = 1;
+  repeated .bale.common.Member admins = 2;
+}
+
+// js 11125:ee
+message Filter {
+  FilterOwner filter_owner = 1;
+  FilterAdmin filter_admin = 2;
+  FilterGroupType filter_group_type = 3;
+  FilterRestriction filter_restriction = 4;
+  FilterMembersCount filter_members_count = 5;
+}
+
+// js 11125:W
+message FilterAdmin {
+  bool is_admin = 1;
+}
+
+// js 11125:K
+message FilterGroupType {
+  int32 group_type = 1;
+}
+
+// js 11125:J
+message FilterMembersCount {
+  int32 min_count = 1;
+}
+
+// js 11125:$
+message FilterOwner {
+  bool is_owner = 1;
+}
+
+// js 11125:X
+message FilterRestriction {
+  int32 restriction = 1;
+}
+
+// js 11125:R
+message FullGroup {
+  int32 id = 1;
+  int64 access_hash = 2;
+  string title = 3;
+  .bale.common.Avatar avatar = 4;
+  int32 owner_uid = 5;
+  int64 create_date = 6;
+  int32 group_type = 7;
+  google.protobuf.BoolValue is_member = 8;
+  .bale.common.Metadata ext = 9;
+  google.protobuf.Int32Value members_count = 10;
+  google.protobuf.StringValue nick = 11;
+  google.protobuf.BoolValue became_orphaned = 12;
+  .bale.common.Permissions permissions = 13;
+  .bale.common.Permissions default_permissions = 14;
+  google.protobuf.StringValue theme = 15;
+  google.protobuf.StringValue about = 16;
+  repeated .bale.common.Member members = 17;
+  .bale.common.ExInfo ex_info = 18;
+  .bale.common.Pin pin = 19;
+  int32 restriction = 20;
+  int32 advertisement_type = 21;
+  google.protobuf.StringValue channel_native_ad_tag_id = 22;
+  google.protobuf.StringValue channel_banner_ad_tag_id = 23;
+  repeated string available_reactions = 24;
+  google.protobuf.BoolValue is_suspend = 25;
+  google.protobuf.Int32Value linked_group_peer_id = 26;
+  google.protobuf.BoolValue discussion_group_enabled = 27;
+  int32 privacy_bar_mode = 28;
+  google.protobuf.BoolValue sign_messages = 29;
+  google.protobuf.Int32Value slowmode_seconds = 30;
+  .bale.common.Date slowmode_next_send_date = 31;
+  google.protobuf.BoolValue message_categorization_enabled = 32;
+  repeated .bale.common.MessageCategory message_categories = 33;
+  google.protobuf.BoolValue topics_enabled = 34;
+  repeated .bale.common.Pin pins = 35;
+  int32 total_pins = 36;
+  int32 pins_page_size = 37;
+}
+
+// js 61193:ej
+message GetBannedUsersRequest {
+  .bale.common.GroupPeer group = 1;
+}
+
+// js 61193:eP
+message GetBannedUsersResponse {
+  repeated BannedUser banned_users = 3;
+}
+
+// js 61193:ei
+message GetCanSeeMessagesRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int32 user_id = 2;
+}
+
+// js 61193:Z
+message GetCanSeeMessagesResponse {
+  bool can_see_messages = 1;
+}
+
+// js 61193:ek
+message GetFullGroupRequest {
+  .bale.common.GroupPeer peer = 1;
+}
+
+// js 61193:eb
+message GetFullGroupResponse {
+  FullGroup full_group = 1;
+}
+
+// js 61193:P
+message GetGroupDefaultCardNumberRequest {
+  .bale.common.GroupPeer group_peerr = 1;
+}
+
+// js 61193:G
+message GetGroupDefaultCardNumberResponse {
+  string default_card_number = 1;
+}
+
+// js 61193:L
+message GetGroupInviteURLRequest {
+  .bale.common.GroupPeer group_peer = 1;
+}
+
+// js 61193:el
+message GetGroupMembersCountRequest {
+  .bale.common.GroupPeer group = 1;
+}
+
+// js 61193:eh
+message GetGroupMembersCountResponse {
+  int32 members_count = 1;
+}
+
+// js 61193:ez
+message GetGroupPreviewRequest {
+  string token = 1;
+  .bale.common.IsStream is_opened_outside_bale = 2;
+}
+
+// js 61193:eT
+message GetGroupPreviewResponse {
+  FullGroup group = 1;
+  int32 action = 2;
+}
+
+// js 61193:eB
+message GetGroupRecommendationsRequest {
+  int32 source = 1;
+}
+
+// js 61193:eq
+message GetGroupRecommendationsResponse {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 61193:eC
+message GetGroupWelcomeMessagesRequest {
+  int32 group_id = 1;
+}
+
+// js 61193:eA
+message GetGroupWelcomeMessagesResponse {
+  repeated .bale.common.Message messages = 1;
+}
+
+// js 61193:ea
+message GetMemberPermissionsRequest {
+  .bale.common.GroupPeer group = 1;
+  .bale.common.UserPeer user = 2;
+}
+
+// js 61193:ec
+message GetMemberPermissionsResponse {
+  .bale.common.Permissions permissions = 1;
+}
+
+// js 61193:ev
+message GetMutualGroupsRequest {
+  .bale.common.UserPeer peer = 1;
+}
+
+// js 61193:ew
+message GetMutualGroupsResponse {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 61193:v
+message GetMyGroupsRequest {
+  int32 mode = 1;
+  bool is_owner = 2;
+  repeated Filter filters = 3;
+}
+
+// js 61193:w
+message GetMyGroupsResponse {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 61193:eu
+message GetPinsRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+// js 61193:ed
+message GetPinsResponse {
+  repeated .bale.common.Pin pins = 1;
+  int32 count = 2;
+}
+
+// js 11125:N
+message Group {
+  int32 id = 1;
+  google.protobuf.StringValue theme = 2;
+  google.protobuf.StringValue about = 3;
+  int32 owner_uid = 4;
+  int64 create_date = 5;
+  .bale.common.Metadata ext = 6;
+  google.protobuf.BoolValue can_view_members = 7;
+  google.protobuf.BoolValue can_invite_people = 8;
+  google.protobuf.BoolValue is_shared_history = 9;
+  google.protobuf.BoolValue is_async_members = 10;
+  repeated .bale.common.Member members = 11;
+  .bale.common.ExInfo ex_info = 12;
+  .bale.common.Pin pin = 13;
+  int32 restriction = 14;
+  int32 advertisement_type = 15;
+  google.protobuf.StringValue channel_native_ad_tag_id = 17;
+  google.protobuf.StringValue channel_banner_ad_tag_id = 18;
+  repeated string available_reactions = 19;
+  google.protobuf.BoolValue is_suspend = 20;
+  int32 privacy_bar_mode = 21;
+  google.protobuf.Int32Value slowmode_seconds = 30;
+  .bale.common.Date slowmode_next_send_date = 31;
+  google.protobuf.BoolValue message_categorization_enabled = 32;
+  repeated .bale.common.MessageCategory message_categories = 33;
+  repeated .bale.common.Pin pins = 34;
+  int32 total_pins = 35;
+  int32 pins_page_size = 36;
+}
+
+// js 61193:X
+message InviteUserRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.UserPeer user = 3;
+  int64 rid = 4;
+  repeated int32 optimizations = 5;
+  google.protobuf.Int32Value message_count = 6;
+}
+
+// js 61193:O
+message InviteUsersRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int64 rid = 2;
+  repeated .bale.common.UserPeer users = 3;
+}
+
+// js 61193:M
+message InviteUsersResponse {
+  repeated .bale.common.UserPeer not_added_user_peers = 1;
+}
+
+// js 61193:J
+message JoinGroupRequest {
+  string token = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 61193:W
+message JoinGroupResponse {
+  .bale.common.Group group = 1;
+  int32 seq = 2;
+  bytes state = 3;
+  int64 date = 4;
+  repeated .bale.common.User users = 5;
+  int64 rid = 6;
+  repeated .bale.common.UserPeer user_peers = 7;
+  int32 inviter_user_id = 8;
+  int32 group_seq = 9;
+}
+
+// js 61193:K
+message JoinPublicGroupRequest {
+  .bale.common.Peer peer = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 61193:Q
+message JoinPublicGroupResponse {
+  .bale.common.Group group = 1;
+  int32 seq = 2;
+  bytes state = 3;
+  int64 date = 4;
+  repeated .bale.common.User users = 5;
+  int64 rid = 6;
+  repeated .bale.common.UserPeer user_peers = 7;
+  int32 inviter_user_id = 8;
+  int32 group_seq = 9;
+}
+
+// js 61193:C
+message KickUserRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.UserPeer user = 3;
+  int64 rid = 4;
+  repeated int32 optimizations = 5;
+}
+
+// js 61193:N
+message LeaveGroupRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int64 rid = 2;
+  repeated int32 optimizations = 3;
+  google.protobuf.BoolValue make_orphan = 4;
+}
+
+// js 61193:h
+message LoadFullGroupsRequest {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 61193:k
+message LoadFullGroupsResponse {
+  repeated Group groups = 1;
+}
+
+// js 61193:m
+message LoadGroupAvatarsRequest {
+  .bale.common.GroupPeer peer = 1;
+}
+
+// js 61193:I
+message LoadGroupAvatarsResponse {
+  .bale.common.Avatars avatars = 1;
+}
+
+// js 61193:eo
+message LoadGroupsRequest {
+  repeated .bale.common.GroupPeer peers = 1;
+}
+
+// js 61193:es
+message LoadGroupsResponse {
+  repeated .bale.common.Group groups = 1;
+}
+
+// js 61193:b
+message LoadMembersRequest {
+  .bale.common.GroupPeer group = 1;
+  int32 limit = 2;
+  google.protobuf.BytesValue next = 3;
+  Condition condition = 4;
+  google.protobuf.BoolValue fill_presence = 5;
+}
+
+// js 61193:g
+message LoadMembersResponse {
+  repeated .bale.common.Member members = 1;
+  google.protobuf.BytesValue next = 2;
+}
+
+// js 61193:A
+message MakeUserAdminRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.UserPeer user_peer = 2;
+  google.protobuf.StringValue admin_title = 3;
+}
+
+// js 61193:F
+message PinMessageRequest {
+  int32 sender_user_id = 1;
+  .bale.common.GroupPeer group_peer = 2;
+  int64 date = 3;
+  int64 msg_rid = 4;
+}
+
+// js 61193:ey
+message RemoveDiscussionGroupRequest {
+  int64 rid = 1;
+  .bale.common.GroupPeer channel = 2;
+}
+
+// js 61193:q
+message RemoveGroupAvatarRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int64 rid = 4;
+  repeated int32 optimizations = 5;
+  .bale.common.Date avater_id = 6;
+}
+
+// js 61193:Y
+message RemovePinRequest {
+  .bale.common.GroupPeer group_peer = 1;
+}
+
+// js 61193:H
+message RemoveSinglePinRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int64 msg_rid = 2;
+  int64 msg_date = 3;
+}
+
+// js 61193:R
+message RemoveUserAdminRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.UserPeer user_peer = 2;
+}
+
+// js 61193:x
+message RevokeInviteURLRequest {
+  .bale.common.GroupPeer group_peer = 1;
+}
+
+// js 61193:eg
+message SetAvailableReactionsRequest {
+  .bale.common.GroupPeer group = 1;
+  repeated string codes = 2;
+}
+
+// js 61193:eG
+message SetCanSeeHistoryRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  bool can_see_history = 2;
+}
+
+// js 61193:_
+message SetCanSeeMessagesRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int32 user_id = 2;
+  bool can_see_messages = 3;
+}
+
+// js 61193:em
+message SetDiscussionGroupRequest {
+  int64 rid = 1;
+  .bale.common.GroupPeer channel = 2;
+}
+
+// js 61193:eI
+message SetDiscussionGroupResponse {
+  .bale.common.GroupPeer discussion_group = 1;
+  .bale.common.Group group = 2;
+}
+
+// js 61193:ef
+message SetGroupDefaultPermissionsRequest {
+  .bale.common.GroupPeer group = 1;
+  .bale.common.Permissions permissions = 2;
+}
+
+// js 61193:eU
+message SetMemberCustomTitleRequest {
+  int32 group_id = 1;
+  int32 member_id = 2;
+  string title = 3;
+}
+
+// js 61193:eO
+message SetMemberCustomTitleResponse {
+}
+
+// js 61193:ep
+message SetMemberPermissionsRequest {
+  .bale.common.GroupPeer group = 1;
+  .bale.common.UserPeer user = 2;
+  .bale.common.Permissions permissions = 3;
+}
+
+// js 61193:eN
+message SetMessageCategoriesRequest {
+  int32 channel_id = 1;
+  bool is_enabled = 2;
+  repeated .bale.common.CategoryInfo category_info = 3;
+}
+
+// js 61193:en
+message SetRestrictionRequest {
+  .bale.common.GroupPeer group_out_peer = 1;
+  int32 restriction = 2;
+  google.protobuf.StringValue nick = 3;
+}
+
+// js 61193:eV
+message SetSignMessagesRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  bool sign_messages = 2;
+}
+
+// js 61193:eM
+message SetSlowModeRequest {
+  .bale.common.GroupPeer group = 1;
+  google.protobuf.Int32Value seconds = 2;
+}
+
+// js 61193:eX
+message SetSlowModeResponse {
+}
+
+// js 61193:ex
+message SetTopicsRequest {
+  int32 group_id = 1;
+  bool topics_enabled = 2;
+  int32 topics_view = 3;
+}
+
+// js 61193:E
+message TransferOwnershipRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  int32 new_owner = 2;
+}
+
+// js 61193:$
+message UnBanUserRequest {
+  .bale.common.GroupPeer group_peer = 1;
+  .bale.common.UserPeer user = 2;
+  repeated int32 optimizations = 3;
+}
+
+// js 61193:ee
+message UnBanUserResponse {
+}
+
+// js 61193:D
+message Url {
+  string url = 1;
+}
+
+service Groups {
+  rpc AddDiscussionGroupAdmin(AddDiscussionGroupAdminRequest) returns (.bale.common.SeqDateState);
+  rpc CreateGroup(CreateGroupRequest) returns (CreateGroupResponse);
+  rpc CreateGroupWelcomeMessage(CreateGroupWelcomeMessageRequest) returns (CreateGroupWelcomeMessageResponse);
+  rpc DeleteGroupWelcomeMessage(DeleteGroupWelcomeMessageRequest) returns (.bale.common.Empty);
+  rpc EditChannelNick(EditChannelNickRequest) returns (.bale.common.SeqDateState);
+  rpc EditGroupAbout(EditGroupAboutRequest) returns (.bale.common.SeqDateState);
+  rpc EditGroupAvatar(EditGroupAvatarRequest) returns (EditGroupAvatarResponse);
+  rpc EditGroupDefaultCardNumber(EditGroupDefaultCardNumberRequest) returns (.bale.common.Empty);
+  rpc EditGroupTitle(EditGroupTitleRequest) returns (.bale.common.SeqDateState);
+  rpc EditGroupWelcomeMessage(EditGroupWelcomeMessageRequest) returns (.bale.common.Empty);
+  rpc FetchGroupAdmins(FetchGroupAdminsRequest) returns (FetchGroupAdminsResponse);
+  rpc GetBannedUsers(GetBannedUsersRequest) returns (GetBannedUsersResponse);
+  rpc GetCanSeeMessages(GetCanSeeMessagesRequest) returns (GetCanSeeMessagesResponse);
+  rpc GetFullGroup(GetFullGroupRequest) returns (GetFullGroupResponse);
+  rpc GetGroupDefaultCardNumber(GetGroupDefaultCardNumberRequest) returns (GetGroupDefaultCardNumberResponse);
+  rpc GetGroupInviteURL(GetGroupInviteURLRequest) returns (Url);
+  rpc GetGroupMembersCount(GetGroupMembersCountRequest) returns (GetGroupMembersCountResponse);
+  rpc GetGroupPreview(GetGroupPreviewRequest) returns (GetGroupPreviewResponse);
+  rpc GetGroupRecommendations(GetGroupRecommendationsRequest) returns (GetGroupRecommendationsResponse);
+  rpc GetGroupWelcomeMessages(GetGroupWelcomeMessagesRequest) returns (GetGroupWelcomeMessagesResponse);
+  rpc GetMemberPermissions(GetMemberPermissionsRequest) returns (GetMemberPermissionsResponse);
+  rpc GetMutualGroups(GetMutualGroupsRequest) returns (GetMutualGroupsResponse);
+  rpc GetMyGroups(GetMyGroupsRequest) returns (GetMyGroupsResponse);
+  rpc GetPins(GetPinsRequest) returns (GetPinsResponse);
+  rpc InviteUser(InviteUserRequest) returns (.bale.common.SeqDateState);
+  rpc InviteUsers(InviteUsersRequest) returns (InviteUsersResponse);
+  rpc JoinGroup(JoinGroupRequest) returns (JoinGroupResponse);
+  rpc JoinPublicGroup(JoinPublicGroupRequest) returns (JoinPublicGroupResponse);
+  rpc KickUser(KickUserRequest) returns (.bale.common.SeqDateState);
+  rpc LeaveGroup(LeaveGroupRequest) returns (.bale.common.SeqDateState);
+  rpc LoadFullGroups(LoadFullGroupsRequest) returns (LoadFullGroupsResponse);
+  rpc LoadGroupAvatars(LoadGroupAvatarsRequest) returns (LoadGroupAvatarsResponse);
+  rpc LoadGroups(LoadGroupsRequest) returns (LoadGroupsResponse);
+  rpc LoadMembers(LoadMembersRequest) returns (LoadMembersResponse);
+  rpc MakeUserAdmin(MakeUserAdminRequest) returns (.bale.common.SeqDateState);
+  rpc PinMessage(PinMessageRequest) returns (.bale.common.SeqDateState);
+  rpc RemoveDiscussionGroup(RemoveDiscussionGroupRequest) returns (.bale.common.Empty);
+  rpc RemoveGroupAvatar(RemoveGroupAvatarRequest) returns (.bale.common.SeqDateState);
+  rpc RemovePin(RemovePinRequest) returns (.bale.common.SeqDateState);
+  rpc RemoveSinglePin(RemoveSinglePinRequest) returns (.bale.common.SeqDateState);
+  rpc RemoveUserAdmin(RemoveUserAdminRequest) returns (.bale.common.SeqDateState);
+  rpc RevokeInviteURL(RevokeInviteURLRequest) returns (Url);
+  rpc SetAvailableReactions(SetAvailableReactionsRequest) returns (.bale.common.Empty);
+  rpc SetCanSeeHistory(SetCanSeeHistoryRequest) returns (.bale.common.Empty);
+  rpc SetCanSeeMessages(SetCanSeeMessagesRequest) returns (.bale.common.Empty);
+  rpc SetDiscussionGroup(SetDiscussionGroupRequest) returns (SetDiscussionGroupResponse);
+  rpc SetGroupDefaultPermissions(SetGroupDefaultPermissionsRequest) returns (.bale.common.Empty);
+  rpc SetMemberCustomTitle(SetMemberCustomTitleRequest) returns (SetMemberCustomTitleResponse);
+  rpc SetMemberPermissions(SetMemberPermissionsRequest) returns (.bale.common.Empty);
+  rpc SetMessageCategories(SetMessageCategoriesRequest) returns (.bale.common.Empty);
+  rpc SetRestriction(SetRestrictionRequest) returns (.bale.common.SeqDateState);
+  rpc SetSignMessages(SetSignMessagesRequest) returns (.bale.common.Empty);
+  rpc SetSlowMode(SetSlowModeRequest) returns (SetSlowModeResponse);
+  rpc SetTopics(SetTopicsRequest) returns (.bale.common.Empty);
+  rpc TransferOwnership(TransferOwnershipRequest) returns (.bale.common.SeqDateState);
+  rpc UnBanUser(UnBanUserRequest) returns (UnBanUserResponse);
+}

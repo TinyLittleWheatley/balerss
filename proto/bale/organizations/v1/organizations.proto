@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package bale.organizations.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/organizations/v1;organizationsv1";
+
+// js 77673:aG
+message GetUserOrganizationInfoRequest {
+}
+
+// js 77673:aF
+message GetUserOrganizationInfoResponse {
+  UserOrganization user_organization = 1;
+}
+
+// js 77673:aA
+message GetUserOrganizationalContactsRequest {
+}
+
+// js 77673:aq
+message GetUserOrganizationalContactsResponse {
+  repeated .bale.common.UserPeer user_peers = 1;
+}
+
+// js 77673:aU
+message Organization {
+  int32 id = 1;
+  string name = 2;
+  repeated int32 org_package = 3;
+}
+
+// js 77673:aC
+message UserOrganization {
+  Organization organization = 1;
+  bool is_admin = 2;
+  string organizational_name = 4;
+}
+
+service Organizations {
+  rpc GetUserOrganizationInfo(GetUserOrganizationInfoRequest) returns (GetUserOrganizationInfoResponse);
+  rpc GetUserOrganizationalContacts(GetUserOrganizationalContactsRequest) returns (GetUserOrganizationalContactsResponse);
+}

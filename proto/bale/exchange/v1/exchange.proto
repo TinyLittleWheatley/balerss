@@ -1,0 +1,198 @@
+syntax = "proto3";
+
+package bale.exchange.v1;
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/exchange/v1;exchangev1";
+
+// js 84227:rF
+message Currency {
+  int32 currency_type = 1;
+  repeated int32 available_amounts = 3;
+}
+
+// js 84227:lV
+message GetCurrenciesListRequest {
+}
+
+// js 84227:lM
+message GetCurrenciesListResponse {
+  repeated Currency currencies = 1;
+  int32 icms_wage = 2;
+}
+
+// js 84227:lW
+message GetCurrencyPriceRequest {
+  int32 currency_type = 1;
+  int32 currency_amount = 2;
+  int32 reason = 3;
+  int32 country_code = 4;
+  string exit_date = 5;
+  string national_code = 6;
+  int32 delivery_station_type = 7;
+  string station_id = 8;
+}
+
+// js 84227:lY
+message GetCurrencyPriceResponse {
+  int32 currency_rate = 1;
+  int32 order_id = 2;
+  int64 amount_to_pay = 3;
+  int64 rial_amount = 4;
+  int64 melli_wage = 5;
+  int64 ice_wage = 6;
+  int64 other_wages = 7;
+}
+
+// js 84227:lH
+message GetExchangeOrderInfoRequest {
+  int32 order_id = 1;
+}
+
+// js 84227:lF
+message GetExchangeOrderInfoResponse {
+  int32 order_status = 1;
+}
+
+// js 84227:lG
+message GetExchangePaymentTokenRequest {
+  int32 order_id = 9;
+  string call_back = 10;
+}
+
+// js 84227:lU
+message GetExchangePaymentTokenResponse {
+  string token = 1;
+}
+
+// js 84227:lq
+message GetInitialConfigRequest {
+  string origin = 1;
+}
+
+// js 84227:lX
+message GetInitialConfigResponse {
+}
+
+// js 84227:lD
+message GetListOfDeliveryStationsRequest {
+  int32 delivery_station_type = 1;
+  int32 reason = 2;
+  string exit_date = 3;
+}
+
+// js 84227:l_
+message GetListOfDeliveryStationsResponse {
+  repeated Station stations = 1;
+}
+
+// js 84227:lK
+message GetTravelCurrencyOrderInDetailRequest {
+  optional string phone_number = 1;
+  optional string national_code = 2;
+  optional int32 user_id = 3;
+}
+
+// js 84227:lJ
+message GetTravelCurrencyOrderInDetailResponse {
+  repeated Order orders = 1;
+}
+
+// js 84227:lZ
+message GetUserIcmsInfoRequest {
+  string national_code = 1;
+  string birth_date = 2;
+}
+
+// js 84227:lQ
+message GetUserIcmsInfoResponse {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  string passport_code = 4;
+  string postal_code = 5;
+  string birth_date = 6;
+  string father_name = 7;
+  string sh_id = 8;
+  bool is_valid = 9;
+}
+
+// js 84227:lR
+message LoadExchangeHistoryRequest {
+}
+
+// js 84227:lB
+message LoadExchangeHistoryResponse {
+  repeated LoadExchangeHistoryResponseOrder orders = 1;
+  string approval_text = 2;
+}
+
+// js 84227:rU
+message LoadExchangeHistoryResponseOrder {
+  int32 currency_type = 1;
+  int64 currency_amount = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string national_code = 5;
+  string submit_time = 6;
+  string bale_order_id = 7;
+  string puya_order_id = 8;
+  int32 order_id = 9;
+}
+
+// js 84227:l$
+message Order {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  int64 currency_amount = 4;
+  int32 currency_type = 5;
+  int64 currency_in_rial = 6;
+  int64 amount_payed = 7;
+  int64 order_id = 8;
+  string station_name = 9;
+  string station_id = 10;
+  int32 user_id = 11;
+  string traveling_date = 12;
+  string puya_tracking_code = 13;
+  string puya_sale_id = 14;
+  int32 status = 15;
+  string created_at = 16;
+  string phone_number = 17;
+  string sana_tracking_code = 18;
+}
+
+// js 84227:rH
+message Station {
+  string name = 1;
+  string id = 2;
+}
+
+// js 84227:lO
+message VerifyUserExchangeAuthorityRequest {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  string passport_code = 4;
+  string postal_code = 5;
+  string birth_date = 6;
+  string father_name = 7;
+  string sh_id = 8;
+  bool is_valid = 9;
+}
+
+// js 84227:lz
+message VerifyUserExchangeAuthorityResponse {
+}
+
+service Exchange {
+  rpc GetCurrenciesList(GetCurrenciesListRequest) returns (GetCurrenciesListResponse);
+  rpc GetCurrencyPrice(GetCurrencyPriceRequest) returns (GetCurrencyPriceResponse);
+  rpc GetExchangeOrderInfo(GetExchangeOrderInfoRequest) returns (GetExchangeOrderInfoResponse);
+  rpc GetExchangePaymentToken(GetExchangePaymentTokenRequest) returns (GetExchangePaymentTokenResponse);
+  rpc GetInitialConfig(GetInitialConfigRequest) returns (GetInitialConfigResponse);
+  rpc GetListOfDeliveryStations(GetListOfDeliveryStationsRequest) returns (GetListOfDeliveryStationsResponse);
+  rpc GetTravelCurrencyOrderInDetail(GetTravelCurrencyOrderInDetailRequest) returns (GetTravelCurrencyOrderInDetailResponse);
+  rpc GetUserIcmsInfo(GetUserIcmsInfoRequest) returns (GetUserIcmsInfoResponse);
+  rpc LoadExchangeHistory(LoadExchangeHistoryRequest) returns (LoadExchangeHistoryResponse);
+  rpc VerifyUserExchangeAuthority(VerifyUserExchangeAuthorityRequest) returns (VerifyUserExchangeAuthorityResponse);
+}

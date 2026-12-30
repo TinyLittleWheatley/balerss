@@ -1,0 +1,112 @@
+syntax = "proto3";
+
+package bale.appzar.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/appzar/v1;appzarv1";
+
+// js 27369:c
+message Commands {
+}
+
+// js 27369:@Sq
+message DirectLink {
+  string short_name = 1;
+  google.protobuf.StringValue start_param = 2;
+  .bale.common.ExPeer peer = 3;
+}
+
+// js 77673:nP
+message GetMenuButtonRequest {
+  int32 bot_user_id = 1;
+}
+
+// js 77673:nS
+message GetMenuButtonResponse {
+  GetMenuButtonResponseMenuButton menu_button = 1;
+}
+
+// js 27369:@LF
+message GetMenuButtonResponseMenuButton {
+  Commands commands = 1;
+  MiniApp mini_app = 2;
+}
+
+// js 77673:nM
+message GetMiniAppUrlRequest {
+  int32 bot_user_id = 1;
+  int32 screen_mode = 2;
+  ThemeParams theme_params = 3;
+  Main main = 4;
+  MenuButton menu_button = 5;
+  KeyboardButton keyboard_button = 6;
+  DirectLink direct_link = 7;
+}
+
+// js 77673:nw
+message GetMiniAppUrlResponse {
+  string url = 1;
+  int32 screen_mode = 2;
+  google.protobuf.StringValue query_id = 3;
+}
+
+// js 77673:nT
+message InvokeCustomMethodRequest {
+  int32 bot_user_id = 1;
+  string method = 2;
+  string params = 3;
+}
+
+// js 77673:nD
+message InvokeCustomMethodResponse {
+  string data = 4;
+}
+
+// js 27369:@Eh
+message KeyboardButton {
+  string url = 1;
+}
+
+// js 27369:@QH
+message Main {
+  google.protobuf.StringValue start_param = 1;
+  .bale.common.ExPeer peer = 2;
+}
+
+// js 27369:@GX
+message MenuButton {
+  google.protobuf.StringValue url = 1;
+}
+
+// js 27369:s
+message MiniApp {
+  string text = 1;
+  string url = 2;
+}
+
+// js 27369:@AB
+message ThemeParams {
+  google.protobuf.StringValue bg_color = 1;
+  google.protobuf.StringValue secondary_bg_color = 2;
+  google.protobuf.StringValue text_color = 3;
+  google.protobuf.StringValue hint_color = 4;
+  google.protobuf.StringValue link_color = 5;
+  google.protobuf.StringValue button_color = 6;
+  google.protobuf.StringValue button_text_color = 7;
+  google.protobuf.StringValue header_bg_color = 8;
+  google.protobuf.StringValue accent_text_color = 9;
+  google.protobuf.StringValue section_bg_color = 10;
+  google.protobuf.StringValue section_header_text_color = 11;
+  google.protobuf.StringValue section_separator_color = 12;
+  google.protobuf.StringValue subtitle_text_color = 13;
+  google.protobuf.StringValue destructive_text_color = 14;
+  google.protobuf.StringValue bottom_bar_bg_color = 15;
+}
+
+service Appzar {
+  rpc GetMenuButton(GetMenuButtonRequest) returns (GetMenuButtonResponse);
+  rpc GetMiniAppUrl(GetMiniAppUrlRequest) returns (GetMiniAppUrlResponse);
+  rpc InvokeCustomMethod(InvokeCustomMethodRequest) returns (InvokeCustomMethodResponse);
+}

@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package bale.presence.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/presence/v1;presencev1";
+
+// js 96552:w
+message GetContactsPresencesRequest {
+  google.protobuf.Int32Value limit = 1;
+}
+
+// js 96552:I
+message GetContactsPresencesResponse {
+  repeated .bale.common.Presence presences = 1;
+}
+
+// js 96552:m
+message GetGroupMembersPresencesRequest {
+  .bale.common.GroupPeer peer = 1;
+}
+
+// js 96552:j
+message GetGroupMembersPresencesResponse {
+  repeated .bale.common.Presence presences = 1;
+}
+
+// js 96552:b
+message GetGroupOnlineCountRequest {
+  .bale.common.GroupPeer peer = 1;
+}
+
+// js 96552:y
+message GetGroupOnlineCountResponse {
+  int32 count = 1;
+}
+
+// js 96552:C
+message GetUsersPresenceRequest {
+  repeated int32 user_ids = 1;
+  google.protobuf.BoolValue do_subscribe = 2;
+}
+
+// js 96552:S
+message GetUsersPresenceResponse {
+  repeated .bale.common.Presence presences = 1;
+}
+
+// js 96552:p
+message SetOnlineRequest {
+  bool is_online = 1;
+  int64 timeout = 2;
+  int32 device_type = 3;
+  google.protobuf.StringValue device_category = 4;
+}
+
+// js 96552:f
+message StopTypingRequest {
+  .bale.common.Participant peer = 1;
+  int32 typing_type = 2;
+}
+
+// js 96552:g
+message SubscribeFromGroupOnlineRequest {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 96552:h
+message SubscribeFromOnlineRequest {
+  repeated .bale.common.UserPeer users = 1;
+}
+
+// js 96552:k
+message SubscribeToGroupOnlineRequest {
+  repeated .bale.common.GroupPeer groups = 1;
+}
+
+// js 96552:v
+message SubscribeToOnlineRequest {
+  repeated .bale.common.UserPeer users = 1;
+}
+
+// js 96552:l
+message TypingRequest {
+  .bale.common.Participant peer = 1;
+  int32 typing_type = 3;
+}
+
+service Presence {
+  rpc GetContactsPresences(GetContactsPresencesRequest) returns (GetContactsPresencesResponse);
+  rpc GetGroupMembersPresences(GetGroupMembersPresencesRequest) returns (GetGroupMembersPresencesResponse);
+  rpc GetGroupOnlineCount(GetGroupOnlineCountRequest) returns (GetGroupOnlineCountResponse);
+  rpc GetUsersPresence(GetUsersPresenceRequest) returns (GetUsersPresenceResponse);
+  rpc SetOnline(SetOnlineRequest) returns (.bale.common.Empty);
+  rpc StopTyping(StopTypingRequest) returns (.bale.common.Empty);
+  rpc SubscribeFromGroupOnline(SubscribeFromGroupOnlineRequest) returns (.bale.common.Empty);
+  rpc SubscribeFromOnline(SubscribeFromOnlineRequest) returns (.bale.common.Empty);
+  rpc SubscribeToGroupOnline(SubscribeToGroupOnlineRequest) returns (.bale.common.Empty);
+  rpc SubscribeToOnline(SubscribeToOnlineRequest) returns (.bale.common.Empty);
+  rpc Typing(TypingRequest) returns (.bale.common.Empty);
+}

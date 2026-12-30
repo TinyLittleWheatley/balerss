@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package bale.transport;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/transport;baletransport";
+
+// js 68242:Q
+message ClientFrame {
+  Request request = 1;
+  Ping ping = 2;
+  HandshakeRequest handshake_request = 3;
+}
+
+// js 68242:H
+message HandshakeRequest {
+  int32 mkproto_version = 1;
+  int64 api_version = 2;
+}
+
+// js 68242:Y
+message HandshakeResponse {
+  int32 mkproto_version = 1;
+  int64 api_version = 2;
+  int64 server_time = 3;
+}
+
+// js 68242:V
+message Ping {
+  int64 id = 1;
+}
+
+// js 68242:B
+message Pong {
+  int64 id = 1;
+}
+
+// js 68242:z
+message Request {
+  string service_name = 1;
+  string method = 2;
+  bytes payload = 3;
+  .bale.common.Metadata metadata = 4;
+  int64 index = 5;
+}
+
+// js 68242:q
+message Response {
+  optional bytes error = 1;
+  optional bytes response = 2;
+  int64 index = 3;
+}
+
+// js 68242:et
+message ServerFrame {
+  Response response = 1;
+  Update update = 2;
+  TerminateSession terminate_session = 3;
+  Pong pong = 4;
+  HandshakeResponse handshake_response = 5;
+}
+
+// js 68242:eo
+message TerminateSession {
+}
+
+// js 68242:Z
+message Update {
+  bytes update = 1;
+}

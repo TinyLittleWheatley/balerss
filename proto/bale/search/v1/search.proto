@@ -1,0 +1,347 @@
+syntax = "proto3";
+
+package bale.search.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/search/v1;searchv1";
+
+// js 78637:@bK
+message ContentResult {
+  .bale.common.Msg message_id = 1;
+  .bale.common.OriginalMessage content = 2;
+}
+
+// js 78637:@G6
+message DialogResult {
+  .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 77673:sc
+message GetChannelTopHashtagsRequest {
+  .bale.common.Participant peer = 1;
+}
+
+// js 77673:sg
+message GetChannelTopHashtagsResponse {
+  repeated string hashtags = 1;
+}
+
+// js 78637:@YB
+message MarketResult {
+  int32 channel_id = 1;
+  string channel_title = 2;
+  google.protobuf.StringValue channel_nick = 3;
+  google.protobuf.StringValue channel_about = 4;
+}
+
+// js 78637:v
+message OrQuery {
+  SearchAndCondition search_and_condition = 1;
+  SearchOrCondition search_or_condition = 2;
+  SearchPeerCondition search_peer_condition = 3;
+  SearchPeerContentType search_peer_content_type = 4;
+  SearchPeerTypeCondition search_peer_type_condition = 5;
+  Query search_piece_text = 6;
+  SearchDate search_date = 7;
+  SearchSender search_sender = 8;
+  SearchHasLink search_has_link = 9;
+  SearchDocumentName search_document_name = 10;
+  SearchScopeCondition search_scope_condition = 11;
+  SearchCategoryCondition search_category_condition = 12;
+}
+
+// js 78637:@Lq
+message PopularResult {
+  string demonstrative_name = 1;
+  google.protobuf.StringValue link = 2;
+  PopularSearchResult popular_search_result = 3;
+  .bale.common.GroupPeer group_out_peer = 4;
+  SearchAds search_ads = 5;
+  int32 min_app_version = 6;
+  int32 max_app_version = 7;
+}
+
+// js 78637:V
+message PopularSearchResult {
+}
+
+// js 78637:@nL
+message ProductResult {
+  .bale.common.Msg message_id = 1;
+  .bale.common.DocumentMessage content = 2;
+}
+
+// js 78637:g
+message Query {
+  string query = 1;
+}
+
+// js 77673:sp
+message RecommendPeerRequest {
+  int32 ex_peer_type = 1;
+}
+
+// js 77673:sh
+message RecommendPeerResponse {
+  repeated .bale.common.Participant peer = 1;
+}
+
+// js 78637:I
+message Result {
+  .bale.common.Peer peer = 1;
+  int64 rid = 2;
+  int64 date = 3;
+  int32 sender_id = 4;
+  .bale.common.OriginalMessage content = 5;
+  .bale.common.Pin message_container = 6;
+}
+
+// js 78637:m
+message SearchAds {
+}
+
+// js 78637:A
+message SearchAndCondition {
+  repeated OrQuery and_query = 1;
+}
+
+// js 78637:h
+message SearchCategoryCondition {
+  bytes category_search_params = 1;
+}
+
+// js 77673:sa
+message SearchContentRequest {
+  Query query = 1;
+  int32 content_type = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+}
+
+// js 77673:so
+message SearchContentResponse {
+  repeated ContentResult content_results = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+  int32 result_count = 3;
+}
+
+// js 78637:C
+message SearchDate {
+  int64 date = 1;
+}
+
+// js 77673:se
+message SearchDialogRequest {
+  Query query = 1;
+}
+
+// js 77673:st
+message SearchDialogResponse {
+  repeated DialogResult dialog_results = 1;
+}
+
+// js 78637:T
+message SearchDocumentName {
+  string document_name = 1;
+}
+
+// js 78637:E
+message SearchHasLink {
+  bool has_link = 1;
+}
+
+// js 77673:sr
+message SearchMarketPopularRequest {
+}
+
+// js 77673:sn
+message SearchMarketPopularResponse {
+  repeated PopularResult popular_results = 1;
+}
+
+// js 77673:i7
+message SearchMarketRequest {
+  Query query = 1;
+  google.protobuf.BoolValue with_category = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+}
+
+// js 77673:i8
+message SearchMarketResponse {
+  repeated MarketResult market_results = 1;
+  .bale.common.Category category = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+  int32 result_count = 4;
+}
+
+// js 77673:i3
+message SearchMediaRequest {
+  OrQuery query = 1;
+  .bale.common.Date date = 2;
+  repeated int32 optimizations = 3;
+  int32 load_mode = 4;
+}
+
+// js 77673:i5
+message SearchMediaResponse {
+  repeated SearchResultsUsersGroupsSearchResult search_results = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.Group groups = 3;
+  google.protobuf.BytesValue load_more_state = 4;
+  repeated .bale.common.UserPeer user_out_peers = 5;
+  repeated .bale.common.GroupPeer group_out_peers = 6;
+  int32 result_count = 7;
+}
+
+// js 77673:si
+message SearchMembersRequest {
+  Query query = 1;
+  .bale.common.ExPeer ex_peer = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+  repeated .bale.common.UserPeer users = 4;
+}
+
+// js 77673:ss
+message SearchMembersResponse {
+  repeated .bale.common.UserPeer users = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 77673:i2
+message SearchMessageMoreRequest {
+  google.protobuf.BytesValue load_more_state = 1;
+  OrQuery query = 2;
+  repeated int32 optimizations = 3;
+}
+
+// js 77673:i1
+message SearchMessagesRequest {
+  OrQuery query = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 78637:w
+message SearchOrCondition {
+  repeated OrQuery or_query = 2;
+}
+
+// js 78637:P
+message SearchPeerCondition {
+  .bale.common.Participant peer = 1;
+}
+
+// js 78637:_
+message SearchPeerContentType {
+  int32 content_type = 1;
+}
+
+// js 77673:iQ
+message SearchPeerRequest {
+  repeated OrQuery query = 1;
+  repeated int32 optimizations = 2;
+}
+
+// js 77673:i0
+message SearchPeerResponse {
+  repeated SearchResult search_results = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.Group groups = 3;
+  repeated .bale.common.UserPeer user_peers = 4;
+  repeated .bale.common.GroupPeer group_peers = 5;
+}
+
+// js 78637:b
+message SearchPeerTypeCondition {
+  int32 peer_type = 1;
+}
+
+// js 77673:i6
+message SearchProductRequest {
+  Query query = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+}
+
+// js 77673:i9
+message SearchProductResponse {
+  repeated ProductResult product_results = 1;
+  google.protobuf.BytesValue load_more_state = 2;
+  int32 result_count = 3;
+}
+
+// js 77673:sd
+message SearchPublicContentRequest {
+  Query query = 1;
+  int32 content_type = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+}
+
+// js 77673:sl
+message SearchPublicContentResponse {
+  repeated SearchResultsUsersGroupsSearchResult search_results = 1;
+  repeated .bale.common.GroupPeer group_out_peers = 2;
+  google.protobuf.BytesValue load_more_state = 3;
+  int32 remaining_daily_quota = 4;
+  int32 daily_quota = 5;
+}
+
+// js 78637:@I$
+message SearchResult {
+  .bale.common.Peer peer = 1;
+  string title = 2;
+  google.protobuf.StringValue description = 3;
+  google.protobuf.Int32Value members_count = 4;
+  .bale.common.Date date_created = 5;
+  google.protobuf.Int32Value creator = 6;
+  google.protobuf.BoolValue is_public = 7;
+  google.protobuf.BoolValue is_joined = 8;
+}
+
+// js 77673:i4
+message SearchResultsUsersGroups {
+  repeated SearchResultsUsersGroupsSearchResult search_results = 1;
+  repeated .bale.common.User users = 2;
+  repeated .bale.common.Group groups = 3;
+  google.protobuf.BytesValue load_more_state = 4;
+  repeated .bale.common.UserPeer user_out_peers = 5;
+  repeated .bale.common.GroupPeer group_out_peers = 6;
+  int32 result_count = 7;
+}
+
+// js 78637:@zk
+message SearchResultsUsersGroupsSearchResult {
+  Result result = 1;
+}
+
+// js 78637:p
+message SearchScopeCondition {
+  int32 scope = 1;
+}
+
+// js 78637:S
+message SearchSender {
+  int32 user_id = 1;
+}
+
+// js 77673:su
+message UpdateSearchContentClickRequest {
+  .bale.common.Msg message_id = 1;
+  int32 search_tab = 2;
+}
+
+service Search {
+  rpc GetChannelTopHashtags(GetChannelTopHashtagsRequest) returns (GetChannelTopHashtagsResponse);
+  rpc RecommendPeer(RecommendPeerRequest) returns (RecommendPeerResponse);
+  rpc SearchContent(SearchContentRequest) returns (SearchContentResponse);
+  rpc SearchDialog(SearchDialogRequest) returns (SearchDialogResponse);
+  rpc SearchMarket(SearchMarketRequest) returns (SearchMarketResponse);
+  rpc SearchMarketPopular(SearchMarketPopularRequest) returns (SearchMarketPopularResponse);
+  rpc SearchMedia(SearchMediaRequest) returns (SearchMediaResponse);
+  rpc SearchMembers(SearchMembersRequest) returns (SearchMembersResponse);
+  rpc SearchMessageMore(SearchMessageMoreRequest) returns (SearchResultsUsersGroups);
+  rpc SearchMessages(SearchMessagesRequest) returns (SearchResultsUsersGroups);
+  rpc SearchPeer(SearchPeerRequest) returns (SearchPeerResponse);
+  rpc SearchProduct(SearchProductRequest) returns (SearchProductResponse);
+  rpc SearchPublicContent(SearchPublicContentRequest) returns (SearchPublicContentResponse);
+  rpc UpdateSearchContentClick(UpdateSearchContentClickRequest) returns (.bale.common.Empty);
+}

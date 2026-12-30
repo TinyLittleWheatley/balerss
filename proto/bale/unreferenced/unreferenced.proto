@@ -1,0 +1,270 @@
+syntax = "proto3";
+
+package bale.unreferenced;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/unreferenced;baleunreferenced";
+
+// js 77673:nX
+message ChannelOpens {
+  repeated ChannelOpensPoint points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:nZ
+message ChannelOpensPoint {
+  int64 day = 1;
+  optional int32 active_users = 2;
+  optional double average_opens = 3;
+}
+
+// js 68242:en
+message CodeMessageDetails {
+  int32 code = 1;
+  string message = 2;
+  .bale.common.Metadata details = 3;
+}
+
+// js 77673:aD
+message CountryNumberRegisterAccountTimeLastTimeNameChanged {
+  string country_number = 1;
+  google.protobuf.Int64Value register_account_time = 2;
+  google.protobuf.Int64Value last_time_name_changed = 3;
+  google.protobuf.Int64Value last_time_avatar_changed = 4;
+  repeated .bale.common.GroupPeer common_groups = 5;
+  repeated ExtraInfo extra_info = 6;
+}
+
+// js 72645:to
+message DataVersionItemsVersion {
+  string data = 1;
+  int32 version = 2;
+  int32 items_version = 3;
+  bool is_changed = 4;
+}
+
+// js 77673:nK
+message Day {
+  int64 day = 1;
+  repeated int32 views = 2;
+}
+
+// js 46713:f
+message Empty {
+}
+
+// js 72645:ti
+message Empty2 {
+}
+
+// js 77673:oI
+message Empty3 {
+}
+
+// js 77673:aT
+message ExtraInfo {
+  Key key = 1;
+  Key value = 2;
+}
+
+// js 77673:nJ
+message HourlyViews {
+  repeated Day days = 1;
+  bool hidden = 2;
+}
+
+// js 77673:n$
+message JoinLeave {
+  repeated JoinLeavePoint points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:nW
+message JoinLeavePoint {
+  int64 day = 1;
+  optional int32 joins = 2;
+  optional int32 leaves = 3;
+}
+
+// js 77673:aS
+message Key {
+  string fa = 1;
+  string en = 2;
+}
+
+// js 77673:nx
+message Link {
+  string link = 1;
+}
+
+// js 77673:nA
+message LinkStatus {
+  int32 link_status = 1;
+}
+
+// js 55151:f
+message LocaleMessage {
+  string locale = 1;
+  string message = 2;
+}
+
+// js 77673:nB
+message Members {
+  repeated MembersPoint points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:nN
+message MembersJoinLeavePostViewsForwards {
+  Members members = 1;
+  JoinLeave join_leave = 2;
+  PostViewsForwards post_views_forwards = 3;
+  HourlyViews hourly_views = 4;
+  ChannelOpens channel_opens = 5;
+  Presence presence = 6;
+  Reactions reactions = 7;
+  PostViewsForwards story_views_forwards = 8;
+  Notifications notifications = 9;
+  repeated TopReaction top_reactions = 10;
+}
+
+// js 77673:nV
+message MembersPoint {
+  int64 day = 1;
+  optional int32 members = 2;
+}
+
+// js 96734:tC
+message MerchantIds {
+}
+
+// js 96734:tO
+message MerchantIdsMerchantToken {
+  MerchantIds merchant_ids = 1;
+  MerchantToken merchant_token = 2;
+}
+
+// js 96734:tT
+message MerchantToken {
+  string merchant_token = 1;
+}
+
+// js 77673:n4
+message Notifications {
+  repeated Point2 points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:nj
+message Peer {
+  .bale.common.GroupPeer peer = 1;
+}
+
+// js 77673:tu
+message PeerMessageIdPage {
+  .bale.common.ExPeer peer = 1;
+  .bale.common.MessageId message_id = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+// js 77673:n1
+message Point {
+  int64 day = 1;
+  optional int32 reactions = 2;
+}
+
+// js 77673:n3
+message Point2 {
+  int64 day = 1;
+  optional int32 muted = 2;
+  optional int32 unmuted = 3;
+}
+
+// js 77673:nY
+message Point3 {
+  int64 day = 1;
+  optional int32 views = 2;
+  optional int32 forwards = 3;
+  optional int32 reactions = 4;
+}
+
+// js 77673:nz
+message PostViewsForwards {
+  repeated Point3 points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:n0
+message Presence {
+  repeated PresencePoint points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:nQ
+message PresencePoint {
+  int64 day = 1;
+  optional int32 average_seconds = 2;
+}
+
+// js 62411:it
+message RateTitleDescription {
+  int32 rate = 1;
+  string title = 2;
+  string description = 3;
+  map<string, string> details = 4;
+  .bale.common.Metadata mt_details = 5;
+}
+
+// js 77673:n2
+message Reactions {
+  repeated Point points = 1;
+  bool hidden = 2;
+}
+
+// js 77673:o_
+message TokenUrlExpiresIn {
+  string token = 1;
+  string url = 2;
+  int64 expires_in = 3;
+}
+
+// js 77673:n5
+message TopReaction {
+  string code = 1;
+  int32 count = 2;
+}
+
+// js 96734:tI
+message UserCoupon {
+  int32 id = 1;
+  int64 credit = 2;
+  int64 expiration_date = 3;
+  int32 usage_percent = 4;
+  string title = 5;
+}
+
+// js 96734:tE
+message UserCoupons {
+  repeated UserCoupon user_coupons = 1;
+}
+
+// js 77673:aR
+message UserIdServiceMessageRidServiceMessageDate {
+  int32 user_id = 1;
+  int64 service_message_rid = 2;
+  int64 service_message_date = 3;
+}
+
+// js 77673:tl
+message UsersSeen {
+  int32 user_id = 1;
+}
+
+// js 77673:tp
+message UsersSeenCount {
+  repeated UsersSeen users_seen = 1;
+  int32 count = 2;
+}

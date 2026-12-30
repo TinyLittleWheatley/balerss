@@ -1,0 +1,469 @@
+syntax = "proto3";
+
+package bale.kifpool.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/kifpool/v1;kifpoolv1";
+
+// js 41741:k
+message CashOutRequest {
+  string request_id = 1;
+  string token = 2;
+  int64 amount = 3;
+  google.protobuf.StringValue account = 4;
+  google.protobuf.StringValue pan = 5;
+  google.protobuf.StringValue iban = 6;
+}
+
+// js 41741:I
+message CashOutResponse {
+  int64 reference_no = 1;
+}
+
+// js 41741:O
+message ChargeRequest {
+  string payment_token = 1;
+  int64 reference_no = 2;
+}
+
+// js 41741:P
+message ChargeResponse {
+}
+
+// js 41741:E
+message CheckChargePermissionRequest {
+  string payment_token = 1;
+}
+
+// js 41741:_
+message CheckChargePermissionResponse {
+}
+
+// js 41741:h
+message CreateKifpoolRequest {
+  google.protobuf.StringValue national_id = 1;
+}
+
+// js 41741:v
+message CreateKifpoolResponse {
+}
+
+// js 41741:et
+message CryptoCashOutRequest {
+  string request_id = 1;
+  int64 amount = 2;
+  google.protobuf.StringValue account = 3;
+  google.protobuf.StringValue pan = 4;
+  int32 pocket_type = 5;
+  google.protobuf.BoolValue is_merchant = 6;
+}
+
+// js 41741:ea
+message CryptoCashOutResponse {
+  int64 reference_no = 1;
+}
+
+// js 41741:en
+message CryptoInvoiceRequest {
+  string token = 1;
+  int32 page_size = 2;
+  int32 page_number = 3;
+}
+
+// js 41741:er
+message CryptoInvoiceResponse {
+  repeated Record records = 1;
+}
+
+// js 40417:E
+message CryptoPocket {
+  string pocket_id = 1;
+  int64 balance = 2;
+  string token = 3;
+  int32 pocket_type = 4;
+  bool is_merchant = 5;
+}
+
+// js 41741:ei
+message CryptoPurchaseRequest {
+  int32 amount = 1;
+  string src_token = 2;
+  string dst_token = 3;
+  string description = 4;
+  string terminal_id = 5;
+  string borna_trx_id = 6;
+}
+
+// js 41741:eo
+message CryptoPurchaseResponse {
+}
+
+// js 41741:ep
+message CryptoRefundRequest {
+  string token = 1;
+  int64 amount = 2;
+  int64 approval_code = 3;
+  string trx_ref_src = 4;
+}
+
+// js 41741:J
+message CryptoTransferRequest {
+  int64 amount = 1;
+  string src_token = 2;
+  string dst_token = 3;
+  google.protobuf.StringValue description = 4;
+  google.protobuf.StringValue dst_phone_no = 5;
+}
+
+// js 41741:Q
+message CryptoTransferResponse {
+  int64 amount = 1;
+  int64 date = 2;
+  int64 approval_code = 3;
+  string src_token = 4;
+  string dst_token = 5;
+}
+
+// js 41741:T
+message FeeInquiryRequest {
+  int64 amount = 1;
+  google.protobuf.Int32Value transaction_type = 2;
+  int32 pocket_type = 3;
+}
+
+// js 41741:w
+message FeeInquiryResponse {
+  int64 amount = 1;
+  int64 fee = 2;
+  google.protobuf.StringValue response_data = 3;
+}
+
+// js 41741:y
+message GetChargePaymentTokenRequest {
+  string token = 1;
+  int64 amount = 2;
+  int32 callback_type = 3;
+}
+
+// js 41741:em
+message GetCreditRequest {
+}
+
+// js 41741:eu
+message GetCreditResponse {
+  .bale.common.Date balance = 1;
+  bool has_credit = 2;
+}
+
+// js 41741:X
+message GetCryptoChargePaymentTokenRequest {
+  string token = 1;
+  int64 amount = 2;
+  string receiver_id = 3;
+}
+
+// js 41741:$
+message GetCryptoWalletsRequest {
+}
+
+// js 41741:ee
+message GetCryptoWalletsResponse {
+  repeated CryptoPocket my_crypto_wallets = 1;
+}
+
+// js 41741:z
+message GetKifpoolOwnerRequest {
+  string wallet_token = 1;
+}
+
+// js 41741:W
+message GetKifpoolOwnerResponse {
+  google.protobuf.StringValue first_name = 1;
+  google.protobuf.StringValue last_name = 2;
+  int32 wallet_status = 3;
+  int64 approval_code = 4;
+}
+
+// js 41741:F
+message GetKifpoolPointBalanceRequest {
+  string token = 1;
+}
+
+// js 41741:Y
+message GetKifpoolPointBalanceResponse {
+  repeated PointBalanceInfo point_balance_info = 1;
+}
+
+// js 41741:G
+message GetKifpoolPointDetailsRequest {
+  string token = 1;
+  int32 count = 2;
+  int32 page = 3;
+}
+
+// js 41741:q
+message GetKifpoolPointDetailsResponse {
+  repeated PointDetailsInfo point_details_info = 1;
+}
+
+// js 41741:U
+message GetKifpoolPointSummeryRequest {
+  string token = 1;
+}
+
+// js 41741:V
+message GetKifpoolPointSummeryResponse {
+  repeated PointSummeryInfo point_summery_info = 1;
+}
+
+// js 41741:Z
+message GetKifpoolTransactionPointRequest {
+  int32 transaction_id = 1;
+  int64 amount = 2;
+}
+
+// js 41741:K
+message GetKifpoolTransactionPointResponse {
+  int64 calculated_point = 1;
+  int64 point = 2;
+  int64 unit_amount = 3;
+}
+
+// js 41741:u
+message GetMyKifpoolsRequest {
+  google.protobuf.StringValue invocation_spot = 1;
+  int32 pocket_type = 2;
+}
+
+// js 41741:p
+message GetMyKifpoolsResponse {
+  repeated MyWallet my_wallets = 1;
+  google.protobuf.StringValue first_name = 2;
+  google.protobuf.StringValue last_name = 3;
+}
+
+// js 41741:S
+message InvoiceRequest {
+  string token = 1;
+  int32 page_size = 2;
+  int32 page_number = 3;
+}
+
+// js 41741:N
+message InvoiceResponse {
+  repeated Record records = 1;
+}
+
+// js 40417:@ng
+message MyWallet {
+  bool is_merchant = 1;
+  string app = 2;
+  int64 balance = 3;
+  string token = 4;
+  int32 level = 5;
+  google.protobuf.StringValue pan = 6;
+  google.protobuf.StringValue account = 7;
+  CryptoPocket crypto_pocket = 8;
+}
+
+// js 41741:eg
+message PayForMessageRequest {
+  int64 amount = 1;
+  int64 charge_amount = 2;
+  .bale.common.Msg message = 3;
+}
+
+// js 41741:ef
+message PayForMessageResponse {
+  int32 status = 1;
+  .bale.common.Offset payment_token = 2;
+}
+
+// js 41741:b
+message PaymentTokenPaymentUrl {
+  string payment_token = 1;
+  string payment_url = 2;
+}
+
+// js 40417:@TQ
+message PointBalanceInfo {
+  int64 total_point = 1;
+  int64 redeem_point = 2;
+  int64 burn_point = 3;
+  int64 available_point = 4;
+  int32 currency = 5;
+  string currency_name = 6;
+}
+
+// js 40417:@nP
+message PointDetailsInfo {
+  int64 transaction_date_time = 1;
+  int32 transaction_type = 2;
+  string campaign_name = 3;
+  int64 point = 4;
+  int32 op_type = 5;
+  google.protobuf.StringValue process_name = 6;
+  google.protobuf.StringValue description = 7;
+}
+
+// js 40417:@B7
+message PointSummeryInfo {
+  int32 key = 1;
+  int64 value = 2;
+}
+
+// js 41741:B
+message PurchaseMessageRequest {
+  .bale.common.Msg history_id = 2;
+  .bale.common.Date amount = 3;
+  google.protobuf.StringValue description = 4;
+}
+
+// js 41741:R
+message PurchaseMessageResponse {
+}
+
+// js 41741:M
+message PurchaseMessageWithChargeRequest {
+  .bale.common.Msg history_id = 2;
+  .bale.common.Date amount = 3;
+  google.protobuf.StringValue description = 4;
+  int64 charge_amount = 5;
+}
+
+// js 41741:D
+message PurchaseMessageWithChargeResponse {
+  string payment_token = 1;
+}
+
+// js 41741:es
+message PurchaseRequest {
+  int64 amount = 1;
+  string dst_token = 2;
+  string src_token = 3;
+  string description = 4;
+  .bale.common.IsStream use_credit = 5;
+  google.protobuf.Int32Value coupon_id = 6;
+  google.protobuf.StringValue terminal_no = 7;
+  google.protobuf.Int64Value stan = 8;
+}
+
+// js 41741:el
+message PurchaseResponse {
+}
+
+// js 41741:ed
+message PurchaseWithChargeRequest {
+  int64 amount = 1;
+  string dst_token = 2;
+  string src_token = 3;
+  string description = 4;
+  int64 charge_amount = 5;
+  .bale.common.IsStream use_credit = 6;
+  google.protobuf.Int32Value coupon_id = 7;
+  google.protobuf.StringValue terminal_no = 8;
+  google.protobuf.Int64Value stan = 9;
+}
+
+// js 41741:ec
+message PurchaseWithChargeResponse {
+  string payment_token = 1;
+}
+
+// js 40417:@L3
+message Record {
+  int64 amount = 1;
+  int32 transaction_type = 2;
+  string app = 3;
+  int64 date = 4;
+  int64 credit_debit = 5;
+  int64 approval_code = 6;
+  string trx_ref = 7;
+}
+
+// js 41741:A
+message TransferRequest {
+  string source_token = 1;
+  google.protobuf.StringValue destination_token = 2;
+  google.protobuf.StringValue destination_phone = 3;
+  google.protobuf.Int32Value destination_userid = 4;
+  int64 amount = 5;
+  google.protobuf.StringValue description = 6;
+}
+
+// js 41741:j
+message TransferResponse {
+}
+
+// js 41741:g
+message UpgradeKifpoolRequest {
+  string token = 1;
+  google.protobuf.StringValue national_id = 2;
+  google.protobuf.StringValue card_no = 3;
+  google.protobuf.StringValue account_no = 4;
+  string remain_reference_number = 5;
+}
+
+// js 41741:f
+message UpgradeKifpoolResponse {
+  int32 level = 1;
+}
+
+// js 41741:x
+message VerifyCashOutKifpoolRequest {
+  string token = 1;
+}
+
+// js 41741:C
+message VerifyCashOutKifpoolResponse {
+  string account_no = 1;
+  google.protobuf.StringValue first_name = 2;
+  google.protobuf.StringValue last_name = 3;
+}
+
+// js 41741:H
+message VerifyPurchaseMessageRequest {
+  .bale.common.Msg history_id = 1;
+}
+
+// js 41741:L
+message VerifyPurchaseMessageResponse {
+  .bale.common.Date amount = 1;
+  google.protobuf.StringValue payment_type_title = 2;
+  google.protobuf.StringValue payment_title = 3;
+}
+
+service Kifpool {
+  rpc CashOut(CashOutRequest) returns (CashOutResponse);
+  rpc Charge(ChargeRequest) returns (ChargeResponse);
+  rpc CheckChargePermission(CheckChargePermissionRequest) returns (CheckChargePermissionResponse);
+  rpc CreateKifpool(CreateKifpoolRequest) returns (CreateKifpoolResponse);
+  rpc CryptoCashOut(CryptoCashOutRequest) returns (CryptoCashOutResponse);
+  rpc CryptoInvoice(CryptoInvoiceRequest) returns (CryptoInvoiceResponse);
+  rpc CryptoPurchase(CryptoPurchaseRequest) returns (CryptoPurchaseResponse);
+  rpc CryptoRefund(CryptoRefundRequest) returns (.bale.common.Empty);
+  rpc CryptoTransfer(CryptoTransferRequest) returns (CryptoTransferResponse);
+  rpc FeeInquiry(FeeInquiryRequest) returns (FeeInquiryResponse);
+  rpc GetChargePaymentToken(GetChargePaymentTokenRequest) returns (PaymentTokenPaymentUrl);
+  rpc GetCredit(GetCreditRequest) returns (GetCreditResponse);
+  rpc GetCryptoChargePaymentToken(GetCryptoChargePaymentTokenRequest) returns (PaymentTokenPaymentUrl);
+  rpc GetCryptoWallets(GetCryptoWalletsRequest) returns (GetCryptoWalletsResponse);
+  rpc GetKifpoolOwner(GetKifpoolOwnerRequest) returns (GetKifpoolOwnerResponse);
+  rpc GetKifpoolPointBalance(GetKifpoolPointBalanceRequest) returns (GetKifpoolPointBalanceResponse);
+  rpc GetKifpoolPointDetails(GetKifpoolPointDetailsRequest) returns (GetKifpoolPointDetailsResponse);
+  rpc GetKifpoolPointSummery(GetKifpoolPointSummeryRequest) returns (GetKifpoolPointSummeryResponse);
+  rpc GetKifpoolTransactionPoint(GetKifpoolTransactionPointRequest) returns (GetKifpoolTransactionPointResponse);
+  rpc GetMyKifpools(GetMyKifpoolsRequest) returns (GetMyKifpoolsResponse);
+  rpc Invoice(InvoiceRequest) returns (InvoiceResponse);
+  rpc PayForMessage(PayForMessageRequest) returns (PayForMessageResponse);
+  rpc Purchase(PurchaseRequest) returns (PurchaseResponse);
+  rpc PurchaseMessage(PurchaseMessageRequest) returns (PurchaseMessageResponse);
+  rpc PurchaseMessageWithCharge(PurchaseMessageWithChargeRequest) returns (PurchaseMessageWithChargeResponse);
+  rpc PurchaseWithCharge(PurchaseWithChargeRequest) returns (PurchaseWithChargeResponse);
+  rpc Transfer(TransferRequest) returns (TransferResponse);
+  rpc UpgradeKifpool(UpgradeKifpoolRequest) returns (UpgradeKifpoolResponse);
+  rpc VerifyCashOutKifpool(VerifyCashOutKifpoolRequest) returns (VerifyCashOutKifpoolResponse);
+  rpc VerifyPurchaseMessage(VerifyPurchaseMessageRequest) returns (VerifyPurchaseMessageResponse);
+}

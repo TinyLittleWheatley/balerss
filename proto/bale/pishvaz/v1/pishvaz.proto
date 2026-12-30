@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package bale.pishvaz.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/pishvaz/v1;pishvazv1";
+
+// js 22894:_
+message AppVersionData {
+  int32 app_version = 1;
+  string title = 2;
+  string sub_title = 3;
+  google.protobuf.StringValue description = 4;
+  repeated string change_logs = 5;
+  .bale.common.FileLocation app_file_location = 6;
+  int32 view_count = 7;
+  int32 click_count = 8;
+  int32 type = 9;
+  int32 id = 10;
+  int32 file_size = 11;
+  string app_version_name = 12;
+}
+
+// js 22894:B
+message Banner {
+  .bale.common.FileLocation file_location = 1;
+  google.protobuf.StringValue link = 2;
+}
+
+// js 22894:I
+message BasicBanner {
+  .bale.common.FileLocation file_location = 1;
+  string page_title = 2;
+  repeated Section sections = 3;
+}
+
+// js 22894:L
+message Card {
+  .bale.common.ExPeer peer = 1;
+  google.protobuf.StringValue title = 2;
+  google.protobuf.StringValue description = 3;
+  int32 action_type = 4;
+}
+
+// js 22894:P
+message Content {
+  Banner banner = 1;
+  GifBanner gif_banner = 2;
+}
+
+// js 22894:A
+message DialogListBanner {
+  int32 id = 1;
+  int32 view_count = 2;
+  int32 click_count = 3;
+  BasicBanner basic_banner = 4;
+  PeerBanner peer_banner = 5;
+}
+
+// js 22894:S
+message EventBar {
+  int32 id = 1;
+  int32 view_count = 2;
+  int32 click_count = 3;
+  string title_text = 4;
+  string button_text = 5;
+  string content_link = 6;
+  int64 expire_time_in_mills = 7;
+  bool has_timer = 8;
+  int32 colors_set_number = 9;
+}
+
+// js 22894:V
+message GetMarketingToolsConfigRequest {
+}
+
+// js 22894:D
+message GetMarketingToolsConfigResponse {
+  InApp in_app = 1;
+  EventBar event_bar = 2;
+  DialogListBanner dialog_list_banner = 3;
+  AppVersionData app_version_data = 4;
+}
+
+// js 22894:z
+message GetOnboardingPageDataRequest {
+}
+
+// js 22894:G
+message GetOnboardingPageDataResponse {
+  string title = 1;
+  repeated Section sections = 2;
+}
+
+// js 22894:O
+message GifBanner {
+  .bale.common.FileLocation file_location = 1;
+  int32 file_size = 2;
+  string mime_type = 3;
+  string file_name = 4;
+  .bale.common.Thumb thumb = 5;
+  int32 width = 6;
+  int32 height = 7;
+}
+
+// js 22894:E
+message InApp {
+  int32 id = 1;
+  int32 view_count = 2;
+  int32 click_count = 3;
+  string title_text = 4;
+  string body_text = 5;
+  string start_button_text = 6;
+  string start_button_link = 7;
+  .bale.common.FileLocation file_location = 8;
+  int64 expire_time_in_mills = 9;
+}
+
+// js 22894:N
+message PeerBanner {
+  .bale.common.ExPeer peer = 1;
+  google.protobuf.StringValue banner_url = 2;
+  string title = 3;
+  string description = 4;
+  bool is_started_or_joined = 5;
+}
+
+// js 22894:j
+message Section {
+  google.protobuf.StringValue title = 1;
+  Content content = 2;
+  repeated Card cards = 3;
+  int32 card_type = 4;
+}
+
+// js 22894:U
+message SetMarketingToolActionRequest {
+  int32 id = 1;
+  int32 action_type = 2;
+}
+
+service Pishvaz {
+  rpc GetMarketingToolsConfig(GetMarketingToolsConfigRequest) returns (GetMarketingToolsConfigResponse);
+  rpc GetOnboardingPageData(GetOnboardingPageDataRequest) returns (GetOnboardingPageDataResponse);
+  rpc SetMarketingToolAction(SetMarketingToolActionRequest) returns (.bale.common.Empty);
+}

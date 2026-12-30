@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package bale.balebank.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/balebank/v1;balebankv1";
+
+// js 43301:u
+message GetBalanceRequest {
+}
+
+// js 43301:d
+message GetBalanceResponse {
+  int64 balance = 1;
+  int64 rial_balance = 2;
+}
+
+// js 43301:l
+message GetFixIncomeBalanceRequest {
+}
+
+// js 43301:f
+message GetFixIncomeBalanceResponse {
+  int64 balance = 1;
+  int64 profit = 2;
+}
+
+// js 43301:k
+message GetWinnerIDsRequest {
+  int64 gift_packet_id = 1;
+}
+
+// js 43301:h
+message GetWinnerIDsResponse {
+  repeated Winner winners = 1;
+}
+
+// js 43301:I
+message OpenGoldGiftPacketRequest {
+  int64 gift_packet_id = 1;
+}
+
+// js 43301:E
+message OpenGoldGiftPacketResponse {
+  int64 opened_count = 1;
+  int64 self_win_amount = 2;
+  int64 rank = 3;
+  repeated .bale.common.GiftReceiver gift_receivers = 4;
+  int32 status = 5;
+  google.protobuf.Int64Value verification_deadline = 6;
+}
+
+// js 43301:p
+message SendGoldGiftPacketRequest {
+  int64 amount = 2;
+  int64 count = 3;
+  string description = 4;
+  int32 giving_type = 5;
+  int64 random_id = 6;
+  .bale.common.Participant peer = 7;
+}
+
+// js 43301:b
+message SendGoldGiftPacketResponse {
+  int64 gift_packet_id = 1;
+}
+
+// js 43301:T
+message Winner {
+  int64 user_ids = 1;
+  int64 amount = 2;
+}
+
+service GoldWallet {
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse);
+  rpc GetFixIncomeBalance(GetFixIncomeBalanceRequest) returns (GetFixIncomeBalanceResponse);
+}
+
+service GoldGiftPacket {
+  rpc GetWinnerIDs(GetWinnerIDsRequest) returns (GetWinnerIDsResponse);
+  rpc OpenGoldGiftPacket(OpenGoldGiftPacketRequest) returns (OpenGoldGiftPacketResponse);
+  rpc SendGoldGiftPacket(SendGoldGiftPacketRequest) returns (SendGoldGiftPacketResponse);
+}

@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package bale.sarrafi.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/sarrafi/v1;sarrafiv1";
+
+// js 31547:S
+message Ask {
+  string price = 1;
+  string quantity = 2;
+}
+
+// js 31547:B
+message AuthenticateUserRequest {
+  string national_code = 1;
+  string account_number = 2;
+}
+
+// js 31547:N
+message BalanceEUR {
+  int32 currency = 1;
+  string total = 2;
+  string held = 3;
+  string available = 4;
+  string stat_irr = 5;
+  string stat_usd = 6;
+  string stat_eur = 7;
+}
+
+// js 31547:Y
+message CreateOrderRequest {
+  int32 symbol = 1;
+  int32 side = 2;
+  string price = 3;
+  string quantity = 4;
+}
+
+// js 31547:Q
+message GetChargeTokenRequest {
+  int32 currency = 1;
+  string amount = 2;
+}
+
+// js 31547:Z
+message GetChargeTokenResponse {
+  string token_url = 1;
+}
+
+// js 31547:H
+message GetDepthRequest {
+  int32 symbol = 1;
+  optional int32 limit = 2;
+}
+
+// js 31547:K
+message GetDepthResponse {
+  MarketDepth market_depth = 1;
+}
+
+// js 31547:J
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+// js 31547:ee
+message GetOrderResponse {
+  Order order = 1;
+  repeated Trade trades = 2;
+}
+
+// js 31547:X
+message GetOrdersRequest {
+}
+
+// js 31547:$
+message GetOrdersResponse {
+  repeated Order orders = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+// js 31547:D
+message GetSessionRequest {
+  int32 symbol = 1;
+}
+
+// js 31547:W
+message GetSessionResponse {
+  int64 open_at = 1;
+  int64 close_at = 2;
+  string opening_price = 3;
+  string broker_fee_percentage = 4;
+  string market_fee_percentage = 5;
+  string price_tolerance_percentage = 6;
+  string quantity_tick_size = 7;
+}
+
+// js 31547:q
+message GetTickersRequest {
+}
+
+// js 31547:V
+message GetTickersResponse {
+  Usd usd = 1;
+  Usd euro = 2;
+}
+
+// js 31547:F
+message GetWalletRequest {
+}
+
+// js 31547:G
+message GetWalletResponse {
+  Wallet wallet = 1;
+}
+
+// js 31547:R
+message MarketDepth {
+  string last_price = 1;
+  repeated Ask bids = 2;
+  repeated Ask asks = 3;
+}
+
+// js 31547:A
+message Order {
+  string uid = 1;
+  int32 symbol = 2;
+  int32 side = 3;
+  string price = 4;
+  string quantity = 5;
+  string filled = 6;
+  int32 status = 7;
+  repeated string rejection_reasons = 8;
+  int64 created_at = 9;
+}
+
+// js 31547:O
+message Trade {
+  string uid = 1;
+  string tenant_id = 2;
+  int32 symbol = 3;
+  int64 price = 4;
+  float quantity = 5;
+  string session_id = 6;
+  Order maker_order = 7;
+  int64 maker_fee = 8;
+  Order taker_order = 9;
+  int64 taker_fee = 10;
+  string buy_proposal_id = 11;
+  string sell_proposal_id = 12;
+  int32 status = 13;
+  int64 created_at = 14;
+}
+
+// js 31547:w
+message Usd {
+  int32 symbol = 1;
+  string last_price = 2;
+}
+
+// js 31547:E
+message Wallet {
+  string id = 1;
+  BalanceEUR balance_irr = 2;
+  BalanceEUR balance_usd = 3;
+  BalanceEUR balance_eur = 4;
+}
+
+service Sarrafi {
+  rpc AuthenticateUser(AuthenticateUserRequest) returns (.bale.common.Empty);
+  rpc CreateOrder(CreateOrderRequest) returns (.bale.common.Empty);
+  rpc GetChargeToken(GetChargeTokenRequest) returns (GetChargeTokenResponse);
+  rpc GetDepth(GetDepthRequest) returns (GetDepthResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+  rpc GetOrders(GetOrdersRequest) returns (GetOrdersResponse);
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  rpc GetTickers(GetTickersRequest) returns (GetTickersResponse);
+  rpc GetWallet(GetWalletRequest) returns (GetWalletResponse);
+}

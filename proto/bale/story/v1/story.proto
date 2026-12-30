@@ -1,0 +1,519 @@
+syntax = "proto3";
+
+package bale.story.v1;
+
+import "bale/common/common.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/story/v1;storyv1";
+
+// js 73941:ef
+message AddBotStoryRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  MediaStory media_story = 2;
+  TextStory text_story = 3;
+  repeated int32 tag_ids = 4;
+  int32 expiration_type = 5;
+}
+
+// js 73941:ey
+message AddChannelStoryRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  MediaStory media_story = 2;
+  bool has_reply = 3;
+  repeated int32 tag_ids = 4;
+  int32 expiration_type = 5;
+  TextStory text_story = 6;
+}
+
+// js 73941:eu
+message AddStoryRequest {
+  MediaStory media_story = 1;
+  TextStory text_story = 2;
+  repeated int32 tag_ids = 10;
+  int32 expiration_type = 11;
+  int32 exception_type = 12;
+}
+
+// js 73941:eo
+message AttendanceConfig {
+  int32 count = 1;
+}
+
+// js 73941:R
+message BotStory {
+  string id = 1;
+  int32 owner_user_id = 2;
+  google.protobuf.StringValue reaction = 3;
+  int64 created_at = 4;
+  MediaStory story_content = 5;
+  bool has_reply = 6;
+  .bale.common.ExPeer ex_peer = 7;
+  bool has_widget = 8;
+  repeated int32 tag_ids = 9;
+  int32 story_content_type = 10;
+  repeated Reaction reactions = 11;
+  bool is_hidden = 12;
+  StoryTags story_tags = 13;
+}
+
+// js 73941:em
+message CanAddBotStoryRequest {
+  int32 bot_user_id = 1;
+}
+
+// js 73941:eh
+message CanAddBotStoryResponse {
+  bool can_add_bot_story = 1;
+}
+
+// js 73941:eJ
+message CheckLinkValidityRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  string link = 2;
+}
+
+// js 73941:U
+message Config {
+  int32 user_id = 1;
+  repeated int32 exception_user_ids = 2;
+  int32 exception = 3;
+  int64 created_at = 4;
+  bool is_active = 5;
+  bool exception_toggle = 6;
+}
+
+// js 73941:Z
+message Coordinate {
+  float x = 1;
+  float y = 2;
+}
+
+// js 73941:B
+message Emoji {
+  string emoji = 1;
+}
+
+// js 73941:eS
+message GetAllStoriesRequest {
+  int32 optimization = 1;
+}
+
+// js 73941:eb
+message GetAllStoriesResponse {
+  repeated UserStory user_stories = 1;
+  repeated Result channel_stories = 2;
+  repeated BotStory bot_stories = 3;
+  repeated PopularityList popularity_list = 4;
+  repeated Result most_popular_stories = 5;
+}
+
+// js 73941:eA
+message GetBotStoriesRequest {
+}
+
+// js 73941:eI
+message GetBotStoriesResponse {
+  repeated BotStory result = 1;
+  repeated PopularityList popularity_list = 2;
+}
+
+// js 73941:ek
+message GetChannelStoriesRequest {
+}
+
+// js 73941:eT
+message GetChannelStoriesResponse {
+  repeated Result result = 1;
+  repeated PopularityList popularity_list = 2;
+}
+
+// js 73941:eB
+message GetDefaultStoryBackgroundsRequest {
+}
+
+// js 73941:eD
+message GetDefaultStoryBackgroundsResponse {
+  repeated MediaStory default_story_backgrounds = 1;
+}
+
+// js 73941:eV
+message GetMostPopularStoriesRequest {
+  google.protobuf.BoolValue get_special_stories = 1;
+  int32 optimization = 2;
+}
+
+// js 73941:eF
+message GetMostPopularStoriesResponse {
+  repeated Result result = 1;
+  repeated PopularityList popularity_list = 2;
+}
+
+// js 73941:eX
+message GetStoriesByListRequest {
+  repeated .bale.common.ExPeer ex_peers = 1;
+}
+
+// js 73941:eZ
+message GetStoriesByListResponse {
+  repeated UserStory user_stories = 1;
+  repeated Result channel_stories = 2;
+  repeated BotStory bot_stories = 3;
+}
+
+// js 73941:ew
+message GetStoriesRequest {
+  google.protobuf.BoolValue get_unmutual = 1;
+}
+
+// js 73941:eC
+message GetStoriesResponse {
+  repeated UserStory result = 1;
+  repeated PopularityList popularity_list = 2;
+}
+
+// js 73941:ej
+message GetStoryByIdRequest {
+  string story_id = 1;
+}
+
+// js 73941:eN
+message GetStoryByIdResponse {
+  UserStory result = 1;
+  Result channel_story_result = 2;
+  BotStory bot_story_result = 3;
+}
+
+// js 73941:eQ
+message GetStoryReactionEmojisRequest {
+}
+
+// js 73941:eq
+message GetStoryReactionEmojisResponse {
+  repeated Emoji emojis = 1;
+}
+
+// js 73941:eK
+message GetStoryTagsRequest {
+}
+
+// js 73941:e$
+message GetStoryTagsResponse {
+  repeated StoryTags tags = 1;
+}
+
+// js 73941:ez
+message GetStoryWidgetsRequest {
+  string story_id = 1;
+}
+
+// js 73941:eY
+message GetStoryWidgetsResponse {
+  repeated Widget widgets = 1;
+}
+
+// js 73941:eR
+message GetUserPrivacyConfigRequest {
+}
+
+// js 73941:eO
+message GetUserPrivacyConfigResponse {
+  repeated Config result = 1;
+}
+
+// js 73941:eU
+message GetUserStoryConfigRequest {
+  repeated int32 key = 1;
+  .bale.common.ExPeer ex_peer = 2;
+}
+
+// js 73941:eW
+message GetUserStoryConfigResponse {
+  repeated GetUserStoryConfigResponseConfig config = 1;
+}
+
+// js 73941:ei
+message GetUserStoryConfigResponseConfig {
+  int32 key = 1;
+  Config privacy_config = 10;
+  ReplyConfig reply_config = 11;
+  TextStoryBackgroundConfig text_story_background_config = 13;
+  IgnoredUnmutualContactsConfig ignored_unmutual_contacts_config = 14;
+  NotificationConfig notification_config = 15;
+  TagsConfig tags_config = 16;
+  PopularStoryChannelBlacklistConfig popular_story_channel_blacklist_config = 17;
+  AttendanceConfig attendance_config = 18;
+  HiddenPeersConfig hidden_peers_config = 19;
+}
+
+// js 73941:e_
+message GetViewersCountRequest {
+  string story_id = 1;
+}
+
+// js 73941:eP
+message GetViewersCountResponse {
+  int32 view_count = 1;
+  int32 like_count = 2;
+  int32 link_click_count = 3;
+  int32 emoji_count = 4;
+  int32 restory_count = 5;
+}
+
+// js 73941:ev
+message GetViewersRequest {
+  string story_id = 1;
+  Pagination pagination = 2;
+}
+
+// js 73941:ex
+message GetViewersResponse {
+  repeated Viewer viewers = 1;
+  int32 view_count = 2;
+  int32 like_count = 3;
+  int32 link_click_count = 4;
+  int32 emoji_count = 5;
+  int32 restory_count = 6;
+}
+
+// js 73941:ee
+message HiddenPeersConfig {
+  repeated .bale.common.ExPeer peers = 1;
+}
+
+// js 73941:et
+message IgnoredUnmutualContactsConfig {
+}
+
+// js 73941:W
+message LinkWidget {
+  string link = 1;
+  string title = 2;
+}
+
+// js 73941:D
+message MediaStory {
+  .bale.common.FileLocation file_location = 1;
+  .bale.common.Thumb fast_thumb = 2;
+  int64 file_size = 3;
+  Video video = 4;
+  repeated Widget widget = 5;
+}
+
+// js 73941:er
+message NotificationConfig {
+  bool is_active = 1;
+}
+
+// js 73941:Y
+message Pagination {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+// js 73941:H
+message PollWidget {
+  string question = 1;
+}
+
+// js 73941:ea
+message PopularStoryChannelBlacklistConfig {
+}
+
+// js 73941:es
+message PopularityList {
+  .bale.common.ExPeer ex_peer = 1;
+  float popularity = 2;
+}
+
+// js 73941:Q
+message Position {
+  repeated Coordinate coordinates = 1;
+}
+
+// js 73941:G
+message PostWidget {
+  string link = 1;
+}
+
+// js 73941:eE
+message ReactToStoryRequest {
+  string story_id = 1;
+  string reaction = 2;
+  int32 type = 3;
+  int32 reaction_type = 4;
+  google.protobuf.StringValue reaction_text = 5;
+}
+
+// js 73941:M
+message Reaction {
+  int32 reaction_type = 1;
+  google.protobuf.StringValue reaction_text = 2;
+}
+
+// js 73941:eg
+message RemoveStoryRequest {
+  string story_id = 1;
+}
+
+// js 73941:J
+message ReplyConfig {
+  bool has_reply = 1;
+}
+
+// js 73941:X
+message RestoryWidget {
+  string story_id = 1;
+  .bale.common.ExPeer ex_peer = 2;
+}
+
+// js 73941:N
+message Result {
+  string id = 1;
+  int32 owner_user_id = 2;
+  google.protobuf.StringValue reaction = 3;
+  int64 created_at = 4;
+  MediaStory story_content = 5;
+  bool has_reply = 6;
+  .bale.common.ExPeer ex_peer = 7;
+  bool has_widget = 8;
+  repeated int32 tag_ids = 9;
+  int32 story_content_type = 10;
+  repeated Reaction reactions = 11;
+  bool is_hidden = 12;
+  StoryTags story_tags = 13;
+}
+
+// js 73941:eL
+message SetUserPrivacyConfigRequest {
+  Config config = 1;
+}
+
+// js 73941:eM
+message SetUserPrivacyConfigResponse {
+}
+
+// js 73941:eH
+message SetUserStoryConfigRequest {
+  int32 set_type = 1;
+  GetUserStoryConfigResponseConfig config = 2;
+  .bale.common.ExPeer ex_peer = 3;
+}
+
+// js 73941:eG
+message SetUserStoryConfigResponse {
+}
+
+// js 73941:O
+message StoryContent {
+  MediaStory media = 1;
+  TextStory text = 2;
+}
+
+// js 73941:ep
+message StoryId {
+  string story_id = 1;
+}
+
+// js 73941:K
+message StoryTags {
+  int32 id = 1;
+  string title = 2;
+  string color = 3;
+}
+
+// js 73941:$
+message TagsConfig {
+  repeated StoryTags tags = 1;
+}
+
+// js 73941:F
+message TextStory {
+  string text = 1;
+  TextStoryConfig config = 2;
+}
+
+// js 73941:en
+message TextStoryBackgroundConfig {
+  repeated MediaStory backgrounds = 1;
+}
+
+// js 73941:z
+message TextStoryConfig {
+  string text_font = 1;
+  string background_color = 2;
+  string text_color = 3;
+}
+
+// js 73941:j
+message UserStory {
+  string id = 1;
+  int32 owner_user_id = 2;
+  google.protobuf.StringValue reaction = 3;
+  int64 created_at = 4;
+  StoryContent story_content = 5;
+  bool has_widget = 6;
+  bool has_reply = 7;
+  bool is_hidden = 8;
+  bool is_mutual = 9;
+  repeated int32 tag_ids = 10;
+  int32 story_content_type = 11;
+  repeated Reaction reactions = 12;
+  int32 exception_type = 13;
+  StoryTags story_tags = 14;
+}
+
+// js 73941:V
+message Video {
+  .bale.common.FileLocation file_location = 1;
+  .bale.common.Thumb fast_thumb = 2;
+  int64 file_size = 3;
+  float duration = 4;
+  string format = 5;
+}
+
+// js 73941:L
+message Viewer {
+  string reaction = 1;
+  int32 user_id = 2;
+  int64 reacted_at = 3;
+  repeated Reaction reaction_data = 4;
+}
+
+// js 73941:q
+message Widget {
+  string id = 1;
+  int32 type = 2;
+  Position position = 3;
+  LinkWidget link_widget = 20;
+  PollWidget poll_widget = 21;
+  PostWidget post_widget = 22;
+  RestoryWidget restory_widget = 23;
+}
+
+service Story {
+  rpc AddBotStory(AddBotStoryRequest) returns (StoryId);
+  rpc AddChannelStory(AddChannelStoryRequest) returns (StoryId);
+  rpc AddStory(AddStoryRequest) returns (StoryId);
+  rpc CanAddBotStory(CanAddBotStoryRequest) returns (CanAddBotStoryResponse);
+  rpc CheckLinkValidity(CheckLinkValidityRequest) returns (.bale.common.Empty);
+  rpc GetAllStories(GetAllStoriesRequest) returns (GetAllStoriesResponse);
+  rpc GetBotStories(GetBotStoriesRequest) returns (GetBotStoriesResponse);
+  rpc GetChannelStories(GetChannelStoriesRequest) returns (GetChannelStoriesResponse);
+  rpc GetDefaultStoryBackgrounds(GetDefaultStoryBackgroundsRequest) returns (GetDefaultStoryBackgroundsResponse);
+  rpc GetMostPopularStories(GetMostPopularStoriesRequest) returns (GetMostPopularStoriesResponse);
+  rpc GetStories(GetStoriesRequest) returns (GetStoriesResponse);
+  rpc GetStoriesByList(GetStoriesByListRequest) returns (GetStoriesByListResponse);
+  rpc GetStoryById(GetStoryByIdRequest) returns (GetStoryByIdResponse);
+  rpc GetStoryReactionEmojis(GetStoryReactionEmojisRequest) returns (GetStoryReactionEmojisResponse);
+  rpc GetStoryTags(GetStoryTagsRequest) returns (GetStoryTagsResponse);
+  rpc GetStoryWidgets(GetStoryWidgetsRequest) returns (GetStoryWidgetsResponse);
+  rpc GetUserPrivacyConfig(GetUserPrivacyConfigRequest) returns (GetUserPrivacyConfigResponse);
+  rpc GetUserStoryConfig(GetUserStoryConfigRequest) returns (GetUserStoryConfigResponse);
+  rpc GetViewers(GetViewersRequest) returns (GetViewersResponse);
+  rpc GetViewersCount(GetViewersCountRequest) returns (GetViewersCountResponse);
+  rpc ReactToStory(ReactToStoryRequest) returns (.bale.common.Empty);
+  rpc RemoveStory(RemoveStoryRequest) returns (.bale.common.Empty);
+  rpc SetUserPrivacyConfig(SetUserPrivacyConfigRequest) returns (SetUserPrivacyConfigResponse);
+  rpc SetUserStoryConfig(SetUserStoryConfigRequest) returns (SetUserStoryConfigResponse);
+}

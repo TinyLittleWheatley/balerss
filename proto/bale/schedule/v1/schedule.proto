@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package bale.schedule.v1;
+
+import "bale/common/common.proto";
+
+option go_package = "github.com/TinyLittleWheatley/balerss/gen/bale/schedule/v1;schedulev1";
+
+// js 77673:oe
+message ExecuteTaskNowRequest {
+  int64 task_id = 1;
+}
+
+// js 77673:ot
+message ListTasksRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  int32 type = 2;
+  int32 status = 3;
+}
+
+// js 77673:oi
+message ListTasksResponse {
+  repeated Task tasks = 1;
+}
+
+// js 4022:f
+message Payload {
+  TaskSendMessage task_send_message = 1;
+  TaskDeleteMessage task_delete_message = 2;
+  TaskSendMultiMediaMessage task_send_multi_media_message = 3;
+}
+
+// js 77673:a3
+message PeersWithScheduleTaskRequest {
+}
+
+// js 77673:a4
+message PeersWithScheduleTaskResponse {
+  repeated .bale.common.ExPeer ex_peer = 1;
+}
+
+// js 77673:a7
+message ReScheduleTaskRequest {
+  int64 task_id = 1;
+  ScheduledAt scheduled_at = 2;
+  Payload payload = 3;
+}
+
+// js 77673:a5
+message ScheduleTaskRequest {
+  .bale.common.ExPeer ex_peer = 1;
+  ScheduledAt scheduled_at = 2;
+  Payload payload = 3;
+}
+
+// js 77673:a9
+message ScheduleTaskResponse {
+  int64 task_id = 1;
+}
+
+// js 76613:@Dc
+message ScheduledAt {
+  int64 seconds = 1;
+  int32 nanos = 2;
+}
+
+// js 4022:@t2
+message Task {
+  int64 task_id = 1;
+  int32 task_type = 2;
+  int32 status = 3;
+  .bale.common.ExPeer ex_peer = 4;
+  ScheduledAt scheduled_at = 5;
+  Payload payload = 6;
+}
+
+// js 4022:v
+message TaskDeleteMessage {
+  .bale.common.DeleteMessageRequest delete_message = 1;
+}
+
+// js 4022:k
+message TaskSendMessage {
+  .bale.common.SendMessageRequest send_message = 1;
+  repeated .bale.common.QuotedMessage quoted_message = 2;
+}
+
+// js 4022:h
+message TaskSendMultiMediaMessage {
+  .bale.common.SendMultiMediaMessageRequest send_multi_media_message = 1;
+  .bale.common.QuotedMessage quoted_message = 2;
+}
+
+// js 77673:a8
+message UnScheduleTaskRequest {
+}
+
+// js 77673:a6
+message UnScheduleTaskResponse {
+}
+
+service Scheduler {
+  rpc ExecuteTaskNow(ExecuteTaskNowRequest) returns (.bale.common.Empty);
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc PeersWithScheduleTask(PeersWithScheduleTaskRequest) returns (PeersWithScheduleTaskResponse);
+  rpc ReScheduleTask(ReScheduleTaskRequest) returns (.bale.common.Empty);
+  rpc ScheduleTask(ScheduleTaskRequest) returns (ScheduleTaskResponse);
+  rpc UnScheduleTask(UnScheduleTaskRequest) returns (UnScheduleTaskResponse);
+}
