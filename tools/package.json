@@ -1,1 +1,0 @@
-{ "name": "bale-proto-tools", "private": true, "type": "module", "dependencies": { "acorn": "^8.14.0" } }

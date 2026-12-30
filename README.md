@@ -46,21 +46,19 @@ Other endpoints:
 
 ## Generate Go
 
-    protoc -I proto \
-      --go_out=. --go_opt=module=github.com/you/balecli \
-      --go-grpc_out=. --go-grpc_opt=module=github.com/you/balecli \
-      $(find proto -name '*.proto')
-
-Replace `github.com/you/balecli` with your module path, and also pass it as `--go-module` when regenerating.
-
-## Regenerate after a new Bale build
-
-    cd tools && npm install
-    node emit.mjs --chunks ../chunks --extra ../index_<hash>.js --out ../proto \
-      --go-module github.com/you/balecli --names ../proto/names.json
-    python3 verify.py ../proto
-
-Edit `names.json` to rename a message; the key is the `// js module:local` comment above it.
+```powershell
+$root = Join-Path (Get-Location) 'proto'
+$mod = 'github.com/TinyLittleWheatley/balerss'
+$protos = Get-ChildItem $root -Recurse -Filter *.proto | ForEach-Object {
+  $_.FullName.Substring($root.Length + 1) -replace '\\', '/'
+}
+protoc -I proto `
+  "--plugin=protoc-gen-go=$(go tool -n protoc-gen-go)" `
+  "--plugin=protoc-gen-go-grpc=$(go tool -n protoc-gen-go-grpc)" `
+  --go_out=. "--go_opt=module=$mod" `
+  --go-grpc_out=. "--go-grpc_opt=module=$mod" `
+  @protos
+```
 
 ## Known limits
 
